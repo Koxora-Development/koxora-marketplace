@@ -1,0 +1,2673 @@
+{
+  "schema": 1,
+  "publishers": [
+    {
+      "id": "koxora",
+      "name": "Koxora",
+      "status": "official"
+    }
+  ],
+  "items": [
+    {
+      "id": "office",
+      "kind": "project",
+      "locale": "de",
+      "title": "Büronetzwerk",
+      "preview": {
+        "file": "office-1-de.png",
+        "bytes": 48087,
+        "sha256": "d3790c6b452ad384da4411c0c24fc6e438d62b7e411e86b4e2eb84374e2086ae"
+      },
+      "file": "office-1-de.template.koxora",
+      "bytes": 13105,
+      "sha256": "d88043cc32fbc82275edb941a3e4fb091f6d49cae5dfe3a48dae0772eca11b48",
+      "publisher": "koxora"
+    },
+    {
+      "id": "office",
+      "kind": "project",
+      "locale": "en",
+      "title": "Office network",
+      "preview": {
+        "file": "office-1-en.png",
+        "bytes": 47838,
+        "sha256": "109720538cfd35c6d3b6a243323c2c1bfed67d3fa4f472d1b81dd8c5d131a0b4"
+      },
+      "file": "office-1-en.template.koxora",
+      "bytes": 13111,
+      "sha256": "778c994eae43f8509e5620875bca4b1454a82b903f0e9c0e541fcba577b47795",
+      "publisher": "koxora"
+    },
+    {
+      "id": "servers",
+      "kind": "project",
+      "locale": "de",
+      "title": "Servernetzwerk",
+      "preview": {
+        "file": "servers-1-de.png",
+        "bytes": 49381,
+        "sha256": "82ad89fb0b24c972b155c28545770ebc107bfeca43df781fb8b08c146aa11574"
+      },
+      "file": "servers-1-de.template.koxora",
+      "bytes": 13167,
+      "sha256": "87624f6aac136d5fa0bf94d696c99bbf36d88287aad56c3b45231f7890d9b74b",
+      "publisher": "koxora"
+    },
+    {
+      "id": "servers",
+      "kind": "project",
+      "locale": "en",
+      "title": "Server network",
+      "preview": {
+        "file": "servers-1-en.png",
+        "bytes": 48960,
+        "sha256": "11c2ec6f831809d94916713d765d5bc77140e05ce8c62d651353cdbee5819454"
+      },
+      "file": "servers-1-en.template.koxora",
+      "bytes": 13165,
+      "sha256": "185de4024e9d62f0342b0e73f78990c29e3b9cd47376a2224d0f839416cd885d",
+      "publisher": "koxora"
+    },
+    {
+      "id": "release-gantt",
+      "kind": "project",
+      "locale": "en",
+      "title": "Gantt · Product launch",
+      "preview": {
+        "file": "release-gantt-1-en.png",
+        "bytes": 16923,
+        "sha256": "1bea0e57d993f11c16723b9b67cfaeaa75577eaa70bb16f8eb46d0bfa3c936c8"
+      },
+      "file": "release-gantt-1-en.template.koxora",
+      "bytes": 25368,
+      "sha256": "bd6580bd3cab3d4c13a7587b52d1bf7e7d99e74c57aee5ab0ca96417eff8c7fe",
+      "publisher": "koxora"
+    },
+    {
+      "id": "release-gantt",
+      "kind": "project",
+      "locale": "de",
+      "title": "Gantt · Produkteinführung",
+      "preview": {
+        "file": "release-gantt-1-de.png",
+        "bytes": 16882,
+        "sha256": "a21a662efe30131fb954c8ae6c350e639637916ce4ad42530a7fce97b8fafcd9"
+      },
+      "file": "release-gantt-1-de.template.koxora",
+      "bytes": 25383,
+      "sha256": "74a721ce79649f3a545961237d5a82cd78e90cabdc349c7c7de77eb4bbf7aabf",
+      "publisher": "koxora"
+    },
+    {
+      "id": "uml-campus",
+      "kind": "project",
+      "locale": "en",
+      "title": "UML · Energy campus",
+      "preview": {
+        "file": "uml-campus-1-en.png",
+        "bytes": 40520,
+        "sha256": "7d1894c3efe40f5196f71e885556e843be6eee44cb0d286fc627928393ce81e0"
+      },
+      "file": "uml-campus-1-en.template.koxora",
+      "bytes": 128371,
+      "sha256": "51cf7a34dcea63121902d1e4c366f7cdea52b105fa5aa8d168e909e997e99ebe",
+      "publisher": "koxora"
+    },
+    {
+      "id": "uml-campus",
+      "kind": "project",
+      "locale": "de",
+      "title": "UML · Energiecampus",
+      "preview": {
+        "file": "uml-campus-1-de.png",
+        "bytes": 40520,
+        "sha256": "7d1894c3efe40f5196f71e885556e843be6eee44cb0d286fc627928393ce81e0"
+      },
+      "file": "uml-campus-1-de.template.koxora",
+      "bytes": 128371,
+      "sha256": "c88b67a56f6d90e89317588fc942173b5eeb6a23d29a6265513860adec99e45c",
+      "publisher": "koxora"
+    },
+    {
+      "id": "uml-shop",
+      "kind": "project",
+      "locale": "en",
+      "title": "UML · Order processing",
+      "preview": {
+        "file": "uml-shop-1-en.png",
+        "bytes": 8368,
+        "sha256": "de25a194865876398b2900ca3f5af65b3587fc081bcfc3436fc5335c27e025c2"
+      },
+      "file": "uml-shop-1-en.template.koxora",
+      "bytes": 15022,
+      "sha256": "a174d8032f8c0cda6ed3a6bb34729c7a4caffaa6ac6cdd37211796f5b4ad3d40",
+      "publisher": "koxora"
+    },
+    {
+      "id": "uml-shop",
+      "kind": "project",
+      "locale": "de",
+      "title": "UML · Bestellprozess",
+      "preview": {
+        "file": "uml-shop-1-de.png",
+        "bytes": 8414,
+        "sha256": "cef3ca88023ee59898bf90a8255a1d582278466194a28f036ee04dc7d0545991"
+      },
+      "file": "uml-shop-1-de.template.koxora",
+      "bytes": 15015,
+      "sha256": "1e49600ef288c3d95ed47812b3cb837769c17a9c509027dc8eb476eb2d7c7675",
+      "publisher": "koxora"
+    },
+    {
+      "id": "state-order",
+      "kind": "project",
+      "locale": "en",
+      "title": "UML · Order states",
+      "preview": {
+        "file": "state-order-1-en.png",
+        "bytes": 9282,
+        "sha256": "6bc7b8452416527da04efc190491473a0d17c1b49cc653a774c28a1fb7ff47d8"
+      },
+      "file": "state-order-1-en.template.koxora",
+      "bytes": 16425,
+      "sha256": "5b352b35fc55c86906547cb66dee4e88c4b405b1b00a8fd73c5b90ca75f272b0",
+      "publisher": "koxora"
+    },
+    {
+      "id": "state-order",
+      "kind": "project",
+      "locale": "de",
+      "title": "UML · Bestellzustände",
+      "preview": {
+        "file": "state-order-1-de.png",
+        "bytes": 9362,
+        "sha256": "6a1507656b5deedd765ce8cdbbb9a4e7f2bcc5745e6b10f093aabb81ec778904"
+      },
+      "file": "state-order-1-de.template.koxora",
+      "bytes": 16444,
+      "sha256": "f1947219ed5ab6410cdf2dbd3a8f6b6f51bf238dbd0bcfe9c10a5385334cf83b",
+      "publisher": "koxora"
+    },
+    {
+      "id": "delivery-pipeline",
+      "kind": "project",
+      "locale": "en",
+      "title": "Build pipeline",
+      "preview": {
+        "file": "delivery-pipeline-1-en.png",
+        "bytes": 7335,
+        "sha256": "f070b36cac31204faedf54b5d2c60c283827b300514017f9fa50f20561547ffb"
+      },
+      "file": "delivery-pipeline-1-en.template.koxora",
+      "bytes": 13081,
+      "sha256": "7d8c0d4f291985a1848b70dadd91fbb17274441685e4c6e97a1f5b2543b312f8",
+      "publisher": "koxora"
+    },
+    {
+      "id": "delivery-pipeline",
+      "kind": "project",
+      "locale": "de",
+      "title": "Build-Pipeline",
+      "preview": {
+        "file": "delivery-pipeline-1-de.png",
+        "bytes": 7272,
+        "sha256": "5d0ca0191314e03ce9b4bd238af33202b99c2ea76e0cae96bdb49234ae30f933"
+      },
+      "file": "delivery-pipeline-1-de.template.koxora",
+      "bytes": 13078,
+      "sha256": "d603c26a7bb651b697ba6367c939fb4dd1d9716d44677014e89c02252decd679",
+      "publisher": "koxora"
+    },
+    {
+      "id": "kanban-board",
+      "kind": "project",
+      "locale": "en",
+      "title": "Kanban board",
+      "preview": {
+        "file": "kanban-board-1-en.png",
+        "bytes": 19582,
+        "sha256": "af167dcef1cd20f10ee0babadb4e4bd3473f24a21ff400c09aca6bda62847e7f"
+      },
+      "file": "kanban-board-1-en.template.koxora",
+      "bytes": 12604,
+      "sha256": "b21dbc230027a575c6648cf95bd534075b2ebbd3a36fd38deb20ba5ed6641ada",
+      "publisher": "koxora"
+    },
+    {
+      "id": "kanban-board",
+      "kind": "project",
+      "locale": "de",
+      "title": "Kanban-Board",
+      "preview": {
+        "file": "kanban-board-1-de.png",
+        "bytes": 20121,
+        "sha256": "882bd23b45c236d65c2eecb77f1f0735ae5a4bc4402aba8b559a8ae7d56ac61b"
+      },
+      "file": "kanban-board-1-de.template.koxora",
+      "bytes": 12612,
+      "sha256": "5545136443459eda3194257f42611145881f95859f0efd2201ab28c051aa58c0",
+      "publisher": "koxora"
+    },
+    {
+      "id": "sipoc",
+      "kind": "project",
+      "locale": "en",
+      "title": "SIPOC · Service desk",
+      "preview": {
+        "file": "sipoc-1-en.png",
+        "bytes": 11139,
+        "sha256": "02fdfeb095fab9901e5b8dd99975df630be45838a5c3baec8ca84f69193af23e"
+      },
+      "file": "sipoc-1-en.template.koxora",
+      "bytes": 15371,
+      "sha256": "2e2dd38dd7767f8b64db0159bee5f4070a1d5bc7a71afa540c46fe9438955605",
+      "publisher": "koxora"
+    },
+    {
+      "id": "sipoc",
+      "kind": "project",
+      "locale": "de",
+      "title": "SIPOC · Service-Desk",
+      "preview": {
+        "file": "sipoc-1-de.png",
+        "bytes": 11467,
+        "sha256": "3b9260a594c0631ae49ce921c3d155bf1cb9f9dcf5d5ab62a3bbc8e5f6394eab"
+      },
+      "file": "sipoc-1-de.template.koxora",
+      "bytes": 15380,
+      "sha256": "fd2646f414e3c7b0c48e2b068f9fa82c5f24c89e67a411150cbc5db2c8c1f151",
+      "publisher": "koxora"
+    },
+    {
+      "id": "quarter-roadmap",
+      "kind": "project",
+      "locale": "en",
+      "title": "Quarterly roadmap",
+      "preview": {
+        "file": "quarter-roadmap-1-en.png",
+        "bytes": 19040,
+        "sha256": "004dc441afc5a9e195c8dd5f31eb5b39fc86f4341a2a635bfc9d602c6387f22f"
+      },
+      "file": "quarter-roadmap-1-en.template.koxora",
+      "bytes": 15862,
+      "sha256": "99be55cf0c2cffd95111a2de18bf2771e4ba4c6e8feec675309d482631cd04dd",
+      "publisher": "koxora"
+    },
+    {
+      "id": "quarter-roadmap",
+      "kind": "project",
+      "locale": "de",
+      "title": "Quartalsplanung",
+      "preview": {
+        "file": "quarter-roadmap-1-de.png",
+        "bytes": 19742,
+        "sha256": "4272a57564af8b5ab44b12aea283aaec417c2e84d529db92a9286a7e253f8103"
+      },
+      "file": "quarter-roadmap-1-de.template.koxora",
+      "bytes": 15862,
+      "sha256": "e8f7b945eed3bdad431ed685993ff4ba12b23f2eb3c001a6cb5a828ad9d0d13b",
+      "publisher": "koxora"
+    },
+    {
+      "id": "service-context",
+      "kind": "project",
+      "locale": "en",
+      "title": "C4 · System context",
+      "preview": {
+        "file": "service-context-1-en.png",
+        "bytes": 14474,
+        "sha256": "fa3aad9994f0f7061cbfc2169505871d9e4dbec6a12e75f86df13e13088bdd58"
+      },
+      "file": "service-context-1-en.template.koxora",
+      "bytes": 10019,
+      "sha256": "61bef4034d6accf165ab6d4766748c1c4d6980ba32f46427d1fda5629e35fbd3",
+      "publisher": "koxora"
+    },
+    {
+      "id": "service-context",
+      "kind": "project",
+      "locale": "de",
+      "title": "C4 · Systemkontext",
+      "preview": {
+        "file": "service-context-1-de.png",
+        "bytes": 14464,
+        "sha256": "2e4ed46759eb03f037d31a06b28de2c7ab5100f6545d4598bba0cbd6bee6477e"
+      },
+      "file": "service-context-1-de.template.koxora",
+      "bytes": 10018,
+      "sha256": "d8966b6bc94d1c9a7ec6dc9b5065888bae7903ed4490251ed743ec96a184892f",
+      "publisher": "koxora"
+    },
+    {
+      "id": "use-cases",
+      "kind": "project",
+      "locale": "en",
+      "title": "UML · Library use cases",
+      "preview": {
+        "file": "use-cases-1-en.png",
+        "bytes": 24799,
+        "sha256": "993a090837194015ec88b22d926274c5e58fcd69542197e1596924b2a07b8267"
+      },
+      "file": "use-cases-1-en.template.koxora",
+      "bytes": 12281,
+      "sha256": "836011e3c427a8854794215f556336ac65dd16a6b4eeea34ea02195d6b22203a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "use-cases",
+      "kind": "project",
+      "locale": "de",
+      "title": "UML · Bibliothek",
+      "preview": {
+        "file": "use-cases-1-de.png",
+        "bytes": 26230,
+        "sha256": "176b5b1929c00c7b3bdfc9fdb50f3de6a84b9cdcb6caac02beca12dfee30f3f0"
+      },
+      "file": "use-cases-1-de.template.koxora",
+      "bytes": 12267,
+      "sha256": "d4d38a4fc165afb7b2b20cf04a899610f0abb09a8a3b9161144f24c2cafe1d33",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-shop",
+      "kind": "project",
+      "locale": "en",
+      "title": "Database · Online shop",
+      "preview": {
+        "file": "db-shop-1-en.png",
+        "bytes": 27910,
+        "sha256": "0998d3049fdddc7e8a84348eef8ef50ec7216e257b124fe029fa2720c75b2744"
+      },
+      "file": "db-shop-1-en.template.koxora",
+      "bytes": 18345,
+      "sha256": "abec1c43b6ccb2a47fddcdc56bb19a5e8cc581602808daf3f0373e72a705bf56",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-shop",
+      "kind": "project",
+      "locale": "de",
+      "title": "Datenbank · Onlineshop",
+      "preview": {
+        "file": "db-shop-1-de.png",
+        "bytes": 29325,
+        "sha256": "5a2efc9daaac01d207a916cc8262267584c60fcfba5ca59b11f2c7b7dee08cb4"
+      },
+      "file": "db-shop-1-de.template.koxora",
+      "bytes": 18393,
+      "sha256": "c0de838c30b8c463d41ac13925c3612f19858575adf4fbfd595fa77e3c586052",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-library",
+      "kind": "project",
+      "locale": "en",
+      "title": "Database · Library",
+      "preview": {
+        "file": "db-library-1-en.png",
+        "bytes": 21894,
+        "sha256": "7422a7f0bb2ab60222764877ba3fe7ce4adf544afa826e27924b732126ff48d5"
+      },
+      "file": "db-library-1-en.template.koxora",
+      "bytes": 17758,
+      "sha256": "28b93a8aa939b1babca8681b19d8757659536662df7dd69f5a47fcaeddebe286",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-library",
+      "kind": "project",
+      "locale": "de",
+      "title": "Datenbank · Bibliothek",
+      "preview": {
+        "file": "db-library-1-de.png",
+        "bytes": 23432,
+        "sha256": "b463eab4a1b75b66ebf6d09ee410b09f83ee07d847090f4ad490b257d8956cea"
+      },
+      "file": "db-library-1-de.template.koxora",
+      "bytes": 17822,
+      "sha256": "ecaed8b8746e2958e487121cf60558331baefac16ddc8c0e5b6e221f386f681c",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-roles",
+      "kind": "project",
+      "locale": "en",
+      "title": "Database · Roles and permissions",
+      "preview": {
+        "file": "db-roles-1-en.png",
+        "bytes": 24193,
+        "sha256": "2eb8ae628db8986d9f1b0f0402e461be42f7493483c3874c3350c3bf92d302f8"
+      },
+      "file": "db-roles-1-en.template.koxora",
+      "bytes": 17792,
+      "sha256": "baf5df4f107ae6fa3503096109ed32be4af5bf25716474b157fa69181d5714ba",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-roles",
+      "kind": "project",
+      "locale": "de",
+      "title": "Datenbank · Rollen und Rechte",
+      "preview": {
+        "file": "db-roles-1-de.png",
+        "bytes": 25853,
+        "sha256": "a37ebe6eafee75100cf16f32935d2a6efaa5c3466893bb980c8b24d85c77d301"
+      },
+      "file": "db-roles-1-de.template.koxora",
+      "bytes": 17828,
+      "sha256": "9211f4060d53c64f67b383c646ad174ecd9b9adeb69598d5414da601ddc51d2b",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-inventory",
+      "kind": "project",
+      "locale": "en",
+      "title": "Database · Stock control",
+      "preview": {
+        "file": "db-inventory-1-en.png",
+        "bytes": 25422,
+        "sha256": "d83a1b046cbe5af87d8cb87f9aa61a5942e6dfcacd0b0b9a20e1f317d2b6e6b2"
+      },
+      "file": "db-inventory-1-en.template.koxora",
+      "bytes": 18284,
+      "sha256": "742f468a4fb4168f109717bc05f8aa9055c95ccce437c326a6fc09e61a645124",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-inventory",
+      "kind": "project",
+      "locale": "de",
+      "title": "Datenbank · Lagerverwaltung",
+      "preview": {
+        "file": "db-inventory-1-de.png",
+        "bytes": 27006,
+        "sha256": "95346ddcc7005060de13a9c8958e8d2cc7ed458eb1a1e3779415ce50c7a87d6d"
+      },
+      "file": "db-inventory-1-de.template.koxora",
+      "bytes": 18344,
+      "sha256": "cca0b0db8e25412afab7e852ea4d58b505ab267f03acd4c2fa0953f541632236",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-sensors",
+      "kind": "project",
+      "locale": "en",
+      "title": "Database · Sensor readings",
+      "preview": {
+        "file": "db-sensors-1-en.png",
+        "bytes": 25369,
+        "sha256": "c2fb2dbc85538e0ba3476b99a4751c6e9c24a99c48df06ec90220f1c99e903c0"
+      },
+      "file": "db-sensors-1-en.template.koxora",
+      "bytes": 18317,
+      "sha256": "864b9006b1b84a6e936d48cf95d430273267bd128c2b1823ac3ff0892637120f",
+      "publisher": "koxora"
+    },
+    {
+      "id": "db-sensors",
+      "kind": "project",
+      "locale": "de",
+      "title": "Datenbank · Sensordaten",
+      "preview": {
+        "file": "db-sensors-1-de.png",
+        "bytes": 26626,
+        "sha256": "7292d6cbaf4eb2d616cdfcf15b9e6e14f05bf898ac808acbbbc1dcf47a2a1649"
+      },
+      "file": "db-sensors-1-de.template.koxora",
+      "bytes": 18353,
+      "sha256": "708927cd78838ae3ec550061bbde86f351bd0d316201ed4ec9c4c316e00f9909",
+      "publisher": "koxora"
+    },
+    {
+      "id": "data-model",
+      "kind": "project",
+      "locale": "en",
+      "title": "Entity model · Courses",
+      "preview": {
+        "file": "data-model-1-en.png",
+        "bytes": 6320,
+        "sha256": "3219b18aa0ec817dece1e260d7a6c1c5a9454257149846a5dbd22f95a8b80fbd"
+      },
+      "file": "data-model-1-en.template.koxora",
+      "bytes": 10028,
+      "sha256": "53cb017c41dbb7fd3cb53dd1e7aedd517aaefadfff02cb9355eb35545a6b632b",
+      "publisher": "koxora"
+    },
+    {
+      "id": "data-model",
+      "kind": "project",
+      "locale": "de",
+      "title": "Datenmodell · Kurse",
+      "preview": {
+        "file": "data-model-1-de.png",
+        "bytes": 6249,
+        "sha256": "3f5ad5777870068831389b7f033520ac4255109ffcaddd24d7a9265c939c16c4"
+      },
+      "file": "data-model-1-de.template.koxora",
+      "bytes": 10017,
+      "sha256": "89f1589eb5d5440e228ba17e08e69cde5ef9bac05693114dc0fc65c4201997cb",
+      "publisher": "koxora"
+    },
+    {
+      "id": "isometric-closet",
+      "kind": "project",
+      "locale": "en",
+      "title": "Isometric server room",
+      "preview": {
+        "file": "isometric-closet-1-en.png",
+        "bytes": 69500,
+        "sha256": "ec26390fee13cdd0f9d6e737edde8c8dfb89676853eb97a738a6f99839d7ec7e"
+      },
+      "file": "isometric-closet-1-en.template.koxora",
+      "bytes": 13742,
+      "sha256": "9a9be5e8328036ba5d7253bcd3fabe65f8bf629e4ec3bb97bd0b01c9b5896607",
+      "publisher": "koxora"
+    },
+    {
+      "id": "isometric-closet",
+      "kind": "project",
+      "locale": "de",
+      "title": "Isometrischer Serverraum",
+      "preview": {
+        "file": "isometric-closet-1-de.png",
+        "bytes": 69500,
+        "sha256": "ec26390fee13cdd0f9d6e737edde8c8dfb89676853eb97a738a6f99839d7ec7e"
+      },
+      "file": "isometric-closet-1-de.template.koxora",
+      "bytes": 13754,
+      "sha256": "e30e37adff28d7fe91bea9b6c25b6f790c11d8ff89258eb646dfd1d32e8b37d8",
+      "publisher": "koxora"
+    },
+    {
+      "id": "campus-wifi",
+      "kind": "project",
+      "locale": "en",
+      "title": "Campus Wi-Fi",
+      "preview": {
+        "file": "campus-wifi-1-en.png",
+        "bytes": 59594,
+        "sha256": "2dc732b6de2c696f3c9aa9657201d77ba679f7526f9cd36e84353a745af312ab"
+      },
+      "file": "campus-wifi-1-en.template.koxora",
+      "bytes": 14407,
+      "sha256": "2648a6c772f71039432af3c636e3519a13ddcf82d221f8fb33d9397dafd5c66e",
+      "publisher": "koxora"
+    },
+    {
+      "id": "campus-wifi",
+      "kind": "project",
+      "locale": "de",
+      "title": "Campus-WLAN",
+      "preview": {
+        "file": "campus-wifi-1-de.png",
+        "bytes": 59594,
+        "sha256": "2dc732b6de2c696f3c9aa9657201d77ba679f7526f9cd36e84353a745af312ab"
+      },
+      "file": "campus-wifi-1-de.template.koxora",
+      "bytes": 14403,
+      "sha256": "df84cd9d3c9bffd23b0d0c14a4f238831c239f9e8346d61fb6aa410541c467d5",
+      "publisher": "koxora"
+    },
+    {
+      "id": "knowledge-outline",
+      "kind": "project",
+      "locale": "en",
+      "title": "Knowledge map",
+      "preview": {
+        "file": "knowledge-outline-1-en.png",
+        "bytes": 15365,
+        "sha256": "98edceafefbb3a8a4d3f154068c8d74f507a9ba9f21b9c6e71b06ec942716a46"
+      },
+      "file": "knowledge-outline-1-en.template.koxora",
+      "bytes": 20593,
+      "sha256": "c9f5570107e326f9aced73246349111b1fa9f550b2f1b0c0f71a7ba0069cb401",
+      "publisher": "koxora"
+    },
+    {
+      "id": "knowledge-outline",
+      "kind": "project",
+      "locale": "de",
+      "title": "Wissenslandkarte",
+      "preview": {
+        "file": "knowledge-outline-1-de.png",
+        "bytes": 15343,
+        "sha256": "75da7f4ba7756c939767fb677fce0a4f4c18aba34a6773ae0e37526553522b08"
+      },
+      "file": "knowledge-outline-1-de.template.koxora",
+      "bytes": 20602,
+      "sha256": "82ea5e5f68f8c5f0c6f6299d720346facfd3ad2ad19cda08144699ec8c2efe10",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "de",
+      "title": "Radiale Mindmap",
+      "preview": {
+        "file": "mindmap-radial-1-de.png",
+        "bytes": 13838,
+        "sha256": "3c2d43d8372c7a2bb2050059cc98a6ea7abf5aa93c66dff09b0de5f109d34887"
+      },
+      "file": "mindmap-radial-1-de.template.koxora",
+      "bytes": 14437,
+      "sha256": "4b00ecae5ee1358c0e12789b1f6067b9beca22df53bf736362cf6ae606d94881",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "en",
+      "title": "Radial mind map",
+      "preview": {
+        "file": "mindmap-radial-1-en.png",
+        "bytes": 13757,
+        "sha256": "d5c96f5c82c82e1fc2259cc89e7480b49c68b6fab45b579c41451766a3450592"
+      },
+      "file": "mindmap-radial-1-en.template.koxora",
+      "bytes": 14429,
+      "sha256": "4756d14c2fb212893734624e6391ae9b740efc5e46d91738feb131023de1b2bd",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Paprsková myšlenková mapa",
+      "preview": {
+        "file": "mindmap-radial-1-cs.png",
+        "bytes": 13482,
+        "sha256": "01bbe16f84d31b26545d9bd6df9dba12233b81981f7af0cd8063481466968653"
+      },
+      "file": "mindmap-radial-1-cs.template.koxora",
+      "bytes": 14480,
+      "sha256": "9ed4d82cdcea6e0dac401dddcede04f6c6b8a93b5a3a3be099176eac0b7433f2",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "es",
+      "title": "Mapa mental radial",
+      "preview": {
+        "file": "mindmap-radial-1-es.png",
+        "bytes": 14148,
+        "sha256": "69e935e6d1d4fa288143bf146c19fd5e8ac00be028b600a6ace4c0b4bd2b8773"
+      },
+      "file": "mindmap-radial-1-es.template.koxora",
+      "bytes": 14451,
+      "sha256": "b2db5239ea40464d9f5de87b139281943784cdd079e9a67aab127a3992ad2620",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Carte mentale radiale",
+      "preview": {
+        "file": "mindmap-radial-1-fr.png",
+        "bytes": 14213,
+        "sha256": "a4c52be1d39a3ea34ca63156e5494ad78e9fe697bf088041250aa0977195547a"
+      },
+      "file": "mindmap-radial-1-fr.template.koxora",
+      "bytes": 14467,
+      "sha256": "d3e577d8d7d81a1c2879d5aff11f919ea9b65c5942ca725d35fe31aba0b9a5a1",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "it",
+      "title": "Mappa mentale radiale",
+      "preview": {
+        "file": "mindmap-radial-1-it.png",
+        "bytes": 14078,
+        "sha256": "8202e4995c1328aa5237675f895ff75024e0c42a023de316313ce2f337975376"
+      },
+      "file": "mindmap-radial-1-it.template.koxora",
+      "bytes": 14461,
+      "sha256": "d6b0e83ce265d915fd9466f1176c72f4e544dec4b626689e51a87440f37c8673",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Radiale mindmap",
+      "preview": {
+        "file": "mindmap-radial-1-nl.png",
+        "bytes": 14310,
+        "sha256": "5f1c77e4d50dc6a7d16f46c160ac2bede44e15e67dc58e9888dc4ffa5ad77801"
+      },
+      "file": "mindmap-radial-1-nl.template.koxora",
+      "bytes": 14445,
+      "sha256": "19640121b1938ea3c3d455d1b34f1a1fa2dcbf786d78fede22538406e1455e40",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Promienista mapa myśli",
+      "preview": {
+        "file": "mindmap-radial-1-pl.png",
+        "bytes": 14151,
+        "sha256": "4877b6d1d9e9ddee575f3f92409b65ae26962e78996564428b563d385cba9b03"
+      },
+      "file": "mindmap-radial-1-pl.template.koxora",
+      "bytes": 14466,
+      "sha256": "4742f9e6580db26946666823191dbb889f295aeee046a605f6f17c28561854a0",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Mapa mental radial",
+      "preview": {
+        "file": "mindmap-radial-1-pt-BR.png",
+        "bytes": 14031,
+        "sha256": "c73cc991e0d1a4ad4b09116fee5cdf03bccb8caeecc7725e98903a435a8170f3"
+      },
+      "file": "mindmap-radial-1-pt-BR.template.koxora",
+      "bytes": 14449,
+      "sha256": "9f69669a00cc0c0ac2d1046e77c6b40f564747684868e9a29c5360bbe06d3fcf",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Radiell tankekarta",
+      "preview": {
+        "file": "mindmap-radial-1-sv.png",
+        "bytes": 13462,
+        "sha256": "dab4c464256a0090d9060caec81c8b194fb98cfa14e567e811ccb4937de7a20f"
+      },
+      "file": "mindmap-radial-1-sv.template.koxora",
+      "bytes": 14441,
+      "sha256": "4fa742b867e50bb5eea8122ba2ebf1565443aa5f4f5fc0d79b3e374dba2971eb",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Radyal zihin haritası",
+      "preview": {
+        "file": "mindmap-radial-1-tr.png",
+        "bytes": 13610,
+        "sha256": "a8c9993239b28eec344a9634910eb7ec797f1d656589d9e013d7bc5e1c13397c"
+      },
+      "file": "mindmap-radial-1-tr.template.koxora",
+      "bytes": 14462,
+      "sha256": "3ea4e25903e4d83d8f0d06bbc42d788b4070b9a25140c829fcff1c17f0985914",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Hartă mentală radială",
+      "preview": {
+        "file": "mindmap-radial-1-ro.png",
+        "bytes": 13707,
+        "sha256": "ec43e57af4945532b640ef0c1bb1c8243a02e8ee4255b2cf6ab203971c52ee05"
+      },
+      "file": "mindmap-radial-1-ro.template.koxora",
+      "bytes": 14476,
+      "sha256": "80ca468a96e9b909536f7ca6983372d878597a2e85133ece8349cdbf1ae57ae0",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-radial",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Радіальна ментальна карта",
+      "preview": {
+        "file": "mindmap-radial-1-uk.png",
+        "bytes": 13411,
+        "sha256": "34b5cd14889b47975f3173b0d047afe421dede87cbcf09d2e617eb43f4bb188e"
+      },
+      "file": "mindmap-radial-1-uk.template.koxora",
+      "bytes": 14609,
+      "sha256": "16dcee9b3bc2c6fb737c0dd89213b5edd059dbb169b28be0cb1e57e8d373abfe",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "de",
+      "title": "Mindmap als Baum",
+      "preview": {
+        "file": "mindmap-tree-1-de.png",
+        "bytes": 20986,
+        "sha256": "a03d524907dfcd30f18a127e5206589b901a2b2b7035a269af976ae69ef14cca"
+      },
+      "file": "mindmap-tree-1-de.template.koxora",
+      "bytes": 18909,
+      "sha256": "af3a133d85f302cd9226b932a51bbca69dd1376a64b103b0f6520e6d9f562191",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "en",
+      "title": "Tree mind map",
+      "preview": {
+        "file": "mindmap-tree-1-en.png",
+        "bytes": 19917,
+        "sha256": "313c6d3b27c12ef52acdfdf4de8b9c9ef45ca3479d8d7d7e4010feb080a3f235"
+      },
+      "file": "mindmap-tree-1-en.template.koxora",
+      "bytes": 18880,
+      "sha256": "d51fc5e16809af1a4a4981ea86e14e77494093a15261ee3dfc26609e710d16b2",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Stromová myšlenková mapa",
+      "preview": {
+        "file": "mindmap-tree-1-cs.png",
+        "bytes": 20970,
+        "sha256": "57251593735148b0ba276edc0846dc89d45b9e913578f97f7fd2989f777aacd4"
+      },
+      "file": "mindmap-tree-1-cs.template.koxora",
+      "bytes": 18958,
+      "sha256": "d1a656d689f7e2ca8acd5092accdf88e8c432bf37c860443ece44ebad3fbad29",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "es",
+      "title": "Mapa mental en árbol",
+      "preview": {
+        "file": "mindmap-tree-1-es.png",
+        "bytes": 21280,
+        "sha256": "29bff28cac569554fab434fae4f6c5d5f55eda433efdba7b682963ba9a8ca687"
+      },
+      "file": "mindmap-tree-1-es.template.koxora",
+      "bytes": 18938,
+      "sha256": "f9cc678194ada14b7e0595c55d3ad32e20f03c03c5a3882ff80bf89bb6fa54fc",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Carte mentale en arbre",
+      "preview": {
+        "file": "mindmap-tree-1-fr.png",
+        "bytes": 21110,
+        "sha256": "a5b3df907c5cb3e2a1acd7568be4581d258a92b92811ff544f7603214d168f61"
+      },
+      "file": "mindmap-tree-1-fr.template.koxora",
+      "bytes": 18954,
+      "sha256": "3d16ca5f3466c24ae5a841786aee2adf5d640fe4323c730151e61963264c485d",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "it",
+      "title": "Mappa mentale ad albero",
+      "preview": {
+        "file": "mindmap-tree-1-it.png",
+        "bytes": 20305,
+        "sha256": "5961e230ac9f31638ee99d0727f59fdb5c67a7aeedcad25235ee60d7e7adcf04"
+      },
+      "file": "mindmap-tree-1-it.template.koxora",
+      "bytes": 18935,
+      "sha256": "ea682b5a7472fe2327f3526984647d316f8e512d0e7175d364ec14ae87325e97",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Mindmap in boomvorm",
+      "preview": {
+        "file": "mindmap-tree-1-nl.png",
+        "bytes": 20902,
+        "sha256": "02b8d38d681643582f7d6c1f12af4f6edcd1c32f92d840706ec761ee6cc3142f"
+      },
+      "file": "mindmap-tree-1-nl.template.koxora",
+      "bytes": 18918,
+      "sha256": "fbd4018009e26f4c9f5e6b0e0cb293ed948ddfcd038d00206473bd534b18d62e",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Drzewiasta mapa myśli",
+      "preview": {
+        "file": "mindmap-tree-1-pl.png",
+        "bytes": 21094,
+        "sha256": "2078fb67437613df4a42685b82eea07d20d36dcbebcf227b45d1052fa0dba3a5"
+      },
+      "file": "mindmap-tree-1-pl.template.koxora",
+      "bytes": 18928,
+      "sha256": "8e462bfe78b637d944b0687b7c4606a438bbfde4f3b8a29fcae03d5374dbd2dc",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Mapa mental em árvore",
+      "preview": {
+        "file": "mindmap-tree-1-pt-BR.png",
+        "bytes": 20998,
+        "sha256": "eb620c27de437cf133fd37828af8d59063643011bf0c304da7a2d328a8a86c92"
+      },
+      "file": "mindmap-tree-1-pt-BR.template.koxora",
+      "bytes": 18939,
+      "sha256": "5898c3e3823c9a7db3e2f19dc1dfa91ab68653b0cf005c5f2b0dccb5f43fe4be",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Trädformad tankekarta",
+      "preview": {
+        "file": "mindmap-tree-1-sv.png",
+        "bytes": 21171,
+        "sha256": "9e43cab185d191ea58b5ca29866701a47e695ad391726628d04f3a415c740997"
+      },
+      "file": "mindmap-tree-1-sv.template.koxora",
+      "bytes": 18940,
+      "sha256": "081f45e53ea1ed171d8814449df958367de3357cc5afb1382f428c1787bb79b9",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Ağaç biçiminde zihin haritası",
+      "preview": {
+        "file": "mindmap-tree-1-tr.png",
+        "bytes": 20105,
+        "sha256": "2c6abb7efa5bff6372c3cda7ab35a43296d54c6a4afe417d62a19495d5ad637b"
+      },
+      "file": "mindmap-tree-1-tr.template.koxora",
+      "bytes": 18981,
+      "sha256": "22cbd104552fe41a5beb47d9a0176b921d2d0b2249fc3b7e26b34e1fa7ff4a97",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Hartă mentală arborescentă",
+      "preview": {
+        "file": "mindmap-tree-1-ro.png",
+        "bytes": 20966,
+        "sha256": "84bed9f654b94cc0e26083a4793f9c9f6da5ee89e28efcf72671e9104e722cb3"
+      },
+      "file": "mindmap-tree-1-ro.template.koxora",
+      "bytes": 18982,
+      "sha256": "c09af8c66fe1880f9de640374e90537d3845d8e6e7e0336a1bd1c148b11f27d1",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-tree",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Деревоподібна ментальна карта",
+      "preview": {
+        "file": "mindmap-tree-1-uk.png",
+        "bytes": 21656,
+        "sha256": "0b101246c569a01c0979a05bdc24c898750c4762a5f4e1175b88b179385c33b8"
+      },
+      "file": "mindmap-tree-1-uk.template.koxora",
+      "bytes": 19204,
+      "sha256": "50819d1d35faa66f78dd76b8450092e90db03b839baa4dc0d92b32a32da92842",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "de",
+      "title": "Lern-Mindmap",
+      "preview": {
+        "file": "mindmap-study-1-de.png",
+        "bytes": 17278,
+        "sha256": "ef9aaae5d349fb8ef5e65b8a74e80a38d087434c6012f3de7382075fe09fecc2"
+      },
+      "file": "mindmap-study-1-de.template.koxora",
+      "bytes": 11461,
+      "sha256": "06267f0cfd2458949fe6b6f47c141103fbbc3ec259da213c61ee7ec28b0b7c94",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "en",
+      "title": "Study mind map",
+      "preview": {
+        "file": "mindmap-study-1-en.png",
+        "bytes": 17914,
+        "sha256": "9107092671c4668fd2580f49fffaf98838d0e6b966e95518a00e3535a6d6ad5a"
+      },
+      "file": "mindmap-study-1-en.template.koxora",
+      "bytes": 11473,
+      "sha256": "bd70936ae357d1f5ed29b19e4f819101139611d722deeb3150aae935676f6aa3",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Studijní myšlenková mapa",
+      "preview": {
+        "file": "mindmap-study-1-cs.png",
+        "bytes": 18300,
+        "sha256": "bc1a9950c544dda48a9903da74d01d59a5f898b5dad8d176794d613e5f39d0f7"
+      },
+      "file": "mindmap-study-1-cs.template.koxora",
+      "bytes": 11546,
+      "sha256": "8cd156f378fa38624466ed8a810d7112907a1050a461f6d9550d87ec782a9db6",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "es",
+      "title": "Mapa mental de estudio",
+      "preview": {
+        "file": "mindmap-study-1-es.png",
+        "bytes": 18295,
+        "sha256": "c12cf14ae73535b0ef6d0756ab4fba9f27fc9f3058140e45dcdd762733b9c4a1"
+      },
+      "file": "mindmap-study-1-es.template.koxora",
+      "bytes": 11517,
+      "sha256": "7ef4ab5b0795d00d2d6fddec35f6c7945098e46291aeb2d44b52944d203b36ac",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Carte mentale de révision",
+      "preview": {
+        "file": "mindmap-study-1-fr.png",
+        "bytes": 18266,
+        "sha256": "68b3b727340218786134691bb34c0bc1dd8bb263f2f7f5e355edc3b7eef194b8"
+      },
+      "file": "mindmap-study-1-fr.template.koxora",
+      "bytes": 11534,
+      "sha256": "c11a2b07324aeec7ec12e7af82e16f14971284c1e4164e072b1bb6af95206bf7",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "it",
+      "title": "Mappa mentale per lo studio",
+      "preview": {
+        "file": "mindmap-study-1-it.png",
+        "bytes": 18290,
+        "sha256": "aeb9f23caaa630d3e176566c0c8243ec1a01609dd9729d92578940977ddf5582"
+      },
+      "file": "mindmap-study-1-it.template.koxora",
+      "bytes": 11536,
+      "sha256": "855f7c3726d622c6054e7b180137aee030bc0b9f79a86f46ae0aac7120725201",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Mindmap voor studie",
+      "preview": {
+        "file": "mindmap-study-1-nl.png",
+        "bytes": 19076,
+        "sha256": "3a705e12a8ab34f33ca3e2b68c4090c9d0b99d74169888c067847b18c1cf3a9e"
+      },
+      "file": "mindmap-study-1-nl.template.koxora",
+      "bytes": 11504,
+      "sha256": "53d9df2935c9550e8d3f3ecbc1669b0bc3d5d26cfebcae84967ac6e3befb1e7a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Mapa myśli do nauki",
+      "preview": {
+        "file": "mindmap-study-1-pl.png",
+        "bytes": 18665,
+        "sha256": "b882bbc39c6f311246ed6dfe48ecfea391705f08f1af1ecedc6eb61279585818"
+      },
+      "file": "mindmap-study-1-pl.template.koxora",
+      "bytes": 11510,
+      "sha256": "0ffa511b620b62b0e4c2d1778b16682ffac68f5cc1db67f9c81fd4647ddb83b9",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Mapa mental de estudo",
+      "preview": {
+        "file": "mindmap-study-1-pt-BR.png",
+        "bytes": 18774,
+        "sha256": "d8ff1b883fd9fb44d9a168a76e5dd3536d0f83e75f68d6d872c87e65817306e8"
+      },
+      "file": "mindmap-study-1-pt-BR.template.koxora",
+      "bytes": 11517,
+      "sha256": "7149cebc2b5817b0cad687afd9375999d1134ac5ce0a2d96d5e06e284949cca6",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Tankekarta för studier",
+      "preview": {
+        "file": "mindmap-study-1-sv.png",
+        "bytes": 18099,
+        "sha256": "8ca9f78771ec2f1e8e7ab746605fca69bca9fb639b5c2b04fcde9a619848a24d"
+      },
+      "file": "mindmap-study-1-sv.template.koxora",
+      "bytes": 11510,
+      "sha256": "784d3cdb037d92dbb475d1870a36e1886cafe6779706ff78cb53332031f5527f",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Ders çalışma zihin haritası",
+      "preview": {
+        "file": "mindmap-study-1-tr.png",
+        "bytes": 17832,
+        "sha256": "d856d51ed8d59bddbc62cf2ec3949eb3229f40b51245c23c0255d0d747653051"
+      },
+      "file": "mindmap-study-1-tr.template.koxora",
+      "bytes": 11558,
+      "sha256": "0e72a21d55a28bde086f412d178a2f3b31493432efa468e383bb009ac3316e80",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Hartă mentală pentru studiu",
+      "preview": {
+        "file": "mindmap-study-1-ro.png",
+        "bytes": 17915,
+        "sha256": "83d8dcc97d4f79b403a268d467b9ac3f8501530462e9d09a0473f22e17925018"
+      },
+      "file": "mindmap-study-1-ro.template.koxora",
+      "bytes": 11545,
+      "sha256": "c98596432691480c586ea9a9f84e12032a79afe067422198a8b5ea8b256d7982",
+      "publisher": "koxora"
+    },
+    {
+      "id": "mindmap-study",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Навчальна ментальна карта",
+      "preview": {
+        "file": "mindmap-study-1-uk.png",
+        "bytes": 17254,
+        "sha256": "3d3c7c3805873208450f88e3a9b571f8d9e65517ff1cf916fcfb84de6572cc56"
+      },
+      "file": "mindmap-study-1-uk.template.koxora",
+      "bytes": 11667,
+      "sha256": "8fb71e4a45cd89c56dda01be6a343dae23a429a318ed9c70f563aef3c1ed9a22",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "de",
+      "title": "Einfacher Ablauf",
+      "preview": {
+        "file": "flowchart-process-1-de.png",
+        "bytes": 10113,
+        "sha256": "af95503204908508265483890200cc60a20aad5b4d30d97c9b0cdd598471d28d"
+      },
+      "file": "flowchart-process-1-de.template.koxora",
+      "bytes": 10007,
+      "sha256": "9befae2135621b7f01ebe4f930b7b8d9d06a6a646566ff93c2ef765b349032a0",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "en",
+      "title": "Simple process",
+      "preview": {
+        "file": "flowchart-process-1-en.png",
+        "bytes": 9671,
+        "sha256": "a06e9bb9f58690057acba8da72507d18bf561c95669d1a951348555027717a32"
+      },
+      "file": "flowchart-process-1-en.template.koxora",
+      "bytes": 9988,
+      "sha256": "eaa9a2fc6c5684c0ab225a69d4663602a60bf54a7f32569dd450a6186ba32496",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Jednoduchý proces",
+      "preview": {
+        "file": "flowchart-process-1-cs.png",
+        "bytes": 9931,
+        "sha256": "9c901a4f415fe2062b7f94b015fa4b7662604c7961eec99671052e5950aeb7bd"
+      },
+      "file": "flowchart-process-1-cs.template.koxora",
+      "bytes": 10015,
+      "sha256": "91b1ec6b6f4528a90ddfde7db1fcbd06d0ad56e307c61bb0325a1c587d2dfe48",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "es",
+      "title": "Proceso sencillo",
+      "preview": {
+        "file": "flowchart-process-1-es.png",
+        "bytes": 9512,
+        "sha256": "219687241afd090474b9d935bd89a89a562443d5607d102098acb985717823b2"
+      },
+      "file": "flowchart-process-1-es.template.koxora",
+      "bytes": 10001,
+      "sha256": "850665ece5f30f2ac6482957804c2a89b86d2f0a1285d83b377dc5d316623582",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Processus simple",
+      "preview": {
+        "file": "flowchart-process-1-fr.png",
+        "bytes": 9817,
+        "sha256": "1c970bd26fc4effb6308f21d0a8f9b9f9d6d06c960cf0059e7f7de65c4f08abd"
+      },
+      "file": "flowchart-process-1-fr.template.koxora",
+      "bytes": 10009,
+      "sha256": "fc99ce7fa7fc0dad7f0b078f3c30c40fa3ef6b04ea9c7bf0471cf3a580429413",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "it",
+      "title": "Processo semplice",
+      "preview": {
+        "file": "flowchart-process-1-it.png",
+        "bytes": 9723,
+        "sha256": "6652cf1930f07d6dd0db7a945245edab9289f27b43ef5114be970b2a5a82abb3"
+      },
+      "file": "flowchart-process-1-it.template.koxora",
+      "bytes": 10010,
+      "sha256": "8172a44c455133b70576985b2cc60a493aaa920302d912b83a102ad058dd8c88",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Eenvoudig proces",
+      "preview": {
+        "file": "flowchart-process-1-nl.png",
+        "bytes": 9999,
+        "sha256": "d7f92b695bc57674e2ec1f84047d128f57dc43282aa693f870efccbb7e286d9b"
+      },
+      "file": "flowchart-process-1-nl.template.koxora",
+      "bytes": 10003,
+      "sha256": "950d4931d3c0102eeda4e57548e658d854a9cc188e674ae3d2c2bb5114d7db86",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Prosty proces",
+      "preview": {
+        "file": "flowchart-process-1-pl.png",
+        "bytes": 10505,
+        "sha256": "09018f7af2020996ca1aede11d8ab147b6c918f0cbe417aabaa47a27edd6e124"
+      },
+      "file": "flowchart-process-1-pl.template.koxora",
+      "bytes": 9994,
+      "sha256": "4415482d0470c0002f5fbf3dc4b1b79f096acc82818a435ad6478ee8d529c44a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Processo simples",
+      "preview": {
+        "file": "flowchart-process-1-pt-BR.png",
+        "bytes": 9382,
+        "sha256": "f1017eb5ea99a4dde1939fa5caf51027f2cf166f8c7c8803fca5829c9d1be852"
+      },
+      "file": "flowchart-process-1-pt-BR.template.koxora",
+      "bytes": 10000,
+      "sha256": "333c2349406bac91017e95b9c218a72de2917d15cf56a241d2245c287e9ef3bf",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Enkel process",
+      "preview": {
+        "file": "flowchart-process-1-sv.png",
+        "bytes": 9734,
+        "sha256": "eddd42f7092a8d3c4507a5fb5e3b4c4412c51a19a20ac6e77a743478f95dfbd8"
+      },
+      "file": "flowchart-process-1-sv.template.koxora",
+      "bytes": 9990,
+      "sha256": "1cbe86cde38a28a00d2944d6c9b6edf70844606c393b111922e1577174e067ef",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Basit süreç",
+      "preview": {
+        "file": "flowchart-process-1-tr.png",
+        "bytes": 9926,
+        "sha256": "3d319039f6a17a1aaab466c3645b24475b3aa8dd4e713ade9e07ee523c8aa55d"
+      },
+      "file": "flowchart-process-1-tr.template.koxora",
+      "bytes": 9996,
+      "sha256": "6a10ab4ed069447d3c760cc619333783801536ed0604270add6450607e01f8a0",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Proces simplu",
+      "preview": {
+        "file": "flowchart-process-1-ro.png",
+        "bytes": 10075,
+        "sha256": "5d809e368e5927358b8a01540372a197ea6ae640b06a5cd8ec5267b18395a5bb"
+      },
+      "file": "flowchart-process-1-ro.template.koxora",
+      "bytes": 9999,
+      "sha256": "a38d81022b8bd796f5501ce38785aed91be6e660ab39f67e9d25de2e770798fd",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-process",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Простий процес",
+      "preview": {
+        "file": "flowchart-process-1-uk.png",
+        "bytes": 10247,
+        "sha256": "bb46055bf47b7a640a25cca08b4aa5adce016ef7203bf9627c5d009f2b86ad99"
+      },
+      "file": "flowchart-process-1-uk.template.koxora",
+      "bytes": 10096,
+      "sha256": "e5bc56120e5dd282f7a5da3ac64f3e76a6ebad871461283f6678bca9857a57c4",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "de",
+      "title": "Entscheidungsablauf",
+      "preview": {
+        "file": "flowchart-decision-1-de.png",
+        "bytes": 11129,
+        "sha256": "599fb0a61d70ce365b02d108592e727921ef6ff9ef019ca57522fed5fc1d2766"
+      },
+      "file": "flowchart-decision-1-de.template.koxora",
+      "bytes": 11501,
+      "sha256": "1bac533492544641847f71367f819ce5747ae95e430efeceb9adbb004174294b",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "en",
+      "title": "Decision flow",
+      "preview": {
+        "file": "flowchart-decision-1-en.png",
+        "bytes": 11025,
+        "sha256": "a95386a881dc9baa804f842c5fe460b0dc4e58087feda3603e9c0c0d4b17473b"
+      },
+      "file": "flowchart-decision-1-en.template.koxora",
+      "bytes": 11468,
+      "sha256": "936eb79028a79e929304333faea3ed3d026091669c8b5d6d79bd4163a2c1dc10",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Rozhodovací diagram",
+      "preview": {
+        "file": "flowchart-decision-1-cs.png",
+        "bytes": 11595,
+        "sha256": "455460631db6d444302c802e4217f336ab8b6bf74a1566fa9fefe0d57468d0e5"
+      },
+      "file": "flowchart-decision-1-cs.template.koxora",
+      "bytes": 11515,
+      "sha256": "8c49e083862636d4114e715a4ca5b95ce52b28919d8ab0b78a9c4decb7f83a55",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "es",
+      "title": "Flujo de decisión",
+      "preview": {
+        "file": "flowchart-decision-1-es.png",
+        "bytes": 11290,
+        "sha256": "5ea829418f99a221de01e76c4746ffd82b2ff997a135d12ae37eed08a777e3c0"
+      },
+      "file": "flowchart-decision-1-es.template.koxora",
+      "bytes": 11502,
+      "sha256": "c30c9a28e07fd31e477f71f42b3e833368c45ecbaf31d133729bd8588fae7757",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Parcours de décision",
+      "preview": {
+        "file": "flowchart-decision-1-fr.png",
+        "bytes": 11284,
+        "sha256": "4c665f2b5c900d919e7c37e4e5c789b3d3fdd363ab795f731c73b84b213f9336"
+      },
+      "file": "flowchart-decision-1-fr.template.koxora",
+      "bytes": 11518,
+      "sha256": "97b5cb4b828c08de4a77b2007d78829d8e10753f33e553f37bd74a73d7854236",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "it",
+      "title": "Flusso decisionale",
+      "preview": {
+        "file": "flowchart-decision-1-it.png",
+        "bytes": 10821,
+        "sha256": "2c2fc9db0ec8efdb7c19aaec4a5336af916790d9480314fadddcdfefe4fa42b7"
+      },
+      "file": "flowchart-decision-1-it.template.koxora",
+      "bytes": 11490,
+      "sha256": "f253598ce595601cdb0ad4514423033fcb4dd17aa0412eb709086a66364d6dbf",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Beslisschema",
+      "preview": {
+        "file": "flowchart-decision-1-nl.png",
+        "bytes": 11795,
+        "sha256": "4b1ee34c5137b5ccd6f372def9e46a3a0437a740e06baa81c5e0088ecbcec731"
+      },
+      "file": "flowchart-decision-1-nl.template.koxora",
+      "bytes": 11480,
+      "sha256": "f9fa43b417a9896e12cb2e5fda1f5e6cfc870321e309e11a2a036a821b080cfb",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Schemat decyzyjny",
+      "preview": {
+        "file": "flowchart-decision-1-pl.png",
+        "bytes": 11917,
+        "sha256": "f0578d23d06e0acd72e9b1a6bed501ad0d3039d35024477a94be0a0208ce363d"
+      },
+      "file": "flowchart-decision-1-pl.template.koxora",
+      "bytes": 11502,
+      "sha256": "bf665162717257421032096b8f03f90337c850a2c8abfb968b58748b75e1cf91",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Fluxo de decisão",
+      "preview": {
+        "file": "flowchart-decision-1-pt-BR.png",
+        "bytes": 11357,
+        "sha256": "de9d290f5b8ab3bf9eb877e87edafe69c25f66dd74b13110a1dbbf4c35589a6b"
+      },
+      "file": "flowchart-decision-1-pt-BR.template.koxora",
+      "bytes": 11498,
+      "sha256": "825918845b8b5b7111e91d9863e9d79f33ac8b7c8691e6c348c65d5faf6fe517",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Beslutsflöde",
+      "preview": {
+        "file": "flowchart-decision-1-sv.png",
+        "bytes": 11093,
+        "sha256": "38948785f45a7aecb2d630dd3b1cc66ee33b86042f446b8f2ee0b83b1bf18ed8"
+      },
+      "file": "flowchart-decision-1-sv.template.koxora",
+      "bytes": 11476,
+      "sha256": "b7d47e4c975c35b02534f772b71a3939c2de609d440c54cf40f33f94bbf8d3df",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Karar akışı",
+      "preview": {
+        "file": "flowchart-decision-1-tr.png",
+        "bytes": 11710,
+        "sha256": "32a8e82df9f7c4217a50d3f2392f2a374b043c27c959e878489b94fd4584ec1f"
+      },
+      "file": "flowchart-decision-1-tr.template.koxora",
+      "bytes": 11499,
+      "sha256": "14c3ffa81e81dbe6a30869f911730ab6a9417101d6f104ce560a704c069f64ee",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Flux decizional",
+      "preview": {
+        "file": "flowchart-decision-1-ro.png",
+        "bytes": 11287,
+        "sha256": "9328c9f9e671a3cf7c9e8a0721531478c827e18f355e6dee9032122acf9a4ff4"
+      },
+      "file": "flowchart-decision-1-ro.template.koxora",
+      "bytes": 11493,
+      "sha256": "4de776ec5601d049fe5b5695a6dbecd822217bce6d102fd0e7f774e9b00f86ae",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-decision",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Блок-схема ухвалення рішення",
+      "preview": {
+        "file": "flowchart-decision-1-uk.png",
+        "bytes": 11701,
+        "sha256": "50df0b8639b780a1f307355d3a54155835ed948761ce8aff7f89024d6c55c020"
+      },
+      "file": "flowchart-decision-1-uk.template.koxora",
+      "bytes": 11702,
+      "sha256": "11dd2e035b47c29ca6351f6c3f61bd4483ed50986b1e74f81aa81541c03c4a8f",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "de",
+      "title": "Freigabe und Nacharbeit",
+      "preview": {
+        "file": "flowchart-approval-1-de.png",
+        "bytes": 20138,
+        "sha256": "e1431d88f64ec56ece22ded08d0aae49b30e9c8bbef72a0255335f390020de07"
+      },
+      "file": "flowchart-approval-1-de.template.koxora",
+      "bytes": 15961,
+      "sha256": "b178c49d1018944d702aca29aba88ac6a82652d7f762dd72e4ed3bc9bdf7937b",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "en",
+      "title": "Approval and rework",
+      "preview": {
+        "file": "flowchart-approval-1-en.png",
+        "bytes": 18329,
+        "sha256": "6ca3d2f9638076579c76dff3cf20c1a775d7dface69b5809bc428ce7ac604302"
+      },
+      "file": "flowchart-approval-1-en.template.koxora",
+      "bytes": 15885,
+      "sha256": "263cbc13df0a85a6c5726e465caa5720e2980e28839645246c1966271aa9c25f",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Schvalování a přepracování",
+      "preview": {
+        "file": "flowchart-approval-1-cs.png",
+        "bytes": 19285,
+        "sha256": "2b183be707d448643e302c9416f3339e3ce7ffc95bc35070b7a31b1d1c42054f"
+      },
+      "file": "flowchart-approval-1-cs.template.koxora",
+      "bytes": 15967,
+      "sha256": "4d312046418ccd6afb2b43a1c9a19561089ca084615fbba0ebe1bd827af3c9b1",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "es",
+      "title": "Aprobación y correcciones",
+      "preview": {
+        "file": "flowchart-approval-1-es.png",
+        "bytes": 18822,
+        "sha256": "e23d5e22146d0d566d3cfe8970b688704fde31f4e38ce13d4f2c3ff0b0af5a2c"
+      },
+      "file": "flowchart-approval-1-es.template.koxora",
+      "bytes": 15947,
+      "sha256": "955de5e4bdc0f93e916a6e19515d08ee6a5a3d021d6e2ba5754cbd03466ba767",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Approbation et révision",
+      "preview": {
+        "file": "flowchart-approval-1-fr.png",
+        "bytes": 20220,
+        "sha256": "eef5639e05b71fecb9b2af21abdc9f0a02b1cbe8132f18dc298dcdc99977d53a"
+      },
+      "file": "flowchart-approval-1-fr.template.koxora",
+      "bytes": 15992,
+      "sha256": "1d8094917475f515b6c4970fcab60679fcd4106dcfa1cab70707a39043a4512a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "it",
+      "title": "Approvazione e revisione",
+      "preview": {
+        "file": "flowchart-approval-1-it.png",
+        "bytes": 18674,
+        "sha256": "82f31a1da0cf67e4f07b23d51b581982201429b3eefda1dfe842945b94b3d5c4"
+      },
+      "file": "flowchart-approval-1-it.template.koxora",
+      "bytes": 15942,
+      "sha256": "908c7e026cae59a6dd1b3e7bfb477c957db3ba059c722a610bf918949d3469b8",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Goedkeuren en aanpassen",
+      "preview": {
+        "file": "flowchart-approval-1-nl.png",
+        "bytes": 19962,
+        "sha256": "43f233d5cc0098551c48e0510930f9465a99cf57ec32c9503302d35e3d431b29"
+      },
+      "file": "flowchart-approval-1-nl.template.koxora",
+      "bytes": 15948,
+      "sha256": "fee545d8722c641bb64762f445663eddf293718257f79dac9042e4787d1fc1e4",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Zatwierdzanie i poprawki",
+      "preview": {
+        "file": "flowchart-approval-1-pl.png",
+        "bytes": 19456,
+        "sha256": "08c794a6ebe641a48ca69478c22a54be47ea3838a59be7b070f98d9b7af84a5e"
+      },
+      "file": "flowchart-approval-1-pl.template.koxora",
+      "bytes": 15936,
+      "sha256": "6de33b37b0dc50551148c773e930172f6210d30ad2c8ff28a0415f15a88ade1a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Aprovação e ajustes",
+      "preview": {
+        "file": "flowchart-approval-1-pt-BR.png",
+        "bytes": 19086,
+        "sha256": "ee08d7858860b24cdf9d540aa594c822fbaff9ebc4e4164a40e472a532c96e0f"
+      },
+      "file": "flowchart-approval-1-pt-BR.template.koxora",
+      "bytes": 15930,
+      "sha256": "ce0c7a785ce8b56096d020cca09561706d176a147de17b9611a0f60d4235e20c",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Godkännande och omarbetning",
+      "preview": {
+        "file": "flowchart-approval-1-sv.png",
+        "bytes": 19271,
+        "sha256": "805034f9e6f569ffb935c9f47975d425dc4b80fd8c2862f693ea9683819dfc99"
+      },
+      "file": "flowchart-approval-1-sv.template.koxora",
+      "bytes": 15957,
+      "sha256": "f3be245b33c226e4d7a230cc15663126caf9408eeabd47b247fe48a34dd67af2",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Onay ve düzeltme",
+      "preview": {
+        "file": "flowchart-approval-1-tr.png",
+        "bytes": 19636,
+        "sha256": "2b0a77c2d6d61e36da1c3504e5b6671d0fb5869d9ba36e3251ad5d63930612dc"
+      },
+      "file": "flowchart-approval-1-tr.template.koxora",
+      "bytes": 15930,
+      "sha256": "79342f1f366987ac19a2bbab7e3ef040007e9f1390248aab5d9699173b06f5ce",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Aprobare și revizuire",
+      "preview": {
+        "file": "flowchart-approval-1-ro.png",
+        "bytes": 18985,
+        "sha256": "8719c7c3339654a455a0e3d5d01d3ad0fa0642f2de3ae38b4b4f01ec2de60e5b"
+      },
+      "file": "flowchart-approval-1-ro.template.koxora",
+      "bytes": 15945,
+      "sha256": "adecfb9fbcfcd58c0a4969fbbbc64fe746147586a8ddb256594bc57216173e4f",
+      "publisher": "koxora"
+    },
+    {
+      "id": "flowchart-approval",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Схвалення й доопрацювання",
+      "preview": {
+        "file": "flowchart-approval-1-uk.png",
+        "bytes": 19643,
+        "sha256": "89f3743657f28a61725da69d5eed4508630d3ffbac2e417e239f847c5d194c7b"
+      },
+      "file": "flowchart-approval-1-uk.template.koxora",
+      "bytes": 16194,
+      "sha256": "742039e194bfe30bfea5280edb97645439d120930499cb2b25779be234a85e22",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "de",
+      "title": "Serviceanfrage",
+      "preview": {
+        "file": "swimlane-service-request-1-de.png",
+        "bytes": 19361,
+        "sha256": "d3330141d97f4467635235e13f746585d5ad76eb1f30f612c89cc516fa2dfbea"
+      },
+      "file": "swimlane-service-request-1-de.template.koxora",
+      "bytes": 15397,
+      "sha256": "3aa2e42d0124ae211f415ad4155a951fe8ffaa3cef06344075c1ab8bcf34de43",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "en",
+      "title": "Service request",
+      "preview": {
+        "file": "swimlane-service-request-1-en.png",
+        "bytes": 17436,
+        "sha256": "9cb746a06e891850e8c7f8ee8c76140b2c58cc589c562374516d7478a052aba0"
+      },
+      "file": "swimlane-service-request-1-en.template.koxora",
+      "bytes": 15368,
+      "sha256": "3f7f3e1c54e36d60ed68db43b54c045028af60c1f72232d819a54f5b072b0679",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Požadavek na službu",
+      "preview": {
+        "file": "swimlane-service-request-1-cs.png",
+        "bytes": 18188,
+        "sha256": "7c189605f26d8009bbabd9fa94e73954047115a4cb34d70241d3b8af33c6a457"
+      },
+      "file": "swimlane-service-request-1-cs.template.koxora",
+      "bytes": 15414,
+      "sha256": "30b19e3a062d1d126a18570fbf46f44c41917b09b5d65847be46f4eeeaa8bf25",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "es",
+      "title": "Solicitud de servicio",
+      "preview": {
+        "file": "swimlane-service-request-1-es.png",
+        "bytes": 18658,
+        "sha256": "156d71214a6c0041cea2effee5528c791a41178701bf20cc09a0d9353d2d5034"
+      },
+      "file": "swimlane-service-request-1-es.template.koxora",
+      "bytes": 15429,
+      "sha256": "37cf041d64a6a2cf807a81031bed5564cc91c001414c162a28268d09edb7e0bb",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Demande de service",
+      "preview": {
+        "file": "swimlane-service-request-1-fr.png",
+        "bytes": 18626,
+        "sha256": "d127f51edc2f9ba2708ff34afd2ea925b103857cbf87f7daebd144c3ce74b781"
+      },
+      "file": "swimlane-service-request-1-fr.template.koxora",
+      "bytes": 15422,
+      "sha256": "8b8e0530c51323057da46765a1fc4b3cf959b4202cf56853e4063e334878ce76",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "it",
+      "title": "Richiesta di assistenza",
+      "preview": {
+        "file": "swimlane-service-request-1-it.png",
+        "bytes": 18143,
+        "sha256": "2c331a08127d515998961f5f45212231b842e95a8ce53fe18f1793231f4def37"
+      },
+      "file": "swimlane-service-request-1-it.template.koxora",
+      "bytes": 15433,
+      "sha256": "3c6e829e1652e6abb2e776424a5681f47602c34e8743357715cb9e86d2cf3c62",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Serviceverzoek",
+      "preview": {
+        "file": "swimlane-service-request-1-nl.png",
+        "bytes": 18963,
+        "sha256": "9fa8f7be1770a7b9d7a5063e32c54b8c925dd90d29d5b5f83ec878b00a7f8a7c"
+      },
+      "file": "swimlane-service-request-1-nl.template.koxora",
+      "bytes": 15390,
+      "sha256": "107f5851a6f8855ec44a6401b304babb22c448d13f9ece7b6786dd89030b000c",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Zgłoszenie serwisowe",
+      "preview": {
+        "file": "swimlane-service-request-1-pl.png",
+        "bytes": 21214,
+        "sha256": "69c9b9c83c4bacd9ba5e70dc96d8476cc8ddfb7a207679bda64685514337b26b"
+      },
+      "file": "swimlane-service-request-1-pl.template.koxora",
+      "bytes": 15463,
+      "sha256": "01c36b042b01104f220ad41dba2077be70ef4709a5a6d62c2d7aa842d97d8f46",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Solicitação de serviço",
+      "preview": {
+        "file": "swimlane-service-request-1-pt-BR.png",
+        "bytes": 19027,
+        "sha256": "32ff2d5119cb778c01bf0dbc9b2b322ecdb6a0764e636a24edf2bce7d2b04b01"
+      },
+      "file": "swimlane-service-request-1-pt-BR.template.koxora",
+      "bytes": 15449,
+      "sha256": "c99e16cfd6bc5940586b215f05b0fa1ce3d49e6db53fe9ae6d505e4572e82170",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Serviceärende",
+      "preview": {
+        "file": "swimlane-service-request-1-sv.png",
+        "bytes": 18259,
+        "sha256": "5daa8a688657f653608162de49f4719bee583b7c8b83fe1714cad49bd0fb623d"
+      },
+      "file": "swimlane-service-request-1-sv.template.koxora",
+      "bytes": 15392,
+      "sha256": "9393d068e42f9a5f908f15cfd5f993e37bedbb512632eee8cebd81bf4c0c3967",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Hizmet talebi",
+      "preview": {
+        "file": "swimlane-service-request-1-tr.png",
+        "bytes": 16835,
+        "sha256": "ff573d0bc6ddfd52dd9f3a049f25ab4ab76414cc396a13afb7ef415c5cb26c24"
+      },
+      "file": "swimlane-service-request-1-tr.template.koxora",
+      "bytes": 15392,
+      "sha256": "efbec098fed3bbccd587d2d9560c94b0192443ab43b8792c08e6c0ed96318315",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Cerere de servicii",
+      "preview": {
+        "file": "swimlane-service-request-1-ro.png",
+        "bytes": 19587,
+        "sha256": "c3501a932d4285e591d547c5b7a20435990f14c2f5d40971709251e28fe805d2"
+      },
+      "file": "swimlane-service-request-1-ro.template.koxora",
+      "bytes": 15442,
+      "sha256": "499e238539ea931c44f80e2ca1382e7b6c797d8dffa4f02024d23f743bb64d56",
+      "publisher": "koxora"
+    },
+    {
+      "id": "swimlane-service-request",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Запит на послугу",
+      "preview": {
+        "file": "swimlane-service-request-1-uk.png",
+        "bytes": 17995,
+        "sha256": "15bd12d51d54d9bea718f92e50723b3c53ceb1a8bb6ef6dc3f0b8e361a21df77"
+      },
+      "file": "swimlane-service-request-1-uk.template.koxora",
+      "bytes": 15565,
+      "sha256": "b2ffd8a2923b94a433726621803dcd72238153eac1032a345166db261b2c777a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "de",
+      "title": "Kleines Team",
+      "preview": {
+        "file": "organization-team-1-de.png",
+        "bytes": 11567,
+        "sha256": "e00776f8eadb06bd0072e13537dc5b1d3bfde66f2940b94fe10edc39105c2609"
+      },
+      "file": "organization-team-1-de.template.koxora",
+      "bytes": 10018,
+      "sha256": "25168cd8d7bb137fc4eed901136f81f95cbbf550d4d7dca5293705430fe5b64c",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "en",
+      "title": "Small team",
+      "preview": {
+        "file": "organization-team-1-en.png",
+        "bytes": 11485,
+        "sha256": "13e10a9c8144ed8baa1fd2edd57f8ddcfc07e4a3dbbeab48c5999794f69a58b4"
+      },
+      "file": "organization-team-1-en.template.koxora",
+      "bytes": 10007,
+      "sha256": "1e7745b0729eb326f1054e4617ea8bb5f904d5ffe589d55d0f35495032d28900",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Malý tým",
+      "preview": {
+        "file": "organization-team-1-cs.png",
+        "bytes": 10754,
+        "sha256": "a019625d8f4ab61ee3e6e916842e52159fde5dcd9080bcd344eb6a860fb7f152"
+      },
+      "file": "organization-team-1-cs.template.koxora",
+      "bytes": 10003,
+      "sha256": "f87d32a4b1d14a7eefdc7c2ca3469bb0e5a90422c91567cbadeb34ab6b04559e",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "es",
+      "title": "Equipo pequeño",
+      "preview": {
+        "file": "organization-team-1-es.png",
+        "bytes": 11713,
+        "sha256": "bc22b9fcbd280d8a6a10f66afc5bedb815e27e35c1aadac892f8bc4e36d5573a"
+      },
+      "file": "organization-team-1-es.template.koxora",
+      "bytes": 10036,
+      "sha256": "0aa0c1967c9937df92df9fbdb5b82d83ba64edbd7ff2086fe79809709c1e763c",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Petite équipe",
+      "preview": {
+        "file": "organization-team-1-fr.png",
+        "bytes": 13344,
+        "sha256": "1a28380d83acf156b48cbb566eaa153365c27ed354fe302b8d9085f7df50b9df"
+      },
+      "file": "organization-team-1-fr.template.koxora",
+      "bytes": 10046,
+      "sha256": "db21df235e0b8f0e74c51c2d416b26c6025ed82b7c13ee229e49661b4f7b9c67",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "it",
+      "title": "Piccolo team",
+      "preview": {
+        "file": "organization-team-1-it.png",
+        "bytes": 13374,
+        "sha256": "d293bc0dddabdc57446466efb560624c85fbacb5177036698641460d7e54a3f5"
+      },
+      "file": "organization-team-1-it.template.koxora",
+      "bytes": 10039,
+      "sha256": "2ed9672cc59289f538091ac8ac5a1ab69b0e3c626a73216ceb06de692bb70e8e",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Klein team",
+      "preview": {
+        "file": "organization-team-1-nl.png",
+        "bytes": 12164,
+        "sha256": "404b6c1a65cd146648584269f0ada6c705582028484ee747af49c08e2d0bb544"
+      },
+      "file": "organization-team-1-nl.template.koxora",
+      "bytes": 10015,
+      "sha256": "24f17480083440e705543dba028fc3affabf3ea05f783e836bd33b75b36cccfa",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Mały zespół",
+      "preview": {
+        "file": "organization-team-1-pl.png",
+        "bytes": 13402,
+        "sha256": "994724d01a6f078591aed0b8ea871d3ea454bd9cd80237492eeb62d820a8116f"
+      },
+      "file": "organization-team-1-pl.template.koxora",
+      "bytes": 10046,
+      "sha256": "d23fca53f4dc7e6aeb13257d44930ef91d742e544067d3a76962bbc855c6c20a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Equipe pequena",
+      "preview": {
+        "file": "organization-team-1-pt-BR.png",
+        "bytes": 12460,
+        "sha256": "33f9b66e055f6f508b728019c81c430bf59f7db66a0f0421e570aa5a2f24dd02"
+      },
+      "file": "organization-team-1-pt-BR.template.koxora",
+      "bytes": 10035,
+      "sha256": "964e5867dd07dff6a5450bd48bae32c5544c1cd8f4cc3ae84e805e3b9d1d1d97",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Litet team",
+      "preview": {
+        "file": "organization-team-1-sv.png",
+        "bytes": 10436,
+        "sha256": "c0083980fd94fb8b0ecbf188cdbb29c85e2aacd19a3d29d59bf8e8052fccf5a3"
+      },
+      "file": "organization-team-1-sv.template.koxora",
+      "bytes": 10002,
+      "sha256": "4ff6975e7608b01a9169047cf5487eeb5534783aa04ffa5892a1013992825bd4",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Küçük ekip",
+      "preview": {
+        "file": "organization-team-1-tr.png",
+        "bytes": 11055,
+        "sha256": "51f533d4faf028184df89d88e52ad4fec961c5daa8ba18013729be4dffc57405"
+      },
+      "file": "organization-team-1-tr.template.koxora",
+      "bytes": 10022,
+      "sha256": "e2f12cae32461f3b785caa98981f2cf9a990dfe5f2cf9bc1b56f489936ccc8df",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Echipă mică",
+      "preview": {
+        "file": "organization-team-1-ro.png",
+        "bytes": 12759,
+        "sha256": "a0e343c48633cf3c191dbcd10881756b82f25e5398e1ab015b3dde5a95fd453c"
+      },
+      "file": "organization-team-1-ro.template.koxora",
+      "bytes": 10032,
+      "sha256": "b8734e2db2abd28c15f0845cd2474864b12d59795463192ba0903edbe37ceabd",
+      "publisher": "koxora"
+    },
+    {
+      "id": "organization-team",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Невелика команда",
+      "preview": {
+        "file": "organization-team-1-uk.png",
+        "bytes": 12207,
+        "sha256": "263bdd4d606ad5e672215c9aaa1cce2c2156dd67c39aacabdb11f9604d94dac0"
+      },
+      "file": "organization-team-1-uk.template.koxora",
+      "bytes": 10138,
+      "sha256": "fd65c7b9122d847ae5799946342fd59654386f97403a53e5b24707057b06da9a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "de",
+      "title": "Wochenplan",
+      "preview": {
+        "file": "planning-week-1-de.png",
+        "bytes": 18268,
+        "sha256": "0c8386c21e1838601e16d49c43b93ac16d7255754481c69914358573c3dfba7f"
+      },
+      "file": "planning-week-1-de.template.koxora",
+      "bytes": 12672,
+      "sha256": "1d8f8bc527f1c6b7f52c6bb89154d83b6d0ff464105b3503ec784411a3ccae2e",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "en",
+      "title": "Weekly plan",
+      "preview": {
+        "file": "planning-week-1-en.png",
+        "bytes": 16930,
+        "sha256": "1060003ff3df207e752df103fb84d7be1771e503c4bd68cae3e590eee2efd0fb"
+      },
+      "file": "planning-week-1-en.template.koxora",
+      "bytes": 12648,
+      "sha256": "09ebe92ee0817230eebf25e61e00a9e1b78ad977f7e133997528791acc8a9ec6",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Týdenní plán",
+      "preview": {
+        "file": "planning-week-1-cs.png",
+        "bytes": 17007,
+        "sha256": "4aff284ded2c7e80310caca1840ff2fbc9a4737bd3262bd01cbe2826e506f74e"
+      },
+      "file": "planning-week-1-cs.template.koxora",
+      "bytes": 12705,
+      "sha256": "7863cf154181a68d1e72ae1179f9524cad26ff6d3cf9ece4474eff9ec01a210d",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "es",
+      "title": "Plan semanal",
+      "preview": {
+        "file": "planning-week-1-es.png",
+        "bytes": 16556,
+        "sha256": "bc9da2fe755c93b10f2c55cd3ef32fbce828f49c1c606ab2090f006fbcaf6c58"
+      },
+      "file": "planning-week-1-es.template.koxora",
+      "bytes": 12680,
+      "sha256": "deaf32911c23ea0051a7816cdc3c6c896ee3a465956c0f9726177194b4434744",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Planning hebdomadaire",
+      "preview": {
+        "file": "planning-week-1-fr.png",
+        "bytes": 16303,
+        "sha256": "7a05e50ffadaf289ee3279dfb32c36d2ea52b350f21b8c71622c2628a7966a75"
+      },
+      "file": "planning-week-1-fr.template.koxora",
+      "bytes": 12723,
+      "sha256": "c2353e3f928a8a244501fd9e4b3d221d8138edaf4dba66315ba3b9773567bcbc",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "it",
+      "title": "Piano settimanale",
+      "preview": {
+        "file": "planning-week-1-it.png",
+        "bytes": 17566,
+        "sha256": "d997c032397f8da20253cd0c7bd59cd2f4b878a4a9467819cfacb6c7ec2e7498"
+      },
+      "file": "planning-week-1-it.template.koxora",
+      "bytes": 12727,
+      "sha256": "969a22a3ece595f594be583d80d9b8b5ff0bd8bdc669d3bda30c0ea063684940",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Weekplanning",
+      "preview": {
+        "file": "planning-week-1-nl.png",
+        "bytes": 17948,
+        "sha256": "e7f65e4ac61814788fff4431d50c22c0f711fdf57d63579cf1c91e6b9c222765"
+      },
+      "file": "planning-week-1-nl.template.koxora",
+      "bytes": 12669,
+      "sha256": "8fb29ef757b2d9fe3073c3d4d132c218d26efd79d2a2d1a6778bacf5acac6d89",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Plan tygodnia",
+      "preview": {
+        "file": "planning-week-1-pl.png",
+        "bytes": 18483,
+        "sha256": "f5684e3993e33b96148b109c9a8026c90e22d379297652719de89000a1290a25"
+      },
+      "file": "planning-week-1-pl.template.koxora",
+      "bytes": 12705,
+      "sha256": "db47221838546ee5922a9b4dce6819cda2a7e9ae16aee05d01494c50c82309e9",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Plano semanal",
+      "preview": {
+        "file": "planning-week-1-pt-BR.png",
+        "bytes": 19590,
+        "sha256": "c872b20f8ba669f20c76101bdf810addd5f1ac91ac090fd756eb5095428642b0"
+      },
+      "file": "planning-week-1-pt-BR.template.koxora",
+      "bytes": 12745,
+      "sha256": "a289870867a87f4b20aae1fee94e43bc576600f42a29b8e3e12fd7923b445c71",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Veckoplanering",
+      "preview": {
+        "file": "planning-week-1-sv.png",
+        "bytes": 18710,
+        "sha256": "c5931914303f252f4ff76fc535bf94d23da778b34595173a56d3af14786bca5a"
+      },
+      "file": "planning-week-1-sv.template.koxora",
+      "bytes": 12706,
+      "sha256": "4d7339ad60242422c3ef5bc2f9867c32041ffd81bcbfe8e332e5ff785508cc51",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Haftalık plan",
+      "preview": {
+        "file": "planning-week-1-tr.png",
+        "bytes": 17140,
+        "sha256": "8846638347558cb76315e419d4d9b0e97d378c9c58d134a1c3c54b7d7e87b196"
+      },
+      "file": "planning-week-1-tr.template.koxora",
+      "bytes": 12671,
+      "sha256": "e60595308cdffd0f35d06d455fec29a48ae5cc04fcf838362e5a4f321ae05121",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Plan săptămânal",
+      "preview": {
+        "file": "planning-week-1-ro.png",
+        "bytes": 16226,
+        "sha256": "3de44fd92c101bd79065ab386df95d3d16a19548ca3ad5ded6f20e48fbd59df8"
+      },
+      "file": "planning-week-1-ro.template.koxora",
+      "bytes": 12727,
+      "sha256": "f97a9d9ab45cba43c3140cc6837785c1026fa6d8cb2941712ce9babc7bac3fd2",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-week",
+      "kind": "project",
+      "locale": "uk",
+      "title": "План на тиждень",
+      "preview": {
+        "file": "planning-week-1-uk.png",
+        "bytes": 17725,
+        "sha256": "aedf204b6da121c810db075dac39b2787e62da87e846ad9129fbe6925292eeed"
+      },
+      "file": "planning-week-1-uk.template.koxora",
+      "bytes": 12910,
+      "sha256": "373cff930332394c5ac9a92b76d79915ef82323cc39999b3280fe2e7c3d1cdef",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "de",
+      "title": "Ziele und Schritte",
+      "preview": {
+        "file": "planning-goals-1-de.png",
+        "bytes": 11620,
+        "sha256": "83bc8ceb8c02d8df00ddb55c9d9bbbe706c3a957d6cecd243ba0ef72024e0201"
+      },
+      "file": "planning-goals-1-de.template.koxora",
+      "bytes": 10859,
+      "sha256": "f2f03fc89f1ac4f9b9e32db4c82d8d5ea0be5826a6ae4b3d7f6f9d1a1bf39aee",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "en",
+      "title": "Goals and steps",
+      "preview": {
+        "file": "planning-goals-1-en.png",
+        "bytes": 11183,
+        "sha256": "70fd00e2775fb97c3351c8a17bb9d67125bf51cf46f0cd8f6476380dfdd694a3"
+      },
+      "file": "planning-goals-1-en.template.koxora",
+      "bytes": 10826,
+      "sha256": "d938bb1db30f93373b53fbdb1f7ed8bf96bbc891d8c4f62328db90bd91d14d1e",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "cs",
+      "title": "Cíle a kroky",
+      "preview": {
+        "file": "planning-goals-1-cs.png",
+        "bytes": 11011,
+        "sha256": "c32eb349748b3b1020f8d1f44d1a4ff9d4071b48eaef53732eaa59bf580cdcbe"
+      },
+      "file": "planning-goals-1-cs.template.koxora",
+      "bytes": 10824,
+      "sha256": "a0ee02d6143f49cbea5b87db302b8a7a37d4d0c0edd8beab6dbcc0fd5552621a",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "es",
+      "title": "Objetivos y pasos",
+      "preview": {
+        "file": "planning-goals-1-es.png",
+        "bytes": 11993,
+        "sha256": "c04c52394dd538095aec47d4913a4cca8d6d343d81379b5d66a119318b361e81"
+      },
+      "file": "planning-goals-1-es.template.koxora",
+      "bytes": 10850,
+      "sha256": "23aac9aa93e9600f881daa2566afe73b14be9e0b5047618ab0707bd34ba96a43",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "fr",
+      "title": "Objectifs et étapes",
+      "preview": {
+        "file": "planning-goals-1-fr.png",
+        "bytes": 12339,
+        "sha256": "3be69a6392ccd2d949dd9baff611a5c523b7ef55fbebbead95f63fedac647e13"
+      },
+      "file": "planning-goals-1-fr.template.koxora",
+      "bytes": 10877,
+      "sha256": "7f65a2ad2d24aa05aa73837e0e0f5250e626c18a6aa3cfbaa458cb5e95395cb6",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "it",
+      "title": "Obiettivi e passaggi",
+      "preview": {
+        "file": "planning-goals-1-it.png",
+        "bytes": 12156,
+        "sha256": "776de4a3f768fe24d77b199a7e2a359942f0cfafb912aee5bc779f39dde900e0"
+      },
+      "file": "planning-goals-1-it.template.koxora",
+      "bytes": 10867,
+      "sha256": "5eaf02933a98f5de81eae06b0d39ae518e8e4ba7270e402784f1c0406f011ddc",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "nl",
+      "title": "Doelen en stappen",
+      "preview": {
+        "file": "planning-goals-1-nl.png",
+        "bytes": 11356,
+        "sha256": "1357b2dc50ba7e95d612f26b71822964290345d25d8a7ed40235b5467f1ca1ab"
+      },
+      "file": "planning-goals-1-nl.template.koxora",
+      "bytes": 10837,
+      "sha256": "b83d0e4fa837a142c0c4f30103bf9dce35c7632d2669d477298c05c19188fe25",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "pl",
+      "title": "Cele i kroki",
+      "preview": {
+        "file": "planning-goals-1-pl.png",
+        "bytes": 11483,
+        "sha256": "7c15818606de0d4161f7f5dce782963ce45e0a08059f1fac8b7d6b9649d7a74d"
+      },
+      "file": "planning-goals-1-pl.template.koxora",
+      "bytes": 10815,
+      "sha256": "1b74376e023e9f02b82c98ba74eac689a09ef1aadfa271a7cd9da11f5901b2e5",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "pt-BR",
+      "title": "Metas e etapas",
+      "preview": {
+        "file": "planning-goals-1-pt-BR.png",
+        "bytes": 11681,
+        "sha256": "f944055e906953352d4c34821ceee088654a0f47b461412b48b0f19dc3ed434e"
+      },
+      "file": "planning-goals-1-pt-BR.template.koxora",
+      "bytes": 10833,
+      "sha256": "f354bcfc5fbab92b65fd0bb1b89826e0989aca2ae853df1ea54993e06e6308e4",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "sv",
+      "title": "Mål och steg",
+      "preview": {
+        "file": "planning-goals-1-sv.png",
+        "bytes": 11517,
+        "sha256": "1f51c6af869e39907b07067ca930d39b449630aba996a56da7446a1143b4f6a2"
+      },
+      "file": "planning-goals-1-sv.template.koxora",
+      "bytes": 10827,
+      "sha256": "8e8ca553f478983a559c54bd1b9de3ffdcd1ff8e2e4696f17fdbdfbc55e5d44e",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "tr",
+      "title": "Hedefler ve adımlar",
+      "preview": {
+        "file": "planning-goals-1-tr.png",
+        "bytes": 11032,
+        "sha256": "30f326de308183f72d8934803d09dedb6ea90e0c03fd07ab980841858556ad10"
+      },
+      "file": "planning-goals-1-tr.template.koxora",
+      "bytes": 10854,
+      "sha256": "85c538b95851db294dc3712009a17afe1dbb880cedc0fead2206a50c17303d89",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "ro",
+      "title": "Obiective și pași",
+      "preview": {
+        "file": "planning-goals-1-ro.png",
+        "bytes": 11520,
+        "sha256": "3cefecc3bbf2860cd4e6025b08da718521f1c232d8ff4fb34958acbfe526cfd3"
+      },
+      "file": "planning-goals-1-ro.template.koxora",
+      "bytes": 10854,
+      "sha256": "2d263e23bfa35fa01ce26ed0fd42f3724b5dd0a5fc2ee2c9a9ab6b665f9b3176",
+      "publisher": "koxora"
+    },
+    {
+      "id": "planning-goals",
+      "kind": "project",
+      "locale": "uk",
+      "title": "Цілі та кроки",
+      "preview": {
+        "file": "planning-goals-1-uk.png",
+        "bytes": 11314,
+        "sha256": "4fc741c8bedaa97c87ebcbbc0d6bc58637740d5fa6995559308edf65f71a5606"
+      },
+      "file": "planning-goals-1-uk.template.koxora",
+      "bytes": 10920,
+      "sha256": "80d13c11a163d090e4b528d892c08bfeac3caca5d1a0de8d696a09c97709d735",
+      "publisher": "koxora"
+    },
+    {
+      "id": "en-gb",
+      "kind": "language",
+      "locale": "en-GB",
+      "count": 1375,
+      "preview": "New project",
+      "file": "studio-0.4.0-en-GB-2.json",
+      "bytes": 78245,
+      "sha256": "800bf4eaec603a3919b30d9f1eb8cf5947c0106d26bff74503abd4eb7e6454e0",
+      "publisher": "koxora"
+    },
+    {
+      "id": "de-ch",
+      "kind": "language",
+      "locale": "de-CH",
+      "count": 1375,
+      "preview": "Neues Projekt",
+      "file": "studio-0.4.0-de-CH-2.json",
+      "bytes": 85762,
+      "sha256": "5645af98299d14492135b53f7aa60d77cbe1986a42e0269a891bf764f397e775",
+      "publisher": "koxora"
+    },
+    {
+      "id": "fr-ca",
+      "kind": "language",
+      "locale": "fr-CA",
+      "count": 1375,
+      "preview": "Nouveau projet",
+      "file": "studio-0.4.0-fr-CA-2.json",
+      "bytes": 91257,
+      "sha256": "03dd576189cdb8aee220b51e0a47c93585e4648b838d44cb88307d622fca4568",
+      "publisher": "koxora"
+    },
+    {
+      "id": "fjord",
+      "kind": "appearance",
+      "preview": {
+        "version": 1,
+        "name": "Fjord",
+        "accent": "#007e96",
+        "surface": "#56a1c9",
+        "brightness": 57,
+        "contrast": 57
+      },
+      "file": "fjord-1.appearance.json",
+      "bytes": 123,
+      "sha256": "4a4fc0e4b4a88bf0d54d7b0cd0acdb16c0f6a966d6463d9659c7dc9538118b6c",
+      "publisher": "koxora"
+    },
+    {
+      "id": "sakura",
+      "kind": "appearance",
+      "preview": {
+        "version": 1,
+        "name": "Sakura",
+        "accent": "#bb427e",
+        "surface": "#f593ad",
+        "brightness": 67,
+        "contrast": 47
+      },
+      "file": "sakura-1.appearance.json",
+      "bytes": 124,
+      "sha256": "b0faafeaa6cd42dee41382643dcd30a61561fee43b54872341bb4e4763068434",
+      "publisher": "koxora"
+    },
+    {
+      "id": "dune",
+      "kind": "appearance",
+      "preview": {
+        "version": 1,
+        "name": "Dune",
+        "accent": "#ad5d1f",
+        "surface": "#e9bb78",
+        "brightness": 59,
+        "contrast": 52
+      },
+      "file": "dune-1.appearance.json",
+      "bytes": 122,
+      "sha256": "f88b201e5c82c8fd725ad8c7eb8b1860066b97d241a566ea91ba860eca9af6f9",
+      "publisher": "koxora"
+    }
+  ]
+}

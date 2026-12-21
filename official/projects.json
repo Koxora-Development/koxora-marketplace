@@ -1,0 +1,431 @@
+[
+  {
+    "id": "release-gantt",
+    "titles": {
+      "en": "Gantt · Product launch",
+      "de": "Gantt · Produkteinführung"
+    },
+    "descriptions": {
+      "de": "Planen Sie Aufgaben in drei Phasen von der ersten Prüfung bis zum Meilenstein für die Freigabe.",
+      "en": "Plan work across three phases, from the first review to the release milestone."
+    }
+  },
+  {
+    "id": "uml-campus",
+    "titles": {
+      "en": "UML · Energy campus",
+      "de": "UML · Energiecampus"
+    },
+    "descriptions": {
+      "de": "Verfolgen Sie sieben Anlagenbereiche mit 57 bearbeitbaren Klassen und 56 Beziehungen.",
+      "en": "Trace seven equipment chains across 57 editable classes and 56 relationships."
+    }
+  },
+  {
+    "id": "uml-shop",
+    "titles": {
+      "en": "UML · Order processing",
+      "de": "UML · Bestellprozess"
+    },
+    "descriptions": {
+      "de": "Modellieren Sie Kundschaft, Warenkorb und Artikel mit editierbaren Attributen und Methoden.",
+      "en": "Model a customer, a shopping cart and line items with editable attributes and methods."
+    }
+  },
+  {
+    "id": "state-order",
+    "titles": {
+      "en": "UML · Order states",
+      "de": "UML · Bestellzustände"
+    },
+    "descriptions": {
+      "de": "Verfolgen Sie eine Bestellung vom Entwurf bis zur Lieferung oder zum Abbruch.",
+      "en": "Follow a purchase from draft through payment, dispatch and delivery or cancellation."
+    }
+  },
+  {
+    "id": "delivery-pipeline",
+    "titles": {
+      "en": "Build pipeline",
+      "de": "Build-Pipeline"
+    },
+    "descriptions": {
+      "de": "Prüfen Sie Quelldateien, führen Sie zwei Testreihen aus und erstellen Sie ein Paket.",
+      "en": "Check source files, run two independent test jobs and package the result."
+    }
+  },
+  {
+    "id": "kanban-board",
+    "titles": {
+      "en": "Kanban board",
+      "de": "Kanban-Board"
+    },
+    "descriptions": {
+      "de": "Ordnen Sie sechs Karten nach Bearbeitungsstand und verschieben Sie sie zwischen vier Spalten.",
+      "en": "Organize six cards by work status and move them between four columns."
+    }
+  },
+  {
+    "id": "sipoc",
+    "titles": {
+      "en": "SIPOC · Service desk",
+      "de": "SIPOC · Service-Desk"
+    },
+    "descriptions": {
+      "de": "Erfassen Sie Lieferanten, Eingaben, Prozess, Ergebnisse und Kunden einer Supportanfrage.",
+      "en": "Outline suppliers, inputs, process, outputs and customers for a support request."
+    }
+  },
+  {
+    "id": "quarter-roadmap",
+    "titles": {
+      "en": "Quarterly roadmap",
+      "de": "Quartalsplanung"
+    },
+    "descriptions": {
+      "de": "Planen Sie Ergebnisse und Prüfmeilensteine für vier Quartale.",
+      "en": "Arrange outcomes and review milestones across four quarters."
+    }
+  },
+  {
+    "id": "service-context",
+    "titles": {
+      "en": "C4 · System context",
+      "de": "C4 · Systemkontext"
+    },
+    "descriptions": {
+      "de": "Zeigen Sie einen Dienst mit seinen Abhängigkeiten von Zahlungsabwicklung und Versand.",
+      "en": "Describe a customer-facing service and its dependencies on payments and shipping."
+    }
+  },
+  {
+    "id": "use-cases",
+    "titles": {
+      "en": "UML · Library use cases",
+      "de": "UML · Bibliothek"
+    },
+    "descriptions": {
+      "de": "Verknüpfen Sie zwei Akteure mit Suche, Ausleihe und Rückgabe einer Bibliothek.",
+      "en": "Connect two actors to the search, loan and return functions of a library."
+    }
+  },
+  {
+    "id": "db-shop",
+    "titles": {
+      "en": "Database · Online shop",
+      "de": "Datenbank · Onlineshop"
+    },
+    "descriptions": {
+      "de": "Modellieren Sie Bestellungen, Positionen, Produkte, Kunden und Zahlungen mit Primär- und Fremdschlüsseln.",
+      "en": "Model orders, items, products, customers and payments with primary and foreign keys."
+    }
+  },
+  {
+    "id": "db-library",
+    "titles": {
+      "en": "Database · Library",
+      "de": "Datenbank · Bibliothek"
+    },
+    "descriptions": {
+      "de": "Unterscheiden Sie Titel und Exemplare und planen Sie die Ausleihe an Mitglieder.",
+      "en": "Distinguish titles from individual copies and track loans to members."
+    }
+  },
+  {
+    "id": "db-roles",
+    "titles": {
+      "en": "Database · Roles and permissions",
+      "de": "Datenbank · Rollen und Rechte"
+    },
+    "descriptions": {
+      "de": "Vergeben Sie Rollen und Berechtigungen über zwei n:m-Beziehungen mit Zuordnungstabellen.",
+      "en": "Assign roles to users and permission sets to roles through two many-to-many relationships."
+    }
+  },
+  {
+    "id": "db-inventory",
+    "titles": {
+      "en": "Database · Stock control",
+      "de": "Datenbank · Lagerverwaltung"
+    },
+    "descriptions": {
+      "de": "Verfolgen Sie Artikel vom Lager über den Stellplatz bis zur einzelnen Bestandsbewegung.",
+      "en": "Follow items from warehouses through storage bins to stock movements."
+    }
+  },
+  {
+    "id": "db-sensors",
+    "titles": {
+      "en": "Database · Sensor readings",
+      "de": "Datenbank · Sensordaten"
+    },
+    "descriptions": {
+      "de": "Verknüpfen Sie Messorte, Geräte und Sensoren mit Maßeinheiten, Messwerten und Alarmen.",
+      "en": "Link monitoring sites, devices and sensors with units, measurements and alerts."
+    }
+  },
+  {
+    "id": "data-model",
+    "titles": {
+      "en": "Entity model · Courses",
+      "de": "Datenmodell · Kurse"
+    },
+    "descriptions": {
+      "de": "Verknüpfen Sie Studierende, Anmeldungen, Kurse und Lehrkräfte mit Kardinalitäten.",
+      "en": "Connect students, enrolments, courses and instructors with cardinality labels."
+    }
+  },
+  {
+    "id": "isometric-closet",
+    "titles": {
+      "en": "Isometric server room",
+      "de": "Isometrischer Serverraum"
+    },
+    "descriptions": {
+      "de": "Ordnen Sie Switches, WLAN-Steuerung, Stromversorgung und Kühlung um ein Rack an.",
+      "en": "Arrange switches, wireless management, power and cooling around a rack."
+    }
+  },
+  {
+    "id": "campus-wifi",
+    "titles": {
+      "en": "Campus Wi-Fi",
+      "de": "Campus-WLAN"
+    },
+    "descriptions": {
+      "de": "Erweitern Sie das Gateway über einen PoE-Injektor um WLAN und kabelgebundene Endgeräte.",
+      "en": "Extend the gateway through a PoE injector to wireless and wired endpoints."
+    }
+  },
+  {
+    "id": "knowledge-outline",
+    "titles": {
+      "en": "Knowledge map",
+      "de": "Wissenslandkarte"
+    },
+    "descriptions": {
+      "de": "Gliedern Sie eine Untersuchung in Fragestellung, Belege, Methoden und Ergebnisse.",
+      "en": "Start a research map with a question, evidence, methods and conclusions."
+    }
+  },
+  {
+    "id": "mindmap-radial",
+    "titles": {
+      "de": "Radiale Mindmap",
+      "en": "Radial mind map",
+      "cs": "Paprsková myšlenková mapa",
+      "es": "Mapa mental radial",
+      "fr": "Carte mentale radiale",
+      "it": "Mappa mentale radiale",
+      "nl": "Radiale mindmap",
+      "pl": "Promienista mapa myśli",
+      "pt-BR": "Mapa mental radial",
+      "sv": "Radiell tankekarta",
+      "tr": "Radyal zihin haritası",
+      "ro": "Hartă mentală radială",
+      "uk": "Радіальна ментальна карта"
+    },
+    "descriptions": {
+      "de": "Ein Thema mit sechs umliegenden Zweigen erkunden.",
+      "en": "Explore one topic through six surrounding branches."
+    }
+  },
+  {
+    "id": "mindmap-tree",
+    "titles": {
+      "de": "Mindmap als Baum",
+      "en": "Tree mind map",
+      "cs": "Stromová myšlenková mapa",
+      "es": "Mapa mental en árbol",
+      "fr": "Carte mentale en arbre",
+      "it": "Mappa mentale ad albero",
+      "nl": "Mindmap in boomvorm",
+      "pl": "Drzewiasta mapa myśli",
+      "pt-BR": "Mapa mental em árvore",
+      "sv": "Trädformad tankekarta",
+      "tr": "Ağaç biçiminde zihin haritası",
+      "ro": "Hartă mentală arborescentă",
+      "uk": "Деревоподібна ментальна карта"
+    },
+    "descriptions": {
+      "de": "Eine Idee in drei Zweige und kleinere Schritte gliedern.",
+      "en": "Break an idea into three branches with smaller steps."
+    }
+  },
+  {
+    "id": "mindmap-study",
+    "titles": {
+      "de": "Lern-Mindmap",
+      "en": "Study mind map",
+      "cs": "Studijní myšlenková mapa",
+      "es": "Mapa mental de estudio",
+      "fr": "Carte mentale de révision",
+      "it": "Mappa mentale per lo studio",
+      "nl": "Mindmap voor studie",
+      "pl": "Mapa myśli do nauki",
+      "pt-BR": "Mapa mental de estudo",
+      "sv": "Tankekarta för studier",
+      "tr": "Ders çalışma zihin haritası",
+      "ro": "Hartă mentală pentru studiu",
+      "uk": "Навчальна ментальна карта"
+    },
+    "descriptions": {
+      "de": "Grundlagen, Beispiele, Übungen und Fragen sammeln.",
+      "en": "Collect concepts, examples, exercises and questions."
+    }
+  },
+  {
+    "id": "flowchart-process",
+    "titles": {
+      "de": "Einfacher Ablauf",
+      "en": "Simple process",
+      "cs": "Jednoduchý proces",
+      "es": "Proceso sencillo",
+      "fr": "Processus simple",
+      "it": "Processo semplice",
+      "nl": "Eenvoudig proces",
+      "pl": "Prosty proces",
+      "pt-BR": "Processo simples",
+      "sv": "Enkel process",
+      "tr": "Basit süreç",
+      "ro": "Proces simplu",
+      "uk": "Простий процес"
+    },
+    "descriptions": {
+      "de": "Eine kurze Abfolge vom Start bis zum Abschluss.",
+      "en": "A short sequence from start to completion."
+    }
+  },
+  {
+    "id": "flowchart-decision",
+    "titles": {
+      "de": "Entscheidungsablauf",
+      "en": "Decision flow",
+      "cs": "Rozhodovací diagram",
+      "es": "Flujo de decisión",
+      "fr": "Parcours de décision",
+      "it": "Flusso decisionale",
+      "nl": "Beslisschema",
+      "pl": "Schemat decyzyjny",
+      "pt-BR": "Fluxo de decisão",
+      "sv": "Beslutsflöde",
+      "tr": "Karar akışı",
+      "ro": "Flux decizional",
+      "uk": "Блок-схема ухвалення рішення"
+    },
+    "descriptions": {
+      "de": "Eine Entscheidung mit zwei beschrifteten Ergebnissen.",
+      "en": "One decision with two clearly labeled outcomes."
+    }
+  },
+  {
+    "id": "flowchart-approval",
+    "titles": {
+      "de": "Freigabe und Nacharbeit",
+      "en": "Approval and rework",
+      "cs": "Schvalování a přepracování",
+      "es": "Aprobación y correcciones",
+      "fr": "Approbation et révision",
+      "it": "Approvazione e revisione",
+      "nl": "Goedkeuren en aanpassen",
+      "pl": "Zatwierdzanie i poprawki",
+      "pt-BR": "Aprovação e ajustes",
+      "sv": "Godkännande och omarbetning",
+      "tr": "Onay ve düzeltme",
+      "ro": "Aprobare și revizuire",
+      "uk": "Схвалення й доопрацювання"
+    },
+    "descriptions": {
+      "de": "Zwei Prüfwege führen zur Freigabe eines Änderungsantrags. Anträge mit Änderungsbedarf gehen zur Überarbeitung zurück.",
+      "en": "Review a change request on two paths that join at approval, with a rework loop for requests that need changes."
+    }
+  },
+  {
+    "id": "swimlane-service-request",
+    "titles": {
+      "de": "Serviceanfrage",
+      "en": "Service request",
+      "cs": "Požadavek na službu",
+      "es": "Solicitud de servicio",
+      "fr": "Demande de service",
+      "it": "Richiesta di assistenza",
+      "nl": "Serviceverzoek",
+      "pl": "Zgłoszenie serwisowe",
+      "pt-BR": "Solicitação de serviço",
+      "sv": "Serviceärende",
+      "tr": "Hizmet talebi",
+      "ro": "Cerere de servicii",
+      "uk": "Запит на послугу"
+    },
+    "descriptions": {
+      "de": "Verfolge eine Anfrage von der anfragenden Person über den Service Desk bis zur Bearbeitung.",
+      "en": "Follow how a request moves from the requester through the service desk to fulfillment."
+    }
+  },
+  {
+    "id": "organization-team",
+    "titles": {
+      "de": "Kleines Team",
+      "en": "Small team",
+      "cs": "Malý tým",
+      "es": "Equipo pequeño",
+      "fr": "Petite équipe",
+      "it": "Piccolo team",
+      "nl": "Klein team",
+      "pl": "Mały zespół",
+      "pt-BR": "Equipe pequena",
+      "sv": "Litet team",
+      "tr": "Küçük ekip",
+      "ro": "Echipă mică",
+      "uk": "Невелика команда"
+    },
+    "descriptions": {
+      "de": "Eine Teamleitung und drei Aufgabenbereiche darstellen.",
+      "en": "Show a team lead and three areas of responsibility."
+    }
+  },
+  {
+    "id": "planning-week",
+    "titles": {
+      "de": "Wochenplan",
+      "en": "Weekly plan",
+      "cs": "Týdenní plán",
+      "es": "Plan semanal",
+      "fr": "Planning hebdomadaire",
+      "it": "Piano settimanale",
+      "nl": "Weekplanning",
+      "pl": "Plan tygodnia",
+      "pt-BR": "Plano semanal",
+      "sv": "Veckoplanering",
+      "tr": "Haftalık plan",
+      "ro": "Plan săptămânal",
+      "uk": "План на тиждень"
+    },
+    "descriptions": {
+      "de": "Fünf Wochentage mit Platz für Hauptaufgaben und Notizen.",
+      "en": "Five weekdays with space for a main task and notes."
+    }
+  },
+  {
+    "id": "planning-goals",
+    "titles": {
+      "de": "Ziele und Schritte",
+      "en": "Goals and steps",
+      "cs": "Cíle a kroky",
+      "es": "Objetivos y pasos",
+      "fr": "Objectifs et étapes",
+      "it": "Obiettivi e passaggi",
+      "nl": "Doelen en stappen",
+      "pl": "Cele i kroki",
+      "pt-BR": "Metas e etapas",
+      "sv": "Mål och steg",
+      "tr": "Hedefler ve adımlar",
+      "ro": "Obiective și pași",
+      "uk": "Цілі та кроки"
+    },
+    "descriptions": {
+      "de": "Ein Ziel, drei Schritte und ein Erfolgskriterium skizzieren.",
+      "en": "Outline a goal, three steps and a success measure."
+    }
+  }
+]

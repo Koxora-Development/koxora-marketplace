@@ -1,0 +1,15 @@
+## Marketplace item
+
+- Item name, kind and folder
+- What it helps someone do
+- Studio version and language
+- License, sources and third-party credits
+
+## Verification
+
+Describe how you tested this file in Studio and what happened after import.
+
+- [ ] I tested the exact file in a separate profile and checked it offline.
+- [ ] I reviewed all embedded content and the preview for private information and secrets.
+- [ ] I have permission to redistribute the files and included the required notices.
+- [ ] I ran the local checks or explained which checks still need to run.

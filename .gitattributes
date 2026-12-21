@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.koxora binary
+official/files/** -text

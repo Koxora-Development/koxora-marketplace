@@ -1,0 +1,39 @@
+{
+  "version": "0.4.0",
+  "source": "99ecbda48aeeee9e49d1d5d68898cbefeb07ac1e",
+  "locales": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "nl",
+    "pl",
+    "pt-BR",
+    "ro",
+    "sv",
+    "tr",
+    "uk"
+  ],
+  "entries": [
+    {
+      "language": "en-GB",
+      "file": "studio-0.4.0-en-GB-2.json",
+      "count": 1375,
+      "preview": "New project"
+    },
+    {
+      "language": "de-CH",
+      "file": "studio-0.4.0-de-CH-2.json",
+      "count": 1375,
+      "preview": "Neues Projekt"
+    },
+    {
+      "language": "fr-CA",
+      "file": "studio-0.4.0-fr-CA-2.json",
+      "count": 1375,
+      "preview": "Nouveau projet"
+    }
+  ]
+}

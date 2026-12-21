@@ -1,0 +1,31 @@
+# Koxora Marketplace
+
+[Browse the Marketplace](https://koxora.app/en/marketplace/) · [Official downloads](official/README.md) · [Contribute an item](CONTRIBUTING.md) · [Deutsch](docs/de.md)
+
+This is the public source for Koxora Studio Marketplace content. Download a template, language pack or theme without signing in. To contribute, open a pull request here with your GitHub account. No Koxora account is required.
+
+[![Isometric office network with a router, switch and wireless access point](official/files/office-1-en.png)](official/files/office-1-en.template.koxora?raw=true)
+
+## Find something to start with
+
+| Collection | Examples |
+| --- | --- |
+| [31 editable project templates](official/README.md#project-templates) | UML, Gantt, five database models, network diagrams, mind maps and more |
+| [Language packs](official/README.md#language-packs) | British English, Swiss German and Canadian French supplement the [13 built-in languages](official/languages.json) in Studio v0.4.0 |
+| [Themes](official/README.md#themes) | Fjord, Sakura and Dune |
+
+In Studio v0.4.0, open **Marketplace**. For a file from GitHub, choose **Import from file** and check the preview. Open **My templates** to create a separate project from an imported template. You can keep using downloaded items offline.
+
+## Share your work
+
+1. [Fork this repository](https://github.com/Koxora-Development/koxora-marketplace/fork) and create a branch.
+2. Add your work under `items/<slug>/`. Follow the [file formats and example](CONTRIBUTING.md).
+3. Test the item in Studio. Open a pull request against `main` and fill out the checklist.
+
+Koxora reviews each submission. Only Koxora maintains [official](official/README.md) and assigns the official badge. A community item's display name does not verify its author's identity. Licenses and credits for community items live alongside each item. For language packs derived from Studio, retain the [Studio source license](https://github.com/Koxora-Development/koxora/blob/99ecbda48aeeee9e49d1d5d68898cbefeb07ac1e/LICENSE) and notices.
+
+## How publication works
+
+The publishing service reads approved content from `main`. It validates the files and builds the website and Studio catalogs together. When enabled on the website, it checks for updates about every 15 minutes. A failed check keeps the previous catalog online. Forks, open pull requests, documentation and scripts are outside the download catalog. Studio downloads only from [koxora.app](https://koxora.app/en/marketplace/).
+
+Report problems with an item in [Marketplace issues](https://github.com/Koxora-Development/koxora-marketplace/issues). Include the item name, Studio version and what happened. For security reports follow the [private reporting instructions](https://github.com/Koxora-Development/koxora/blob/main/SECURITY.md).

@@ -1,0 +1,185 @@
+import { lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Keep in sync with Studio 0.4.0's marketplace and language pack readers.
+const repository = fileURLToPath(new URL('../', import.meta.url));
+const formats = {
+  project: ['.template.koxora', 4 * 1024 * 1024],
+  language: ['.json', 192 * 1024],
+  appearance: ['.appearance.json', 2048],
+};
+const builtIn = new Set('cs de en es fr it nl pl pt-BR ro sv tr uk'.split(' '));
+const fields = ['title', 'description', 'author', 'license', 'credits', 'studioVersion', 'kind', 'locale', 'file'];
+const utf8 = new TextDecoder('utf-8', { fatal: true });
+
+function requireValid(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function readFile(directory, name, limit) {
+  const path = join(directory, name);
+  const stat = lstatSync(path, { throwIfNoEntry: false });
+  requireValid(stat?.isFile() && stat.nlink === 1, name + ' must be a regular file without links.');
+  requireValid(stat.size > 0 && stat.size <= limit, name + ' must contain 1–' + limit + ' bytes.');
+  return readFileSync(path);
+}
+
+function readJSON(data, name) {
+  try {
+    return JSON.parse(utf8.decode(data));
+  } catch {
+    throw new Error(name + ' must contain valid UTF-8 JSON.');
+  }
+}
+
+function record(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function exactFields(data, names) {
+  return record(data) && Object.keys(data).length === names.length &&
+    names.every((key) => Object.hasOwn(data, key));
+}
+
+function plain(value, max, multiline = false) {
+  return typeof value === 'string' && value.length <= max && !!value.trim() &&
+    !/[\p{Cc}\p{Cs}\p{Bidi_Control}]/u.test(multiline ? value.replaceAll('\n', '') : value) &&
+    (multiline || !/[\u2028\u2029]/.test(value)) &&
+    !/<\/?[a-z][^>]*>|https?:\/\//i.test(value);
+}
+
+function validLocale(locale) {
+  try {
+    return locale.length <= 32 && /^[a-z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/.test(locale) &&
+      new Intl.Locale(locale).baseName === locale;
+  } catch {
+    return false;
+  }
+}
+
+function checkAppearance(data) {
+  const color = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+  const percent = (value) => Number.isInteger(value) && value >= 0 && value <= 100;
+  requireValid(exactFields(data, ['version', 'name', 'accent', 'surface', 'brightness', 'contrast']) &&
+    data.version === 1 && plain(data.name, 40), 'Expected a version 1 palette with a name of 1–40 characters.');
+  requireValid(color(data.accent) && color(data.surface), 'Use #RRGGBB for accent and surface.');
+  requireValid(percent(data.brightness) && percent(data.contrast), 'Brightness and contrast must be integers from 0 to 100.');
+}
+
+function checkPreview(directory) {
+  const png = readFile(directory, 'preview.png', 256 * 1024);
+  // Check the PNG signature, IHDR and IEND without decoding untrusted images.
+  const header = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
+  const end = Buffer.from('0000000049454e44ae426082', 'hex');
+  requireValid(png.length >= 45 && png.subarray(0, header.length).equals(header) &&
+    png.subarray(-end.length).equals(end), 'Expected a PNG preview.');
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  requireValid(width > 0 && width <= 1600 && height > 0 && height <= 800,
+    'Preview dimensions must be between 1×1 and 1600×800 pixels.');
+}
+
+function languageReference() {
+  const official = join(repository, 'official');
+  const files = join(official, 'files');
+  requireValid(lstatSync(official).isDirectory() && lstatSync(files).isDirectory(),
+    'Expected the official language reference without links.');
+  const name = 'studio-0.4.0-en-GB-2.json';
+  return readJSON(readFile(files, name, formats.language[1]), name).messages;
+}
+
+function tokens(text) {
+  return (text.match(/\{\w+\}/g) ?? []).sort().join(' ');
+}
+
+function checkLanguage(data, locale, catalogLocales) {
+  requireValid(!builtIn.has(locale), 'Studio already includes this locale.');
+  requireValid(exactFields(data, ['version', 'namespace', 'locale', 'label', 'direction', 'messages']) &&
+    data.version === 1 && data.namespace === 'studio' && data.locale === locale &&
+    plain(data.label, 60) && ['ltr', 'rtl'].includes(data.direction),
+    'Expected a version 1 Studio language pack matching the item locale.');
+  requireValid(!catalogLocales.has(locale), 'Another Marketplace pack already uses this locale.');
+  catalogLocales.add(locale);
+  requireValid(record(data.messages), 'Expected a messages object.');
+  const messages = Object.entries(data.messages);
+  requireValid(messages.length > 0 && messages.length <= 2048, 'Expected 1–2048 messages.');
+  requireValid(plain(data.messages['project.create'], 100), 'Expected a project.create preview of 1–100 characters.');
+  const base = languageReference();
+  for (const [key, value] of messages) {
+    requireValid(Object.hasOwn(base, key) && plain(value, 2048, true) &&
+      !/[{}]/.test(value.replace(/\{\w+\}/g, '')) && tokens(value) === tokens(base[key]),
+      'Invalid message key, text or placeholders.');
+  }
+  requireValid(Buffer.byteLength(JSON.stringify(data, null, 2) + '\n') <= formats.language[1],
+    'Published language pack would exceed 192 KiB.');
+}
+
+function checkItem(directory, slug, catalogLocales) {
+  const names = readdirSync(directory);
+  requireValid(names.includes('item.json') && names.includes('LICENSE'), 'Expected item.json and LICENSE.');
+  const item = readJSON(readFile(directory, 'item.json', 16 * 1024), 'item.json');
+  requireValid(exactFields(item, fields), 'Missing or unexpected item.json fields.');
+  for (const key of fields) {
+    if (key === 'credits' && item[key] === '') continue;
+    const max = key === 'author' ? 60 : key === 'title' ? 100 : Infinity;
+    requireValid(plain(item[key], max), 'Invalid plain text in item.json field ' + key + '.');
+  }
+  requireValid(item.author.trim().normalize('NFKC').toLowerCase() !== 'koxora', 'Koxora is reserved.');
+  requireValid(item.studioVersion === '0.4.0', 'Expected studioVersion 0.4.0.');
+  requireValid(Object.hasOwn(formats, item.kind), 'Unknown item kind.');
+  requireValid(item.kind === 'appearance' ? item.locale === 'und' : validLocale(item.locale),
+    'Use und for appearances and a canonical Studio locale for projects and languages.');
+
+  // Never use a path supplied in JSON, even for an otherwise valid item.
+  const [suffix, limit] = formats[item.kind];
+  const name = slug + suffix;
+  requireValid(item.file === name && names.includes(name), 'Expected payload ' + name + '.');
+  if (item.kind === 'project') {
+    requireValid(names.length === 4 && names.includes('preview.png'), 'Expected only one additional file, preview.png.');
+    checkPreview(directory);
+  } else {
+    requireValid(names.length === 3, 'Expected only item.json, LICENSE and one payload.');
+  }
+  const license = readFile(directory, 'LICENSE', 128 * 1024);
+  requireValid(!license.includes(0) && utf8.decode(license).trim(), 'Expected a non-empty UTF-8 license.');
+  const data = readFile(directory, name, limit);
+  if (item.kind === 'project') {
+    // Reviewers must import the template in Studio. Do not unpack submissions.
+    requireValid(data.subarray(0, 4).equals(Buffer.from('504b0304', 'hex')), 'Missing ZIP signature.');
+  } else if (item.kind === 'appearance') {
+    checkAppearance(readJSON(data, name));
+  } else {
+    checkLanguage(readJSON(data, name), item.locale, catalogLocales);
+  }
+}
+
+export function checkItems(root) {
+  const directory = join(root, 'items');
+  const stat = lstatSync(directory, { throwIfNoEntry: false });
+  if (!stat) return 0;
+  requireValid(stat.isDirectory(), 'items must be a directory without links.');
+  const slugs = readdirSync(directory);
+  const catalogLocales = new Set(['de-CH', 'en-GB', 'fr-CA']);
+  for (const slug of slugs) {
+    requireValid(/^[a-z][a-z0-9-]{0,39}$/.test(slug), 'Invalid item directory name.');
+    const path = join(directory, slug);
+    requireValid(lstatSync(path).isDirectory(), slug + ' must be a directory without links.');
+    try {
+      checkItem(path, slug, catalogLocales);
+    } catch (error) {
+      throw new Error(slug + ': ' + (error.code ? 'Cannot read files as UTF-8 or binary data.' : error.message));
+    }
+  }
+  return slugs.length;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try {
+    const count = checkItems(repository);
+    console.log('Checked ' + count + ' marketplace submission(s). Manual Studio review is still required.');
+  } catch (error) {
+    console.error(error.code ? 'Cannot read items.' : error.message);
+    process.exitCode = 1;
+  }
+}

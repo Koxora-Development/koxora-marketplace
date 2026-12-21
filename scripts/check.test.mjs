@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict';
+import { linkSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { checkItems } from './check.mjs';
+
+const palette = {
+  version: 1, name: 'Frost', accent: '#a3BC91', surface: '#111111', brightness: 0, contrast: 100,
+};
+const pack = {
+  version: 1, label: 'Deutsch (Österreich)', namespace: 'studio', locale: 'de-AT',
+  direction: 'ltr', messages: { 'project.create': 'Neues Projekt' },
+};
+
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(), 'koxora-check-'));
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  function add(slug, kind, locale, suffix, data) {
+    const path = join(root, 'items', slug);
+    mkdirSync(path, { recursive: true });
+    const file = slug + suffix;
+    const item = { title: 'Sample', description: 'Sample submission', license: 'MIT',
+      author: 'Sample author', credits: '', studioVersion: '0.4.0', file, kind, locale };
+    const metadata = (changes) => writeFileSync(join(path, 'item.json'), JSON.stringify({ ...item, ...changes }));
+    const payload = (value) => writeFileSync(join(path, file), Buffer.isBuffer(value) ? value : JSON.stringify(value));
+    metadata();
+    payload(data);
+    writeFileSync(join(path, 'LICENSE'), 'Sample license');
+    return { path, metadata, payload };
+  }
+  return { root, add, check: () => checkItems(root) };
+}
+
+test('allows an empty repository and all three payload formats', (t) => {
+  const { root, check, add } = fixture(t);
+  assert.equal(check(), 0);
+  mkdirSync(join(root, 'items'));
+  assert.equal(check(), 0);
+  add('frost', 'appearance', 'und', '.appearance.json', palette);
+  add('austrian', 'language', 'de-AT', '.json', pack);
+  const project = add('flow', 'project', 'en', '.template.koxora', Buffer.from('504b0304', 'hex'));
+  assert.throws(check, /preview.png/);
+  const file = join(project.path, 'preview.png');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+  writeFileSync(file, Buffer.alloc(256 * 1024 + 1));
+  assert.throws(check, /bytes/);
+  writeFileSync(file, 'invalid');
+  assert.throws(check, /PNG/);
+  for (const [offset, size] of [[16, 1601], [20, 801]]) {
+    const oversized = Buffer.from(png);
+    oversized.writeUInt32BE(size, offset);
+    writeFileSync(file, oversized);
+    assert.throws(check, /dimensions/);
+  }
+  writeFileSync(file, png);
+  assert.equal(check(), 3);
+  project.payload(Buffer.alloc(4 * 1024 * 1024 + 1));
+  assert.throws(check, /bytes/);
+  project.payload(Buffer.from('not a zip'));
+  assert.throws(check, /ZIP/);
+});
+
+test('rejects invalid metadata, paths, palette fields and extra files', (t) => {
+  const { check, add } = fixture(t);
+  const { path, metadata, payload } = add('frost', 'appearance', 'und', '.appearance.json', palette);
+  for (const changes of [{ verified: true }, { author: 'Koxora' }, { file: '../other' },
+    { kind: 'constructor' }, { locale: 'de' }, { credits: null }, { title: '' }]) {
+    metadata(changes);
+    assert.throws(check);
+  }
+  metadata();
+  for (const changes of [{ version: 2 }, { name: '' }, { accent: '#123' }, { surface: null },
+    { brightness: 1.5 }, { contrast: 101 }, { extra: true }]) {
+    payload({ ...palette, ...changes });
+    assert.throws(check);
+  }
+  payload(Buffer.alloc(2049));
+  assert.throws(check, /bytes/);
+  writeFileSync(join(path, 'extra.txt'), '');
+  assert.throws(check, /only/);
+});
+
+test('rejects malformed or built-in language packs', (t) => {
+  const { check, add } = fixture(t);
+  const { metadata, payload } = add('austrian', 'language', 'de-AT', '.json', pack);
+  payload({ ...pack, messages: { 'nav.preferences': 'Einstellungen' } });
+  assert.throws(check, /project.create/);
+  for (const messages of [{ 'nav.preferences': '<b>Text</b>' }, { 'nav.preferences': '{broken' },
+    { 'nav.preferences': '{extra}' }, { constructor: 'Text' }]) {
+    payload({ ...pack, messages: { ...pack.messages, ...messages } });
+    assert.throws(check);
+  }
+  payload(Buffer.alloc(192 * 1024 + 1));
+  assert.throws(check, /bytes/);
+  payload(pack);
+  metadata({ locale: 'de-at' });
+  assert.throws(check, /canonical/);
+  metadata({ locale: 'fr-CA' });
+  assert.throws(check, /matching/);
+  metadata({ locale: 'pt-BR' });
+  payload({ ...pack, locale: 'pt-BR' });
+  assert.throws(check, /already includes/);
+  metadata({ locale: 'en-GB' });
+  payload({ ...pack, locale: 'en-GB' });
+  assert.throws(check, /already uses/);
+  metadata();
+  payload(pack);
+  add('duplicate', 'language', 'de-AT', '.json', pack);
+  assert.throws(check, /already uses/);
+});
+
+test('does not follow linked files or directories', (t) => {
+  const { root, check, add } = fixture(t);
+  const { path } = add('frost', 'appearance', 'und', '.appearance.json', palette);
+  linkSync(join(path, 'LICENSE'), join(root, 'copy'));
+  assert.throws(check, /regular file/);
+  rmSync(join(root, 'copy'));
+  symlinkSync(path, join(root, 'items', 'alias'), 'junction');
+  assert.throws(check, /directory without links/);
+});
