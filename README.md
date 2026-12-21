@@ -1,6 +1,6 @@
 # Koxora Marketplace
 
-[Browse the Marketplace](https://koxora.app/en/marketplace/) · [Official downloads](official/README.md) · [Contribute an item](CONTRIBUTING.md) · [Deutsch](docs/de.md)
+[Browse the Marketplace](https://koxora.app/en/marketplace/) · [Official downloads](official/README.md) · [Community items](items/README.md) · [Contribute an item](CONTRIBUTING.md) · [Deutsch](docs/de.md)
 
 This is the public source for Koxora Studio Marketplace content. Download a template, language pack or theme without signing in. To contribute, open a pull request here with your GitHub account. No Koxora account is required.
 
@@ -19,7 +19,7 @@ In Studio v0.4.0, open **Marketplace**. For a file from GitHub, choose **Import 
 ## Share your work
 
 1. [Fork this repository](https://github.com/Koxora-Development/koxora-marketplace/fork) and create a branch.
-2. Add your work under `items/<slug>/`. Follow the [file formats and example](CONTRIBUTING.md).
+2. Add your work under [`items/<slug>/`](items/). Follow the [file formats and example](CONTRIBUTING.md).
 3. Test the item in Studio. Open a pull request against `main` and fill out the checklist.
 
 Koxora reviews each submission. Only Koxora maintains [official](official/README.md) and assigns the official badge. A community item's display name does not verify its author's identity. Licenses and credits for community items live alongside each item. For language packs derived from Studio, retain the [Studio source license](https://github.com/Koxora-Development/koxora/blob/99ecbda48aeeee9e49d1d5d68898cbefeb07ac1e/LICENSE) and notices.

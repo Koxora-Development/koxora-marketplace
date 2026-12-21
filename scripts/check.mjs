@@ -158,7 +158,12 @@ export function checkItems(root) {
   const directory = join(root, 'items');
   const stat = lstatSync(directory, { throwIfNoEntry: false });
   requireValid(!stat || stat.isDirectory(), 'items must be a directory without links.');
-  const slugs = stat ? readdirSync(directory) : [];
+  const slugs = stat ? readdirSync(directory).filter(name => {
+    if (name !== 'README.md') return true;
+    const guide = lstatSync(join(directory, name));
+    requireValid(guide.isFile() && guide.nlink === 1, 'Expected a regular items/README.md.');
+    return false;
+  }) : [];
   const official = join(root, 'official');
   requireValid(lstatSync(official).isDirectory(), 'Expected an official directory without links.');
   const catalog = readJSON(readFile(official, 'catalog.json', 96 * 1024), 'catalog.json');

@@ -130,3 +130,18 @@ test('does not follow linked files or directories', (t) => {
   symlinkSync(path, join(root, 'items', 'alias'), 'junction');
   assert.throws(check, /directory without links/);
 });
+
+test('excludes only the community guide from the count and still checks item folders', (t) => {
+  const { root, check, add } = fixture(t, 191);
+  const items = join(root, 'items');
+  mkdirSync(items);
+  writeFileSync(join(items, 'README.md'), '# Community items');
+  assert.equal(check(), 0);
+  add('harbor', 'appearance', 'und', '.appearance.json', palette);
+  assert.equal(check(), 1);
+  writeFileSync(join(items, 'other.md'), 'unexpected');
+  assert.throws(check);
+  const other = fixture(t);
+  mkdirSync(join(other.root, 'items', 'README.md'), { recursive: true });
+  assert.throws(other.check, /regular/);
+});
