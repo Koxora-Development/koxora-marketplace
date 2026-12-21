@@ -1,6 +1,6 @@
 # Language packs
 
-Create a folder such as `items/languages/harbor/` in your fork. Add these three files.
+Create a folder such as `items/languages/harbor/` in your fork. The folder name `item` is reserved because `item.json` holds the metadata. Add these three files.
 
 | File | Contents |
 | --- | --- |

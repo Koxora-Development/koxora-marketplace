@@ -73,6 +73,14 @@ test('allows an empty repository and the same slug in all three categories', (t)
   assert.throws(check, /ZIP/);
 });
 
+test('reserves the item slug only where a language pack would overwrite its metadata', (t) => {
+  const { check, add } = fixture(t);
+  add('item', 'appearance', 'und', '.appearance.json', palette);
+  assert.equal(check(), 1);
+  add('item', 'language', 'de-AT', '.json', pack);
+  assert.throws(check, /item\.json is reserved for metadata/);
+});
+
 test('rejects flat paths, unknown categories, invalid slugs and misplaced items', (t) => {
   const { root, check, add } = fixture(t);
   const { path } = add('harbor', 'appearance', 'und', '.appearance.json', palette);

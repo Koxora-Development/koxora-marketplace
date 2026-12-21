@@ -117,6 +117,8 @@ function checkLanguage(data, locale, catalogLocales) {
 }
 
 function checkItem(directory, slug, expectedKind, catalogLocales) {
+  requireValid(expectedKind !== 'language' || slug !== 'item',
+    'Choose a different language pack folder name. The file item.json is reserved for metadata.');
   const names = readdirSync(directory);
   requireValid(names.includes('item.json') && names.includes('LICENSE'), 'Expected item.json and LICENSE.');
   const item = readJSON(readFile(directory, 'item.json', 16 * 1024), 'item.json');
