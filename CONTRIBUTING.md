@@ -16,12 +16,12 @@ Use Studio v0.4.0 in a separate profile. Choose **Marketplace → Import from fi
 
 ## 2. Add a folder in your fork
 
-[Fork the repository](https://github.com/Koxora-Development/koxora-marketplace/fork), create a branch and add a folder under [`items/`](items/). The slug starts with a lowercase ASCII letter and contains up to 40 lowercase letters, digits or hyphens. To update your own item, keep its existing slug. Leave `official/` and other contributors' folders unchanged.
+[Fork the repository](https://github.com/Koxora-Development/koxora-marketplace/fork), create a branch and add a folder in the matching category under [`items/`](items/). Use [`templates`](items/templates/) for `project`, [`languages`](items/languages/) for `language`, and [`themes`](items/themes/) for `appearance`. A slug can occur once per category. The slug starts with a lowercase ASCII letter and contains up to 40 lowercase letters, digits or hyphens. To update your own item, keep its existing slug. Leave `official/` and other contributors' folders unchanged.
 
 For example, a theme named Harbor has three files.
 
 ```text
-items/harbor/
+items/themes/harbor/
   item.json
   harbor.appearance.json
   LICENSE

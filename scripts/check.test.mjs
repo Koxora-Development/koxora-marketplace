@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { linkSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { linkSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -19,7 +19,8 @@ function fixture(t, officialCount = 1) {
   mkdirSync(join(root, 'official'));
   writeFileSync(join(root, 'official', 'catalog.json'), JSON.stringify({ items: Array(officialCount).fill({}) }));
   function add(slug, kind, locale, suffix, data) {
-    const path = join(root, 'items', slug);
+    const category = { project: 'templates', language: 'languages', appearance: 'themes' }[kind];
+    const path = join(root, 'items', category, slug);
     mkdirSync(path, { recursive: true });
     const file = slug + suffix;
     const item = { title: 'Sample', description: 'Sample submission', license: 'MIT',
@@ -43,14 +44,14 @@ test('limits the combined official and community catalog to 192 items', (t) => {
   assert.throws(fixture(t, 193).check, /192/);
 });
 
-test('allows an empty repository and all three payload formats', (t) => {
-  const { root, check, add } = fixture(t);
+test('allows an empty repository and the same slug in all three categories', (t) => {
+  const { root, check, add } = fixture(t, 189);
   assert.equal(check(), 0);
   mkdirSync(join(root, 'items'));
   assert.equal(check(), 0);
-  add('frost', 'appearance', 'und', '.appearance.json', palette);
-  add('austrian', 'language', 'de-AT', '.json', pack);
-  const project = add('flow', 'project', 'en', '.template.koxora', Buffer.from('504b0304', 'hex'));
+  add('harbor', 'appearance', 'und', '.appearance.json', palette);
+  add('harbor', 'language', 'de-AT', '.json', pack);
+  const project = add('harbor', 'project', 'en', '.template.koxora', Buffer.from('504b0304', 'hex'));
   assert.throws(check, /preview.png/);
   const file = join(project.path, 'preview.png');
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
@@ -72,10 +73,27 @@ test('allows an empty repository and all three payload formats', (t) => {
   assert.throws(check, /ZIP/);
 });
 
+test('rejects flat paths, unknown categories, invalid slugs and misplaced items', (t) => {
+  const { root, check, add } = fixture(t);
+  const { path } = add('harbor', 'appearance', 'und', '.appearance.json', palette);
+  const items = join(root, 'items');
+  for (const invalid of ['harbor', 'themes/Harbor', 'themes/harbor_1']) {
+    const target = join(items, invalid);
+    renameSync(path, target);
+    assert.throws(check, /directory name/);
+    renameSync(target, path);
+  }
+  renameSync(join(items, 'themes'), join(items, 'plugins'));
+  assert.throws(check, /category/);
+  renameSync(join(items, 'plugins'), join(items, 'templates'));
+  assert.throws(check, /Expected item kind project/);
+});
+
 test('rejects invalid metadata, paths, palette fields and extra files', (t) => {
   const { check, add } = fixture(t);
   const { path, metadata, payload } = add('frost', 'appearance', 'und', '.appearance.json', palette);
-  for (const changes of [{ verified: true }, { author: 'Koxora' }, { file: '../other' },
+  for (const changes of [{ verified: true }, { official: true }, { badge: 'official' },
+    { publisher: 'koxora' }, { author: 'Koxora' }, { file: '../other' },
     { kind: 'constructor' }, { locale: 'de' }, { credits: null }, { title: '' }]) {
     metadata(changes);
     assert.throws(check);
@@ -127,18 +145,29 @@ test('does not follow linked files or directories', (t) => {
   linkSync(join(path, 'LICENSE'), join(root, 'copy'));
   assert.throws(check, /regular file/);
   rmSync(join(root, 'copy'));
-  symlinkSync(path, join(root, 'items', 'alias'), 'junction');
+  symlinkSync(path, join(root, 'items', 'themes', 'alias'), 'junction');
+  assert.throws(check, /directory without links/);
+  rmSync(join(root, 'items', 'themes', 'alias'));
+  symlinkSync(join(root, 'items', 'themes'), join(root, 'items', 'templates'), 'junction');
   assert.throws(check, /directory without links/);
 });
 
-test('excludes only the community guide from the count and still checks item folders', (t) => {
+test('allows unlinked guides only at the items and category levels and excludes them from the count', (t) => {
   const { root, check, add } = fixture(t, 191);
   const items = join(root, 'items');
-  mkdirSync(items);
-  writeFileSync(join(items, 'README.md'), '# Community items');
+  for (const category of ['', 'templates', 'languages', 'themes']) {
+    mkdirSync(join(items, category), { recursive: true });
+    writeFileSync(join(items, category, 'README.md'), '# Community items');
+  }
   assert.equal(check(), 0);
-  add('harbor', 'appearance', 'und', '.appearance.json', palette);
+  const { path } = add('harbor', 'appearance', 'und', '.appearance.json', palette);
   assert.equal(check(), 1);
+  writeFileSync(join(path, 'README.md'), 'unexpected');
+  assert.throws(check, /only/);
+  rmSync(join(path, 'README.md'));
+  linkSync(join(items, 'themes', 'README.md'), join(root, 'copy'));
+  assert.throws(check, /regular README/);
+  rmSync(join(root, 'copy'));
   writeFileSync(join(items, 'other.md'), 'unexpected');
   assert.throws(check);
   const other = fixture(t);

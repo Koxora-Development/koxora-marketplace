@@ -1,6 +1,6 @@
 ## Marketplace item
 
-- Item name, kind and folder
+- Item name, kind and path under `items/templates/`, `items/languages/` or `items/themes/`
 - What it helps someone do
 - Studio version and language
 - License, sources and third-party credits

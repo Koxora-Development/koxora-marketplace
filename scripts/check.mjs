@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 // Keep in sync with Studio 0.4.0's marketplace and language pack readers.
 const repository = fileURLToPath(new URL('../', import.meta.url));
+const categories = { templates: 'project', languages: 'language', themes: 'appearance' };
 const formats = {
   project: ['.template.koxora', 4 * 1024 * 1024],
   language: ['.json', 192 * 1024],
@@ -115,7 +116,7 @@ function checkLanguage(data, locale, catalogLocales) {
     'Published language pack would exceed 192 KiB.');
 }
 
-function checkItem(directory, slug, catalogLocales) {
+function checkItem(directory, slug, expectedKind, catalogLocales) {
   const names = readdirSync(directory);
   requireValid(names.includes('item.json') && names.includes('LICENSE'), 'Expected item.json and LICENSE.');
   const item = readJSON(readFile(directory, 'item.json', 16 * 1024), 'item.json');
@@ -127,7 +128,7 @@ function checkItem(directory, slug, catalogLocales) {
   }
   requireValid(item.author.trim().normalize('NFKC').toLowerCase() !== 'koxora', 'Koxora is reserved.');
   requireValid(item.studioVersion === '0.4.0', 'Expected studioVersion 0.4.0.');
-  requireValid(Object.hasOwn(formats, item.kind), 'Unknown item kind.');
+  requireValid(item.kind === expectedKind, 'Expected item kind ' + expectedKind + ' in this category.');
   requireValid(item.kind === 'appearance' ? item.locale === 'und' : validLocale(item.locale),
     'Use und for appearances and a canonical Studio locale for projects and languages.');
 
@@ -154,34 +155,47 @@ function checkItem(directory, slug, catalogLocales) {
   }
 }
 
+function folders(directory, validName) {
+  return readdirSync(directory).filter((name) => {
+    if (name === 'README.md') {
+      const guide = lstatSync(join(directory, name));
+      requireValid(guide.isFile() && guide.nlink === 1, 'Expected a regular README.md without links.');
+      return false;
+    }
+    requireValid(validName(name), 'Invalid Marketplace category or item directory name.');
+    requireValid(lstatSync(join(directory, name)).isDirectory(), name + ' must be a directory without links.');
+    return true;
+  });
+}
+
 export function checkItems(root) {
   const directory = join(root, 'items');
   const stat = lstatSync(directory, { throwIfNoEntry: false });
   requireValid(!stat || stat.isDirectory(), 'items must be a directory without links.');
-  const slugs = stat ? readdirSync(directory).filter(name => {
-    if (name !== 'README.md') return true;
-    const guide = lstatSync(join(directory, name));
-    requireValid(guide.isFile() && guide.nlink === 1, 'Expected a regular items/README.md.');
-    return false;
-  }) : [];
+  const items = [];
+  if (stat) {
+    for (const category of folders(directory, (name) => Object.hasOwn(categories, name))) {
+      const parent = join(directory, category);
+      for (const slug of folders(parent, (name) => /^[a-z][a-z0-9-]{0,39}$/.test(name))) {
+        items.push({ category, slug });
+      }
+    }
+  }
   const official = join(root, 'official');
   requireValid(lstatSync(official).isDirectory(), 'Expected an official directory without links.');
   const catalog = readJSON(readFile(official, 'catalog.json', 96 * 1024), 'catalog.json');
   requireValid(Array.isArray(catalog?.items), 'Expected an items array in official/catalog.json.');
-  requireValid(catalog.items.length + slugs.length <= 192,
+  requireValid(catalog.items.length + items.length <= 192,
     'Studio supports at most 192 official and community items combined.');
   const catalogLocales = new Set(['de-CH', 'en-GB', 'fr-CA']);
-  for (const slug of slugs) {
-    requireValid(/^[a-z][a-z0-9-]{0,39}$/.test(slug), 'Invalid item directory name.');
-    const path = join(directory, slug);
-    requireValid(lstatSync(path).isDirectory(), slug + ' must be a directory without links.');
+  for (const { category, slug } of items) {
     try {
-      checkItem(path, slug, catalogLocales);
+      checkItem(join(directory, category, slug), slug, categories[category], catalogLocales);
     } catch (error) {
-      throw new Error(slug + ': ' + (error.code ? 'Cannot read files as UTF-8 or binary data.' : error.message));
+      throw new Error(category + '/' + slug + ': ' + (error.code ? 'Cannot read files as UTF-8 or binary data.' : error.message));
     }
   }
-  return slugs.length;
+  return items.length;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

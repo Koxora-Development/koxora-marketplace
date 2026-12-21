@@ -2,15 +2,17 @@
 
 [Contribution guide](../CONTRIBUTING.md) · [Deutsche Anleitung](../docs/de.md) · [Official downloads](../official/README.md)
 
-[Fork the repository](https://github.com/Koxora-Development/koxora-marketplace/fork) and add a folder here for each item. Use a short, permanent folder name such as `harbor`. In your fork, you can select **Add file → Create new file** inside `items/` and type `harbor/item.json` to create the folder and metadata together.
+[Fork the repository](https://github.com/Koxora-Development/koxora-marketplace/fork) and choose a category for your item. Use a short, permanent folder name such as `harbor`. In your fork, you can select **Add file → Create new file** inside `items/` and type `themes/harbor/item.json` to create the folder and metadata together.
 
 ## Choose a format
 
 | Item | Example folder | Files to include |
 | --- | --- | --- |
-| Project template | `items/library/` | `item.json`, `LICENSE`, `library.template.koxora`, `preview.png` |
-| Language pack | `items/austrian-german/` | `item.json`, `LICENSE`, `austrian-german.json` |
-| Theme | `items/harbor/` | `item.json`, `LICENSE`, `harbor.appearance.json` |
+| [Project template](templates/) | `items/templates/harbor/` | `item.json`, `LICENSE`, `harbor.template.koxora`, `preview.png` |
+| [Language pack](languages/) | `items/languages/harbor/` | `item.json`, `LICENSE`, `harbor.json` |
+| [Theme](themes/) | `items/themes/harbor/` | `item.json`, `LICENSE`, `harbor.appearance.json` |
+
+Folder names are unique within each category. A theme, a language pack and a template can all use `harbor` independently.
 
 See the [complete Harbor example](../CONTRIBUTING.md#2-add-a-folder-in-your-fork) for the metadata fields and palette. Replace the sample license and author with your own details. Check hidden pages, layers, links, previews and embedded files for private information before committing.
 
