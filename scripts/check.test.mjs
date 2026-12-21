@@ -13,6 +13,8 @@ const pack = {
   direction: 'ltr', messages: { 'project.create': 'Neues Projekt' },
 };
 
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+
 function fixture(t, officialCount = 1) {
   const root = mkdtempSync(join(tmpdir(), 'koxora-check-'));
   t.after(() => rmSync(root, { force: true, recursive: true }));
@@ -37,9 +39,9 @@ function fixture(t, officialCount = 1) {
 
 test('limits the combined official and community catalog to 192 items', (t) => {
   const { check, add } = fixture(t, 191);
-  add('frost', 'appearance', 'und', '.appearance.json', palette);
+  add('frost', 'appearance', 'und', '.json', palette);
   assert.equal(check(), 1);
-  add('mint', 'appearance', 'und', '.appearance.json', palette);
+  add('mint', 'appearance', 'und', '.json', palette);
   assert.throws(check, /192/);
   assert.throws(fixture(t, 193).check, /192/);
 });
@@ -49,12 +51,11 @@ test('allows an empty repository and the same slug in all three categories', (t)
   assert.equal(check(), 0);
   mkdirSync(join(root, 'items'));
   assert.equal(check(), 0);
-  add('harbor', 'appearance', 'und', '.appearance.json', palette);
+  add('harbor', 'appearance', 'und', '.json', palette);
   add('harbor', 'language', 'de-AT', '.json', pack);
-  const project = add('harbor', 'project', 'en', '.template.koxora', Buffer.from('504b0304', 'hex'));
+  const project = add('harbor', 'project', 'en', '.koxora', Buffer.from('504b0304', 'hex'));
   assert.throws(check, /preview.png/);
   const file = join(project.path, 'preview.png');
-  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
   writeFileSync(file, Buffer.alloc(256 * 1024 + 1));
   assert.throws(check, /bytes/);
   writeFileSync(file, 'invalid');
@@ -73,17 +74,34 @@ test('allows an empty repository and the same slug in all three categories', (t)
   assert.throws(check, /ZIP/);
 });
 
-test('reserves the item slug only where a language pack would overwrite its metadata', (t) => {
+test('reserves the item slug for JSON payloads but accepts item.koxora', (t) => {
   const { check, add } = fixture(t);
-  add('item', 'appearance', 'und', '.appearance.json', palette);
+  const project = add('item', 'project', 'en', '.koxora', Buffer.from('504b0304', 'hex'));
+  writeFileSync(join(project.path, 'preview.png'), png);
   assert.equal(check(), 1);
-  add('item', 'language', 'de-AT', '.json', pack);
-  assert.throws(check, /item\.json is reserved for metadata/);
+  for (const [kind, locale, data] of [['appearance', 'und', palette], ['language', 'de-AT', pack]]) {
+    const submission = fixture(t);
+    submission.add('item', kind, locale, '.json', data);
+    assert.throws(submission.check, /item\.json is reserved for metadata/);
+  }
+});
+
+test('rejects redundant suffixes even if the metadata matches the payload', (t) => {
+  for (const [kind, locale, suffix, data] of [
+    ['project', 'en', '.template.koxora', Buffer.from('504b0304', 'hex')],
+    ['appearance', 'und', '.appearance.json', palette],
+    ['language', 'de-AT', '.language.json', pack],
+  ]) {
+    const { add, check } = fixture(t);
+    const { path } = add('harbor', kind, locale, suffix, data);
+    if (kind === 'project') writeFileSync(join(path, 'preview.png'), png);
+    assert.throws(check, /Expected payload harbor\.(koxora|json)\./);
+  }
 });
 
 test('rejects flat paths, unknown categories, invalid slugs and misplaced items', (t) => {
   const { root, check, add } = fixture(t);
-  const { path } = add('harbor', 'appearance', 'und', '.appearance.json', palette);
+  const { path } = add('harbor', 'appearance', 'und', '.json', palette);
   const items = join(root, 'items');
   for (const invalid of ['harbor', 'themes/Harbor', 'themes/harbor_1']) {
     const target = join(items, invalid);
@@ -99,7 +117,7 @@ test('rejects flat paths, unknown categories, invalid slugs and misplaced items'
 
 test('rejects invalid metadata, paths, palette fields and extra files', (t) => {
   const { check, add } = fixture(t);
-  const { path, metadata, payload } = add('frost', 'appearance', 'und', '.appearance.json', palette);
+  const { path, metadata, payload } = add('frost', 'appearance', 'und', '.json', palette);
   for (const changes of [{ verified: true }, { official: true }, { badge: 'official' },
     { publisher: 'koxora' }, { author: 'Koxora' }, { file: '../other' },
     { kind: 'constructor' }, { locale: 'de' }, { credits: null }, { title: '' }]) {
@@ -149,7 +167,7 @@ test('rejects malformed or built-in language packs', (t) => {
 
 test('does not follow linked files or directories', (t) => {
   const { root, check, add } = fixture(t);
-  const { path } = add('frost', 'appearance', 'und', '.appearance.json', palette);
+  const { path } = add('frost', 'appearance', 'und', '.json', palette);
   linkSync(join(path, 'LICENSE'), join(root, 'copy'));
   assert.throws(check, /regular file/);
   rmSync(join(root, 'copy'));
@@ -168,7 +186,7 @@ test('allows unlinked guides only at the items and category levels and excludes 
     writeFileSync(join(items, category, 'README.md'), '# Community items');
   }
   assert.equal(check(), 0);
-  const { path } = add('harbor', 'appearance', 'und', '.appearance.json', palette);
+  const { path } = add('harbor', 'appearance', 'und', '.json', palette);
   assert.equal(check(), 1);
   writeFileSync(join(path, 'README.md'), 'unexpected');
   assert.throws(check, /only/);

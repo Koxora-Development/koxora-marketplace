@@ -6,26 +6,28 @@ Use a public GitHub pull request for a project template, language pack or theme.
 
 ## 1. Prepare and test your work
 
-Use Studio v0.4.0 in a separate profile. Choose **Marketplace → Import from file** and inspect the result. Check it again offline.
+Choose a folder name (slug) for your item. Give the file the same name and use the extension below. Test the file in a separate Studio v0.4.0 profile under **Marketplace → Import from file**. Check it again offline.
 
-| Kind | File | Limits and checks |
+| Kind | File in your fork | Limits and checks |
 | --- | --- | --- |
-| `project` | `<slug>.template.koxora` | Up to 4 MiB. Choose **File → Save as template**, then **Marketplace → My templates → Export template**. Create a fresh project from the imported copy. Check every page. Include a matching `preview.png`, up to 256 KiB and 1600 × 800 pixels. |
+| `project` | `<slug>.koxora` | Up to 4 MiB. Choose **File → Save as template**, then **Marketplace → My templates → Export template**. Rename the exported copy, import it and create a fresh project. Check every page. Include a matching `preview.png`, up to 256 KiB and 1600 × 800 pixels. |
 | `language` | `<slug>.json` | Up to 192 KiB. Use the [regional pack structure](official/files/studio-0.4.0-en-GB-2.json). Choose an unused canonical language tag. Match the metadata locale and include `project.create` for the preview. Preserve keys and placeholders such as `{number}`. Test menus and long labels. |
-| `appearance` | `<slug>.appearance.json` | Up to 2 KiB. Set the metadata locale to `und`. Test text and grid contrast in light and dark modes. Document colors should remain unchanged. |
+| `appearance` | `<slug>.json` | Up to 2 KiB. Set the metadata locale to `und`. Test text and grid contrast in light and dark modes. Document colors should remain unchanged. |
+
+Set `file` in `item.json` to the exact filename in your folder. The Marketplace automatically uses `.template.koxora` for template downloads and `.appearance.json` for theme downloads in Studio v0.4.0.
 
 ## 2. Add a folder in your fork
 
 [Fork the repository](https://github.com/Koxora-Development/koxora-marketplace/fork), create a branch and add a folder in the matching category under [`items/`](items/). Use [`templates`](items/templates/) for `project`, [`languages`](items/languages/) for `language`, and [`themes`](items/themes/) for `appearance`. A slug can occur once per category. The slug starts with a lowercase ASCII letter and contains up to 40 lowercase letters, digits or hyphens. To update your own item, keep its existing slug. Leave `official/` and other contributors' folders unchanged.
 
-For language packs, avoid the folder name `item`. Its payload would overwrite the metadata in `item.json`.
+The folder name `item` is reserved for both themes and language packs because `item.json` holds the metadata.
 
 For example, a theme named Harbor has three files.
 
 ```text
 items/themes/harbor/
   item.json
-  harbor.appearance.json
+  harbor.json
   LICENSE
 ```
 
@@ -41,11 +43,11 @@ Use these fields in **item.json** (UTF-8, up to 16 KiB). Replace the example aut
   "studioVersion": "0.4.0",
   "kind": "appearance",
   "locale": "und",
-  "file": "harbor.appearance.json"
+  "file": "harbor.json"
 }
 ```
 
-The **harbor.appearance.json** file uses six fields. The name has up to 40 characters. Use six-digit hex colors and integers from 0 to 100.
+The **harbor.json** file uses six fields. The name has up to 40 characters. Use six-digit hex colors and integers from 0 to 100.
 
 ```json
 {

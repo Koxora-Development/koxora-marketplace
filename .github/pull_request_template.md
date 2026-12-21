@@ -9,6 +9,7 @@
 
 Describe how you tested this file in Studio and what happened after import.
 
+- [ ] The `file` field in `item.json` matches the file in my folder (`<slug>.koxora` for templates, `<slug>.json` for themes and language packs). The folder name `item` is reserved for themes and language packs.
 - [ ] I tested the exact file in a separate profile and checked it offline.
 - [ ] I reviewed all embedded content and the preview for private information and secrets.
 - [ ] I have permission to redistribute the files and included the required notices.

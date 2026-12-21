@@ -8,11 +8,11 @@
 
 | Item | Example folder | Files to include |
 | --- | --- | --- |
-| [Project template](templates/) | `items/templates/harbor/` | `item.json`, `LICENSE`, `harbor.template.koxora`, `preview.png` |
+| [Project template](templates/) | `items/templates/harbor/` | `item.json`, `LICENSE`, `harbor.koxora`, `preview.png` |
 | [Language pack](languages/) | `items/languages/harbor/` | `item.json`, `LICENSE`, `harbor.json` |
-| [Theme](themes/) | `items/themes/harbor/` | `item.json`, `LICENSE`, `harbor.appearance.json` |
+| [Theme](themes/) | `items/themes/harbor/` | `item.json`, `LICENSE`, `harbor.json` |
 
-Folder names are unique within each category. A theme, a language pack and a template can all use `harbor` independently.
+The folder name must be unique within its category. Themes and language packs reserve `item` because `item.json` holds the metadata. Set its `file` field to the exact filename in your folder, such as `harbor.json` or `harbor.koxora`. The Marketplace handles Studio's download suffixes automatically.
 
 See the [complete Harbor example](../CONTRIBUTING.md#2-add-a-folder-in-your-fork) for the metadata fields and palette. Replace the sample license and author with your own details. Check hidden pages, layers, links, previews and embedded files for private information before committing.
 

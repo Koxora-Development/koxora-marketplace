@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const categories = { templates: 'project', languages: 'language', themes: 'appearance' };
 const formats = {
-  project: ['.template.koxora', 4 * 1024 * 1024],
+  project: ['.koxora', 4 * 1024 * 1024],
   language: ['.json', 192 * 1024],
-  appearance: ['.appearance.json', 2048],
+  appearance: ['.json', 2048],
 };
 const builtIn = new Set('cs de en es fr it nl pl pt-BR ro sv tr uk'.split(' '));
 const fields = ['title', 'description', 'author', 'license', 'credits', 'studioVersion', 'kind', 'locale', 'file'];
@@ -117,8 +117,11 @@ function checkLanguage(data, locale, catalogLocales) {
 }
 
 function checkItem(directory, slug, expectedKind, catalogLocales) {
-  requireValid(expectedKind !== 'language' || slug !== 'item',
-    'Choose a different language pack folder name. The file item.json is reserved for metadata.');
+  // Derive the payload name from the category and folder, never from metadata.
+  const [suffix, limit] = formats[expectedKind];
+  const name = slug + suffix;
+  requireValid(name !== 'item.json',
+    'Choose a different folder name. The file item.json is reserved for metadata.');
   const names = readdirSync(directory);
   requireValid(names.includes('item.json') && names.includes('LICENSE'), 'Expected item.json and LICENSE.');
   const item = readJSON(readFile(directory, 'item.json', 16 * 1024), 'item.json');
@@ -134,9 +137,6 @@ function checkItem(directory, slug, expectedKind, catalogLocales) {
   requireValid(item.kind === 'appearance' ? item.locale === 'und' : validLocale(item.locale),
     'Use und for appearances and a canonical Studio locale for projects and languages.');
 
-  // Never use a path supplied in JSON, even for an otherwise valid item.
-  const [suffix, limit] = formats[item.kind];
-  const name = slug + suffix;
   requireValid(item.file === name && names.includes(name), 'Expected payload ' + name + '.');
   if (item.kind === 'project') {
     requireValid(names.length === 4 && names.includes('preview.png'), 'Expected only one additional file, preview.png.');
