@@ -13,9 +13,11 @@ const pack = {
   direction: 'ltr', messages: { 'project.create': 'Neues Projekt' },
 };
 
-function fixture(t) {
+function fixture(t, officialCount = 1) {
   const root = mkdtempSync(join(tmpdir(), 'koxora-check-'));
   t.after(() => rmSync(root, { force: true, recursive: true }));
+  mkdirSync(join(root, 'official'));
+  writeFileSync(join(root, 'official', 'catalog.json'), JSON.stringify({ items: Array(officialCount).fill({}) }));
   function add(slug, kind, locale, suffix, data) {
     const path = join(root, 'items', slug);
     mkdirSync(path, { recursive: true });
@@ -31,6 +33,15 @@ function fixture(t) {
   }
   return { root, add, check: () => checkItems(root) };
 }
+
+test('limits the combined official and community catalog to 192 items', (t) => {
+  const { check, add } = fixture(t, 191);
+  add('frost', 'appearance', 'und', '.appearance.json', palette);
+  assert.equal(check(), 1);
+  add('mint', 'appearance', 'und', '.appearance.json', palette);
+  assert.throws(check, /192/);
+  assert.throws(fixture(t, 193).check, /192/);
+});
 
 test('allows an empty repository and all three payload formats', (t) => {
   const { root, check, add } = fixture(t);

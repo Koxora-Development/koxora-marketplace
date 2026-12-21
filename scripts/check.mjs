@@ -157,9 +157,14 @@ function checkItem(directory, slug, catalogLocales) {
 export function checkItems(root) {
   const directory = join(root, 'items');
   const stat = lstatSync(directory, { throwIfNoEntry: false });
-  if (!stat) return 0;
-  requireValid(stat.isDirectory(), 'items must be a directory without links.');
-  const slugs = readdirSync(directory);
+  requireValid(!stat || stat.isDirectory(), 'items must be a directory without links.');
+  const slugs = stat ? readdirSync(directory) : [];
+  const official = join(root, 'official');
+  requireValid(lstatSync(official).isDirectory(), 'Expected an official directory without links.');
+  const catalog = readJSON(readFile(official, 'catalog.json', 96 * 1024), 'catalog.json');
+  requireValid(Array.isArray(catalog?.items), 'Expected an items array in official/catalog.json.');
+  requireValid(catalog.items.length + slugs.length <= 192,
+    'Studio supports at most 192 official and community items combined.');
   const catalogLocales = new Set(['de-CH', 'en-GB', 'fr-CA']);
   for (const slug of slugs) {
     requireValid(/^[a-z][a-z0-9-]{0,39}$/.test(slug), 'Invalid item directory name.');
