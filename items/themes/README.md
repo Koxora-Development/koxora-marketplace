@@ -12,4 +12,4 @@ Follow the [Harbor example](../../CONTRIBUTING.md#2-add-a-folder-in-your-fork) a
 
 [Full contribution guide](../../CONTRIBUTING.md) · [Deutsch](../../docs/de.md)
 
-For Studio 0.4.1, [extend your theme](../../CONTRIBUTING.md#extended-themes-for-studio-041) with separate light and dark colors and a corner radius. Submit one source file for both versions.
+For Studio 0.4.1, [extend your theme](../../CONTRIBUTING.md#extended-themes-for-studio-041) with separate light and dark colors for the interface, workspace and code editor. You can also set a corner radius. Submit one source file for both versions.

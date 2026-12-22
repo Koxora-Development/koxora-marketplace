@@ -11,7 +11,7 @@ This is the public source for Koxora Studio Marketplace content. Download a temp
 | Collection | Examples |
 | --- | --- |
 | [31 editable project templates](official/README.md#project-templates) | UML, Gantt, five database models, network diagrams, mind maps and more |
-| [Language packs](official/README.md#language-packs) | British English, Swiss German and Canadian French supplement the [13 built-in languages](official/languages.json) in Studio v0.4.0 |
+| [Six language packs](official/README.md#language-packs) | British English, Swiss Standard German, Canadian French, East Franconian, Bavarian and Pirate German supplement the [13 built-in languages](official/languages.json) in Studio v0.4.0 |
 | [Themes](official/README.md#themes) | Fjord, Sakura and Dune |
 
 In Studio v0.4.0, open **Marketplace**. For a file from GitHub, choose **Import from file** and check the preview. Open **My templates** to create a separate project from an imported template. You can keep using downloaded items offline.

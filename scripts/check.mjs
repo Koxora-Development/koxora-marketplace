@@ -89,7 +89,10 @@ function validLocale(locale) {
 }
 
 export function checkAppearance(data, advanced = false) {
-  const tokens = ['surface', 'panel', 'ink', 'muted', 'line', 'accent', 'primary', 'canvas', 'grid'];
+  const tokens = [
+    'surface', 'panel', 'ink', 'muted', 'line', 'accent', 'primary', 'canvas', 'grid',
+    'editorBackground', 'editorText', 'editorKeyword', 'editorSymbol', 'editorComment', 'editorCaret',
+  ];
   const options = ['light', 'dark', 'radius'].filter((key) => record(data) && Object.hasOwn(data, key));
   requireValid(!options.length || advanced, 'Use studioVersion 0.4.1 for extended theme fields.');
   const color = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
@@ -136,7 +139,8 @@ function tokens(text) {
   return (text.match(/\{\w+\}/g) ?? []).sort().join(' ');
 }
 
-function checkLanguage(data, locale, catalogLocales) {
+export function checkLanguage(data, locale, catalogLocales) {
+  requireValid(validLocale(locale), 'Expected a canonical language tag.');
   requireValid(!builtIn.has(locale), 'Studio already includes this locale.');
   requireValid(exactFields(data, ['version', 'namespace', 'locale', 'label', 'direction', 'messages']) &&
     data.version === 1 && data.namespace === 'studio' && data.locale === locale &&
@@ -232,7 +236,7 @@ export function checkItems(root) {
   requireValid(Array.isArray(catalog?.items), 'Expected an items array in official/catalog.json.');
   requireValid(catalog.items.length + items.length <= 192,
     'Studio supports at most 192 official and community items combined.');
-  const catalogLocales = new Set(['de-CH', 'en-GB', 'fr-CA']);
+  const catalogLocales = new Set(catalog.items.filter((item) => item?.kind === 'language').map((item) => item.locale));
   for (const { category, slug } of items) {
     try {
       checkItem(join(directory, category, slug), slug, categories[category], catalogLocales);

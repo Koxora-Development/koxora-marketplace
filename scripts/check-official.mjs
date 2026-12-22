@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { checkAppearance, readJSON as parse } from './check.mjs';
+import { checkAppearance, checkLanguage, readJSON as parse } from './check.mjs';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -58,6 +58,7 @@ for (const [id, titles] of templates) {
 const count = expected.size;
 const packs = new Map(languages.entries.map(entry => [entry.language, entry]));
 assert.equal(packs.size, languages.entries.length);
+const languageTags = new Set();
 const themes = new Set(['fjord', 'sakura', 'dune']);
 let messageKeys;
 
@@ -82,8 +83,12 @@ for (const item of catalog.items) {
     assert.equal(id, locale.toLowerCase());
     assert.deepEqual(packs.get(locale), { language: locale, file, count: item.count, preview });
     packs.delete(locale);
-    const pack = parse(asset(item, file, 192 * 1024));
-    assert(pack.version === 1 && pack.namespace === 'studio' && pack.locale === locale);
+    const data = asset(item, file, 192 * 1024);
+    const pack = parse(data);
+    checkLanguage(pack, locale, languageTags);
+    const { version, namespace, label, direction, messages } = pack;
+    assert.equal(data.toString('utf8'), JSON.stringify({ version, namespace, locale, label, direction, messages }, null, 2) + '\n');
+    if (Object.hasOwn(item, 'label')) assert.equal(item.label, label);
     assert.equal(pack.messages['project.create'], preview);
     const keys = Object.keys(pack.messages).sort();
     assert.equal(keys.length, item.count);

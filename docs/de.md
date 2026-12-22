@@ -4,6 +4,12 @@
 
 Für einen Beitrag brauchen Sie nur ein GitHub-Konto. Die Einreichung läuft ausschließlich über einen Pull Request in diesem öffentlichen Repository. Studio und Downloads bleiben ohne Anmeldung nutzbar.
 
+## Sprachpakete ausprobieren
+
+Die [sechs offiziellen Sprachpakete](../official/README.md#language-packs) ergänzen die 13 eingebauten Sprachen. Fränkisch (Ostfränkisch) (`vmf-DE`) und Bairisch (`bar-DE`) verwenden regionale Umgangssprache. Die Schreibweise kann je nach Ort abweichen. Deutsch (Piratisch) (`de-XP`) ist eine spielerische Variante mit Seemannssprache. Die private Regionskennung `XP` hält sie vom eingebauten Deutsch getrennt.
+
+Öffnen Sie in Studio den Marketplace und wählen Sie „Sprachen“. Eine bereits heruntergeladene JSON-Datei können Sie auch offline über „Aus Datei laden“ installieren. Prüfen Sie die Vorschau und bestätigen Sie die Auswahl. Unter „Einstellungen → Allgemein“ wechseln Sie die aktive Sprache.
+
 ## 1. Inhalt vorbereiten
 
 - **Projektvorlage** – Wählen Sie in Studio v0.4.0 „Datei → Als Vorlage speichern“ und dann „Marketplace → Meine Vorlagen → Vorlage exportieren“. Die Datei darf bis zu 4 MiB groß sein. Speichern Sie eine passende Vorschau als `preview.png` mit höchstens 1600 × 800 Pixeln und 256 KiB.
@@ -52,5 +58,10 @@ Setzen Sie für ein erweitertes Design in `item.json` den Wert `"studioVersion":
 | `ink`, `muted` | Text und ergänzende Hinweise |
 | `line`, `accent`, `primary` | Rahmen, Hervorhebungen und Schaltflächen |
 | `canvas`, `grid` | Arbeitsfläche und Raster |
+| `editorBackground`, `editorText` | Hintergrund und normaler Text im Code-Editor |
+| `editorKeyword`, `editorSymbol`, `editorComment` | Schlüsselwörter, Symbole und Kommentare |
+| `editorCaret` | Textcursor im Code-Editor |
 
-Der optionale Eckenradius `radius` ist eine ganze Zahl von 0 bis 12 und gilt für beide Modi. Studio ergänzt fehlende Farben und korrigiert bei Bedarf den Kontrast. Die einzelne JSON-Datei darf höchstens 2 KiB groß sein. Der Marketplace erzeugt daraus auch eine kompatible Datei für v0.4.0. Prüfen Sie beide Modi und die Grundfarben vor dem Pull Request.
+Mit `"dark": { "editorCaret": "#87f7ef" }` ändern Sie zum Beispiel nur die Cursorfarbe im dunklen Modus. Prüfen Sie in beiden Modi, ob Sie den Code gut lesen und den Cursor in der aktiven Zeile erkennen können.
+
+Der optionale Eckenradius `radius` ist eine ganze Zahl von 0 bis 12 und gilt für beide Modi. Studio ergänzt fehlende Farben und korrigiert bei Bedarf den Kontrast. Die einzelne JSON-Datei darf höchstens 2 KiB groß sein. Der Marketplace erzeugt daraus auch eine kompatible Datei für v0.4.0. Prüfen Sie die Grundfarben in v0.4.0 vor dem Pull Request.

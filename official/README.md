@@ -1,6 +1,6 @@
 # Official Koxora files
 
-Choose from 31 editable project templates, three regional language packs and three interface themes for Koxora Studio v0.4.0. All files are also available through the [Marketplace](https://koxora.app/en/marketplace/).
+Choose from 31 editable project templates, six language packs and three interface themes for Koxora Studio v0.4.0. All files are also available through the [Marketplace](https://koxora.app/en/marketplace/).
 
 **Use a file in Studio.** Download the original file, open **Marketplace → Import from file** and review the prompt. For a project template, open **My templates** to create your own copy. If GitHub shows a file instead of saving it, choose **Download raw file**.
 
@@ -92,17 +92,20 @@ Ten templates also have editions in Czech (cs), Spanish (es), French (fr), Itali
 
 ## Language packs
 
-Install a regional spelling and vocabulary for the Studio interface. Each JSON file targets Studio v0.4.0.
+Each JSON file targets Studio v0.4.0. East Franconian and Bavarian use informal regional wording. Spelling and vocabulary vary locally. Pirate German is a playful nautical adaptation. The private region code `XP` in `de-XP` distinguishes it from standard German. To install a file, choose **Marketplace → Import from file** and check the preview.
 
-| Language | Translated messages | Download |
+| Language | Interface messages | Download |
 | --- | ---: | --- |
 | English (United Kingdom) | 1,375 | [en-GB](files/studio-0.4.0-en-GB-2.json?raw=true) |
 | German (Switzerland) | 1,375 | [de-CH](files/studio-0.4.0-de-CH-2.json?raw=true) |
 | French (Canada) | 1,375 | [fr-CA](files/studio-0.4.0-fr-CA-2.json?raw=true) |
+| Fränkisch (Ostfränkisch) · East Franconian | 1,375 | [vmf-DE](files/studio-0.4.0-vmf-DE-2.json?raw=true) |
+| Bairisch · Bavarian | 1,375 | [bar-DE](files/studio-0.4.0-bar-DE-2.json?raw=true) |
+| Deutsch (Piratisch) · Pirate German | 1,375 | [de-XP](files/studio-0.4.0-de-XP-2.json?raw=true) |
 
 ## Themes
 
-Apply a palette to Studio and its canvas grid. The colors in your documents and exports stay the same.
+Apply a palette to Studio and its canvas grid. The Studio 0.4.1 previews also set colors for the code editor, syntax highlighting and text cursor in light and dark modes. The colors in your documents and exports stay the same.
 
 | Theme | Accent | Surface | Studio 0.4.0 | Studio 0.4.1 preview |
 | --- | --- | --- | --- | --- |
@@ -112,7 +115,7 @@ Apply a palette to Studio and its canvas grid. The colors in your documents and 
 
 ## Catalog files
 
-- [catalog.json](catalog.json) lists 172 localized project files with PNG previews, three language packs and three themes. It records file sizes and SHA-256 checksums for all 353 files. Each theme has a six-field download and a separate enhanced download. The item ID stays the same to preserve favorites.
+- [catalog.json](catalog.json) lists 172 localized project files with PNG previews, six language packs and three themes. It records file sizes and SHA-256 checksums for all 356 files. Each theme has a six-field download and a separate enhanced download. The item ID stays the same to preserve favorites.
 - [projects.json](projects.json) contains titles and descriptions for 29 templates. The two starter networks, Office network and Server network, appear directly in the catalog.
 - [languages.json](languages.json) records the Studio version, source commit, interface languages and language pack metadata.
 

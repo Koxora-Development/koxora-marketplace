@@ -34,6 +34,24 @@
       "file": "studio-0.4.0-fr-CA-2.json",
       "count": 1375,
       "preview": "Nouveau projet"
+    },
+    {
+      "language": "vmf-DE",
+      "file": "studio-0.4.0-vmf-DE-2.json",
+      "count": 1375,
+      "preview": "A neis Projekt"
+    },
+    {
+      "language": "bar-DE",
+      "file": "studio-0.4.0-bar-DE-2.json",
+      "count": 1375,
+      "preview": "A neichs Projekt"
+    },
+    {
+      "language": "de-XP",
+      "file": "studio-0.4.0-de-XP-2.json",
+      "count": 1375,
+      "preview": "Neues Projekt, ahoi!"
     }
   ]
 }

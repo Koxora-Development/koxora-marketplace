@@ -15,7 +15,13 @@
     "accent": "#00667e",
     "primary": "#006589",
     "canvas": "#eff8fa",
-    "grid": "#6792a5"
+    "grid": "#6792a5",
+    "editorBackground": "#f4fbff",
+    "editorText": "#153547",
+    "editorKeyword": "#005c83",
+    "editorSymbol": "#02645b",
+    "editorComment": "#426576",
+    "editorCaret": "#003d68"
   },
   "dark": {
     "surface": "#0b1c28",
@@ -26,6 +32,12 @@
     "accent": "#6adedf",
     "primary": "#81d0fa",
     "canvas": "#081720",
-    "grid": "#427f91"
+    "grid": "#427f91",
+    "editorBackground": "#091c29",
+    "editorText": "#e3f6ff",
+    "editorKeyword": "#82d6ff",
+    "editorSymbol": "#75e5c7",
+    "editorComment": "#9cbdd0",
+    "editorCaret": "#87f7ef"
   }
 }

@@ -16,6 +16,8 @@ Choose a folder name (slug) for your item. Give the file the same name and use t
 
 Set `file` in `item.json` to the exact filename in your folder. The Marketplace automatically uses `.template.koxora` for template downloads and `.appearance.json` for theme downloads in Studio v0.4.0.
 
+For language packs, check [official tags](official/languages.json) and existing [community submissions](items/languages/) first. Use a short name in the language of the pack for `label`. The catalog checks language tags for duplicates across official and community packs. Regional wording may vary. Explain your choices in the pull request.
+
 ## 2. Add a folder in your fork
 
 [Fork the repository](https://github.com/Koxora-Development/koxora-marketplace/fork), create a branch and add a folder in the matching category under [`items/`](items/). Use [`templates`](items/templates/) for `project`, [`languages`](items/languages/) for `language`, and [`themes`](items/themes/) for `appearance`. A slug can occur once per category. The slug starts with a lowercase ASCII letter and contains up to 40 lowercase letters, digits or hyphens. To update your own item, keep its existing slug. Leave `official/` and other contributors' folders unchanged.
@@ -64,11 +66,21 @@ The **harbor.json** file uses six fields. The name has up to 40 characters. Use 
 
 Set `studioVersion` to `"0.4.1"` in the theme’s **item.json**. Keep the six fields in the Harbor example and add any of the following optional fields to **harbor.json**. See [Fjord](official/files/fjord-2.appearance.json) for a complete example.
 
-- `light` and `dark` each take a nonempty object of six-digit hex colors. Use any subset of `surface`, `panel`, `ink`, `muted`, `line`, `accent`, `primary`, `canvas` and `grid`. Studio derives omitted colors from the base palette and adjusts contrast for readability.
+- `light` and `dark` each take a nonempty object of six-digit hex colors. Use any subset of the fields below. Studio derives omitted colors from the base palette and adjusts contrast for readability.
 - `radius` is an integer from 0 to 12 in unscaled pixels. It affects both modes.
 - Use one source file up to 2 KiB. The catalog builder produces a compatible six-field download for Studio 0.4.0. Never add CSS, URLs, extra files or a second item for the same theme.
 
-Check both modes, the workspace grid, selected text and buttons. Verify the base appearance in 0.4.0 too.
+| Fields in `light` or `dark` | What they control |
+| --- | --- |
+| `surface`, `panel` | Background and panels |
+| `ink`, `muted` | Main and secondary text |
+| `line`, `accent`, `primary` | Borders, highlights and buttons |
+| `canvas`, `grid` | Workspace and grid |
+| `editorBackground`, `editorText` | Code editor background and plain text |
+| `editorKeyword`, `editorSymbol`, `editorComment` | Keywords, symbols and comments |
+| `editorCaret` | Text cursor in the code editor |
+
+For example, add `"dark": { "editorCaret": "#87f7ef" }` to Harbor to change just the cursor in dark mode. Check both modes, the workspace grid, selected text and buttons. Read a few lines of code and check the cursor on the active line. Verify the base appearance in 0.4.0 too.
 
 In **LICENSE**, include the applicable terms and required notices (UTF-8, up to 128 KiB). Choose a license that permits distribution through Koxora and covers the files you contribute. Keep attribution and license notices for material you adapt. The example license is illustrative. You retain your rights under the license you choose.
 
