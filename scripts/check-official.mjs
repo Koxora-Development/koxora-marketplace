@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { checkAppearance } from './check.mjs';
+import { checkAppearance, readJSON as parse } from './check.mjs';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,8 +9,6 @@ const root = fileURLToPath(new URL('../official', import.meta.url));
 const files = join(root, 'files');
 assert(lstatSync(root).isDirectory() && lstatSync(files).isDirectory(), 'Expected real official directories.');
 const seen = new Set();
-const utf8 = new TextDecoder('utf-8', { fatal: true });
-const parse = bytes => JSON.parse(utf8.decode(bytes));
 
 function read(path, limit) {
   const stat = lstatSync(path);

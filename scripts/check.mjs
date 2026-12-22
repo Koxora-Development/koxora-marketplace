@@ -12,7 +12,7 @@ const formats = {
 };
 const builtIn = new Set('cs de en es fr it nl pl pt-BR ro sv tr uk'.split(' '));
 const fields = ['title', 'description', 'author', 'license', 'credits', 'studioVersion', 'kind', 'locale', 'file'];
-const utf8 = new TextDecoder('utf-8', { fatal: true });
+const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 function requireValid(condition, message) {
   if (!condition) throw new Error(message);
@@ -26,12 +26,41 @@ function readFile(directory, name, limit) {
   return readFileSync(path);
 }
 
-function readJSON(data, name) {
+export function readJSON(data, name = 'Marketplace file') {
+  let source, value;
   try {
-    return JSON.parse(utf8.decode(data));
+    source = utf8.decode(data);
+    value = JSON.parse(source);
   } catch {
     throw new Error(name + ' must contain valid UTF-8 JSON.');
   }
+  // The sync builder rejects duplicate keys and distinguishes JSON integers
+  // from floats. JSON.parse alone discards both distinctions. Scan only
+  // after checking the grammar, skipping quoted text and escaped quotes.
+  const objects = [];
+  for (let at = 0; at < source.length; at++) {
+    const token = source[at];
+    if (token === '{') objects.push(new Set());
+    else if (token === '}') objects.pop();
+    else if (token === '"') {
+      const start = at++;
+      while (source[at] !== '"') {
+        if (source[at] === '\\') at++;
+        at++;
+      }
+      let next = at + 1;
+      while (next < source.length && /\s/.test(source[next])) next++;
+      if (source[next] === ':') {
+        const key = JSON.parse(source.slice(start, at + 1));
+        const keys = objects.at(-1);
+        requireValid(!keys.has(key), name + ' contains a duplicate JSON key.');
+        keys.add(key);
+      }
+    } else if (/[.eE]/.test(token) && /[0-9]/.test(source[at - 1])) {
+      throw new Error(name + ' must use JSON integers without fractions or exponents.');
+    }
+  }
+  return value;
 }
 
 function record(value) {

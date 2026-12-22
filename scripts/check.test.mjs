@@ -201,6 +201,29 @@ test('allows unlinked guides only at the items and category levels and excludes 
   assert.throws(other.check, /regular/);
 });
 
+test('rejects duplicate keys and non-integer tokens before sync, including nested and escaped names', (t) => {
+  const { add, check } = fixture(t);
+  const valid = { ...palette, name: 'Frost "2.0" {1E2}', radius: 2,
+    light: { ink: '#123456' }, dark: { ink: '#abcdef' } };
+  const entry = add('frost', 'appearance', 'und', '.json', valid);
+  entry.metadata({ studioVersion: '0.4.1' });
+  assert.equal(check(), 1);
+  const raw = JSON.stringify(valid);
+  for (const token of ['2.0', '2e0', '2E+0', '2.0000000000000001']) {
+    entry.payload(Buffer.from(raw.replace('"radius":2', '"radius":' + token)));
+    assert.throws(check, /JSON integers/);
+  }
+  for (const duplicate of [
+    raw.replace('"radius":2', '"radius":0, "radius":2'),
+    raw.replace('"ink":', '"ink":"#ffffff", "\\u0069nk" :'),
+  ]) {
+    entry.payload(Buffer.from(duplicate));
+    assert.throws(check, /duplicate JSON key/);
+  }
+  entry.payload(Buffer.from(raw));
+  assert.equal(check(), 1);
+});
+
 test('accepts versioned overrides for themes only and rejects unsupported CSS or out-of-range values', (t) => {
   const { add, check } = fixture(t);
   const extended = { ...palette, dark: { canvas: '#141823', accent: '#a080ff' },
