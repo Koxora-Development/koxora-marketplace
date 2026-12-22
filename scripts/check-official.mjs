@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkAppearance } from './check.mjs';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -97,10 +98,14 @@ for (const item of catalog.items) {
     assert(themes.delete(id), 'Unexpected theme ' + id);
     const theme = parse(asset(item, id + '-1.appearance.json', 2048));
     assert.deepEqual(theme, preview);
-    assert.deepEqual(Object.keys(theme).sort(), ['accent', 'brightness', 'contrast', 'name', 'surface', 'version']);
-    assert(theme.version === 1 && theme.name.trim() && theme.name.length <= 40);
-    for (const color of [theme.accent, theme.surface]) assert.match(color, /^#[0-9a-f]{6}$/i);
-    for (const value of [theme.brightness, theme.contrast]) assert(Number.isInteger(value) && value >= 0 && value <= 100);
+    checkAppearance(theme);
+    if (item.enhanced) {
+      const updated = parse(asset(item.enhanced, id + '-2.appearance.json', 2048));
+      checkAppearance(updated, true);
+      assert.deepEqual(item.enhanced.preview, updated);
+      assert.deepEqual(Object.keys(item.enhanced).sort(), ['bytes', 'file', 'preview', 'sha256']);
+      for (const [key, value] of Object.entries(theme)) assert.equal(updated[key], value);
+    }
   }
 }
 assert.equal(expected.size + packs.size + themes.size, 0, 'Catalog entries are missing.');

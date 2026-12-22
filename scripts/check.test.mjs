@@ -200,3 +200,23 @@ test('allows unlinked guides only at the items and category levels and excludes 
   mkdirSync(join(other.root, 'items', 'README.md'), { recursive: true });
   assert.throws(other.check, /regular/);
 });
+
+test('accepts versioned overrides for themes only and rejects unsupported CSS or out-of-range values', (t) => {
+  const { add, check } = fixture(t);
+  const extended = { ...palette, dark: { canvas: '#141823', accent: '#a080ff' },
+    light: { panel: '#eeeef2', grid: '#7766aa' }, radius: 0 };
+  const entry = add('frost', 'appearance', 'und', '.json', extended);
+  assert.throws(check, /0.4.1/);
+  entry.metadata({ studioVersion: '0.4.1' });
+  assert.equal(check(), 1);
+  for (const invalid of [{ radius: 13 }, { radius: -1 }, { radius: true }, { radius: 2.5 },
+    { light: null }, { dark: [] }, { dark: {} }, { light: { font: '#55aa99' } },
+    { light: { accent: 'url(https://example.org)' } }, { dark: { ink: '#123' } }]) {
+    entry.payload({ ...extended, ...invalid });
+    assert.throws(check);
+  }
+  entry.payload({ ...extended, radius: 12 });
+  assert.equal(check(), 1);
+  add('austrian', 'language', 'de-AT', '.json', pack).metadata({ studioVersion: '0.4.1' });
+  assert.throws(check, /studioVersion/);
+});

@@ -60,6 +60,16 @@ The **harbor.json** file uses six fields. The name has up to 40 characters. Use 
 }
 ```
 
+### Extended themes for Studio 0.4.1
+
+Set `studioVersion` to `"0.4.1"` in the theme’s **item.json**. Keep the six fields in the Harbor example and add any of the following optional fields to **harbor.json**. See [Fjord](official/files/fjord-2.appearance.json) for a complete example.
+
+- `light` and `dark` each take a nonempty object of six-digit hex colors. Use any subset of `surface`, `panel`, `ink`, `muted`, `line`, `accent`, `primary`, `canvas` and `grid`. Studio derives omitted colors from the base palette and adjusts contrast for readability.
+- `radius` is an integer from 0 to 12 in unscaled pixels. It affects both modes.
+- Use one source file up to 2 KiB. The catalog builder produces a compatible six-field download for Studio 0.4.0. Never add CSS, URLs, extra files or a second item for the same theme.
+
+Check both modes, the workspace grid, selected text and buttons. Verify the base appearance in 0.4.0 too.
+
 In **LICENSE**, include the applicable terms and required notices (UTF-8, up to 128 KiB). Choose a license that permits distribution through Koxora and covers the files you contribute. Keep attribution and license notices for material you adapt. The example license is illustrative. You retain your rights under the license you choose.
 
 ## 3. Check and submit

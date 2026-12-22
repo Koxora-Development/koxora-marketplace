@@ -11,3 +11,5 @@ Create a folder such as `items/themes/harbor/` in your fork. The name `item` is 
 Follow the [Harbor example](../../CONTRIBUTING.md#2-add-a-folder-in-your-fork) and check the canvas grid in light and dark modes. The Marketplace automatically uses `.appearance.json` for Studio v0.4.0 downloads.
 
 [Full contribution guide](../../CONTRIBUTING.md) · [Deutsch](../../docs/de.md)
+
+For Studio 0.4.1, [extend your theme](../../CONTRIBUTING.md#extended-themes-for-studio-041) with separate light and dark colors and a corner radius. Submit one source file for both versions.

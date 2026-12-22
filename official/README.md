@@ -104,15 +104,15 @@ Install a regional spelling and vocabulary for the Studio interface. Each JSON f
 
 Apply a palette to Studio and its canvas grid. The colors in your documents and exports stay the same.
 
-| Theme | Accent | Surface | Download |
-| --- | --- | --- |
-| Fjord | `#007e96` | `#56a1c9` | [JSON](files/fjord-1.appearance.json?raw=true) |
-| Sakura | `#bb427e` | `#f593ad` | [JSON](files/sakura-1.appearance.json?raw=true) |
-| Dune | `#ad5d1f` | `#e9bb78` | [JSON](files/dune-1.appearance.json?raw=true) |
+| Theme | Accent | Surface | Studio 0.4.0 | Studio 0.4.1 preview |
+| --- | --- | --- | --- | --- |
+| Fjord | `#007e96` | `#56a1c9` | [JSON](files/fjord-1.appearance.json?raw=true) | [JSON](files/fjord-2.appearance.json?raw=true) |
+| Sakura | `#bb427e` | `#f593ad` | [JSON](files/sakura-1.appearance.json?raw=true) | [JSON](files/sakura-2.appearance.json?raw=true) |
+| Dune | `#ad5d1f` | `#e9bb78` | [JSON](files/dune-1.appearance.json?raw=true) | [JSON](files/dune-2.appearance.json?raw=true) |
 
 ## Catalog files
 
-- [catalog.json](catalog.json) lists 172 localized project files with PNG previews, three language packs and three themes. It records file sizes and SHA-256 checksums for all 350 files.
+- [catalog.json](catalog.json) lists 172 localized project files with PNG previews, three language packs and three themes. It records file sizes and SHA-256 checksums for all 353 files. Each theme has a six-field download and a separate enhanced download. The item ID stays the same to preserve favorites.
 - [projects.json](projects.json) contains titles and descriptions for 29 templates. The two starter networks, Office network and Server network, appear directly in the catalog.
 - [languages.json](languages.json) records the Studio version, source commit, interface languages and language pack metadata.
 

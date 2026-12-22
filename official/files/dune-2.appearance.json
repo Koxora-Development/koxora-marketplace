@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Dune",
+  "accent": "#ad5d1f",
+  "surface": "#e9bb78",
+  "brightness": 59,
+  "contrast": 52,
+  "radius": 2,
+  "light": {
+    "surface": "#fffcf5",
+    "panel": "#f5ecd9",
+    "ink": "#38281c",
+    "muted": "#6d5339",
+    "line": "#aa8559",
+    "accent": "#894216",
+    "primary": "#7f4011",
+    "canvas": "#fcf4e3",
+    "grid": "#9e815c"
+  },
+  "dark": {
+    "surface": "#241d18",
+    "panel": "#352820",
+    "ink": "#fff4df",
+    "muted": "#dec6ab",
+    "line": "#9e7d59",
+    "accent": "#f7bf77",
+    "primary": "#ffb16d",
+    "canvas": "#1d1915",
+    "grid": "#8f704f"
+  }
+}

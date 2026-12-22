@@ -59,11 +59,24 @@ function validLocale(locale) {
   }
 }
 
-function checkAppearance(data) {
+export function checkAppearance(data, advanced = false) {
+  const tokens = ['surface', 'panel', 'ink', 'muted', 'line', 'accent', 'primary', 'canvas', 'grid'];
+  const options = ['light', 'dark', 'radius'].filter((key) => record(data) && Object.hasOwn(data, key));
+  requireValid(!options.length || advanced, 'Use studioVersion 0.4.1 for extended theme fields.');
   const color = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
   const percent = (value) => Number.isInteger(value) && value >= 0 && value <= 100;
-  requireValid(exactFields(data, ['version', 'name', 'accent', 'surface', 'brightness', 'contrast']) &&
+  requireValid(exactFields(data, ['version', 'name', 'accent', 'surface', 'brightness', 'contrast', ...options]) &&
     data.version === 1 && plain(data.name, 40), 'Expected a version 1 palette with a name of 1–40 characters.');
+  if (options.includes('radius')) {
+    requireValid(Number.isInteger(data.radius) && data.radius >= 0 && data.radius <= 12, 'Expected a radius from 0 to 12.');
+  }
+  for (const mode of ['light', 'dark']) {
+    if (!options.includes(mode)) continue;
+    const overrides = data[mode];
+    requireValid(record(overrides) && Object.keys(overrides).length > 0 &&
+      Object.entries(overrides).every(([key, value]) => tokens.includes(key) && color(value)),
+      'Use supported color names and #RRGGBB in ' + mode + '.');
+  }
   requireValid(color(data.accent) && color(data.surface), 'Use #RRGGBB for accent and surface.');
   requireValid(percent(data.brightness) && percent(data.contrast), 'Brightness and contrast must be integers from 0 to 100.');
 }
@@ -132,7 +145,8 @@ function checkItem(directory, slug, expectedKind, catalogLocales) {
     requireValid(plain(item[key], max), 'Invalid plain text in item.json field ' + key + '.');
   }
   requireValid(item.author.trim().normalize('NFKC').toLowerCase() !== 'koxora', 'Koxora is reserved.');
-  requireValid(item.studioVersion === '0.4.0', 'Expected studioVersion 0.4.0.');
+  requireValid(item.studioVersion === '0.4.0' || (expectedKind === 'appearance' && item.studioVersion === '0.4.1'),
+    'Expected studioVersion 0.4.0 or 0.4.1 for an extended theme.');
   requireValid(item.kind === expectedKind, 'Expected item kind ' + expectedKind + ' in this category.');
   requireValid(item.kind === 'appearance' ? item.locale === 'und' : validLocale(item.locale),
     'Use und for appearances and a canonical Studio locale for projects and languages.');
@@ -151,7 +165,7 @@ function checkItem(directory, slug, expectedKind, catalogLocales) {
     // Reviewers must import the template in Studio. Do not unpack submissions.
     requireValid(data.subarray(0, 4).equals(Buffer.from('504b0304', 'hex')), 'Missing ZIP signature.');
   } else if (item.kind === 'appearance') {
-    checkAppearance(readJSON(data, name));
+    checkAppearance(readJSON(data, name), item.studioVersion === '0.4.1');
   } else {
     checkLanguage(readJSON(data, name), item.locale, catalogLocales);
   }

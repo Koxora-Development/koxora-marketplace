@@ -2635,7 +2635,43 @@
       "file": "fjord-1.appearance.json",
       "bytes": 123,
       "sha256": "4a4fc0e4b4a88bf0d54d7b0cd0acdb16c0f6a966d6463d9659c7dc9538118b6c",
-      "publisher": "koxora"
+      "publisher": "koxora",
+      "enhanced": {
+        "file": "fjord-2.appearance.json",
+        "bytes": 607,
+        "sha256": "af5e5f04e5b5bb5f26963b66200fa02d18e67f7fa7b71b2a3acb6818f6ff407d",
+        "preview": {
+          "version": 1,
+          "name": "Fjord",
+          "accent": "#007e96",
+          "surface": "#56a1c9",
+          "brightness": 57,
+          "contrast": 57,
+          "radius": 5,
+          "light": {
+            "surface": "#f8fcff",
+            "panel": "#e5f1f7",
+            "ink": "#112f46",
+            "muted": "#395d74",
+            "line": "#7494a7",
+            "accent": "#00667e",
+            "primary": "#006589",
+            "canvas": "#eff8fa",
+            "grid": "#6792a5"
+          },
+          "dark": {
+            "surface": "#0b1c28",
+            "panel": "#132d3c",
+            "ink": "#eafaff",
+            "muted": "#a8cddf",
+            "line": "#547d91",
+            "accent": "#6adedf",
+            "primary": "#81d0fa",
+            "canvas": "#081720",
+            "grid": "#427f91"
+          }
+        }
+      }
     },
     {
       "id": "sakura",
@@ -2651,7 +2687,43 @@
       "file": "sakura-1.appearance.json",
       "bytes": 124,
       "sha256": "b0faafeaa6cd42dee41382643dcd30a61561fee43b54872341bb4e4763068434",
-      "publisher": "koxora"
+      "publisher": "koxora",
+      "enhanced": {
+        "file": "sakura-2.appearance.json",
+        "bytes": 609,
+        "sha256": "50681706b975adcc4b64a942799a98c5d10f09df4fd7289ddb24a92b685342da",
+        "preview": {
+          "version": 1,
+          "name": "Sakura",
+          "accent": "#bb427e",
+          "surface": "#f593ad",
+          "brightness": 67,
+          "contrast": 47,
+          "radius": 10,
+          "light": {
+            "surface": "#fffafb",
+            "panel": "#fae9f1",
+            "ink": "#3f1c33",
+            "muted": "#764e68",
+            "line": "#ab7895",
+            "accent": "#a2226b",
+            "primary": "#943163",
+            "canvas": "#fff5f9",
+            "grid": "#be718e"
+          },
+          "dark": {
+            "surface": "#251522",
+            "panel": "#382233",
+            "ink": "#fff3f9",
+            "muted": "#e8bdd2",
+            "line": "#aa6d90",
+            "accent": "#ffabd2",
+            "primary": "#f2a4d5",
+            "canvas": "#1d121e",
+            "grid": "#925276"
+          }
+        }
+      }
     },
     {
       "id": "dune",
@@ -2667,7 +2739,43 @@
       "file": "dune-1.appearance.json",
       "bytes": 122,
       "sha256": "f88b201e5c82c8fd725ad8c7eb8b1860066b97d241a566ea91ba860eca9af6f9",
-      "publisher": "koxora"
+      "publisher": "koxora",
+      "enhanced": {
+        "file": "dune-2.appearance.json",
+        "bytes": 606,
+        "sha256": "d3a271df4eddb7fb193ed083927aa84f7ac58d568e0a727d2fdbc9f76a205f0d",
+        "preview": {
+          "version": 1,
+          "name": "Dune",
+          "accent": "#ad5d1f",
+          "surface": "#e9bb78",
+          "brightness": 59,
+          "contrast": 52,
+          "radius": 2,
+          "light": {
+            "surface": "#fffcf5",
+            "panel": "#f5ecd9",
+            "ink": "#38281c",
+            "muted": "#6d5339",
+            "line": "#aa8559",
+            "accent": "#894216",
+            "primary": "#7f4011",
+            "canvas": "#fcf4e3",
+            "grid": "#9e815c"
+          },
+          "dark": {
+            "surface": "#241d18",
+            "panel": "#352820",
+            "ink": "#fff4df",
+            "muted": "#dec6ab",
+            "line": "#9e7d59",
+            "accent": "#f7bf77",
+            "primary": "#ffb16d",
+            "canvas": "#1d1915",
+            "grid": "#8f704f"
+          }
+        }
+      }
     }
   ]
 }

@@ -41,3 +41,16 @@ node scripts/check.mjs
 Öffnen Sie auf GitHub einen Pull Request an **Koxora-Development/koxora-marketplace → main**. Füllen Sie die Vorlage auf Englisch aus und beschreiben Sie Ihren Test. Ergänzen Sie Änderungen im selben Branch. Das Koxora-Team prüft Funktion, Sicherheit, Herkunft und Nutzungsrechte. Nach dem Merge und einem erfolgreichen Abgleich erscheint Ihr Beitrag im Marketplace. Für ein späteres Update behalten Sie den Ordnernamen bei.
 
 Probleme mit einem veröffentlichten Inhalt können Sie als [Issue](https://github.com/Koxora-Development/koxora-marketplace/issues) melden. Nutzen Sie bei Sicherheitsproblemen den [vertraulichen Meldeweg](https://github.com/Koxora-Development/koxora/blob/main/SECURITY.md).
+
+## Erweiterte Designs für Studio 0.4.1
+
+Setzen Sie für ein erweitertes Design in `item.json` den Wert `"studioVersion": "0.4.1"`. Behalten Sie in der Designdatei die sechs Grundwerte bei. Ergänzen Sie bei Bedarf `light` und `dark` mit jeweils mindestens einer Farbe im Format `#RRGGBB`. [Fjord](../official/files/fjord-2.appearance.json) enthält alle verfügbaren Felder.
+
+| Feld | Bereich |
+| --- | --- |
+| `surface`, `panel` | Hintergrund und Leisten |
+| `ink`, `muted` | Text und ergänzende Hinweise |
+| `line`, `accent`, `primary` | Rahmen, Hervorhebungen und Schaltflächen |
+| `canvas`, `grid` | Arbeitsfläche und Raster |
+
+Der optionale Eckenradius `radius` ist eine ganze Zahl von 0 bis 12 und gilt für beide Modi. Studio ergänzt fehlende Farben und korrigiert bei Bedarf den Kontrast. Die einzelne JSON-Datei darf höchstens 2 KiB groß sein. Der Marketplace erzeugt daraus auch eine kompatible Datei für v0.4.0. Prüfen Sie beide Modi und die Grundfarben vor dem Pull Request.
