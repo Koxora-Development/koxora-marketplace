@@ -6,15 +6,19 @@ Use a public GitHub pull request for a project template, language pack or theme.
 
 ## 1. Prepare and test your work
 
-Choose a folder name (slug) for your item. Give the file the same name and use the extension below. Test the file in a separate Studio v0.4.0 profile under **Marketplace → Import from file**. Check it again offline.
+Choose a folder name (slug) for your item. Give the file the same name and use the extension below. Test the file in a separate Studio profile under **Marketplace → Import from file**. Check it again offline.
+
+Use `"studioVersion": "0.4.0"` in `item.json` for templates, language packs and basic themes. Test them in v0.4.0 even if you also use the v0.4.1 preview. Only [extended themes](#extended-themes-for-studio-041) use `"studioVersion": "0.4.1"`. List the versions you tested in your pull request.
+
+To share a project, choose **File → Save as template…**. Open **Marketplace → My templates** in v0.4.0 or **Marketplace → Installed → Project templates** in the v0.4.1 preview. On the template card, choose **Export template**.
 
 | Kind | File in your fork | Limits and checks |
 | --- | --- | --- |
-| `project` | `<slug>.koxora` | Up to 4 MiB. Choose **File → Save as template**, then **Marketplace → My templates → Export template**. Rename the exported copy, import it and create a fresh project. Check every page. Include a matching `preview.png`, up to 256 KiB and 1600 × 800 pixels. |
+| `project` | `<slug>.koxora` | Up to 4 MiB. Rename the exported copy, import it and create a fresh project with **Use template**. Check every page. Include a matching `preview.png`, up to 256 KiB and 1600 × 800 pixels. |
 | `language` | `<slug>.json` | Up to 192 KiB. Use the [regional pack structure](official/files/studio-0.4.0-en-GB-2.json). Choose an unused canonical language tag. Match the metadata locale and include `project.create` for the preview. Preserve keys and placeholders such as `{number}`. Test menus and long labels. |
 | `appearance` | `<slug>.json` | Up to 2 KiB. Set the metadata locale to `und`. Test text and grid contrast in light and dark modes. Document colors should remain unchanged. |
 
-Set `file` in `item.json` to the exact filename in your folder. The Marketplace automatically uses `.template.koxora` for template downloads and `.appearance.json` for theme downloads in Studio v0.4.0.
+Set `file` in `item.json` to the exact filename in your folder. The Marketplace automatically uses `.template.koxora` for template downloads and `.appearance.json` for theme downloads in both versions.
 
 For language packs, check [official tags](official/languages.json) and existing [community submissions](items/languages/) first. Use a short name in the language of the pack for `label`. The catalog checks language tags for duplicates across official and community packs. Regional wording may vary. Explain your choices in the pull request.
 

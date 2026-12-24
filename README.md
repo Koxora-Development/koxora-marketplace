@@ -11,10 +11,13 @@ This is the public source for Koxora Studio Marketplace content. Download a temp
 | Collection | Examples |
 | --- | --- |
 | [31 editable project templates](official/README.md#project-templates) | UML, Gantt, five database models, network diagrams, mind maps and more |
-| [Six language packs](official/README.md#language-packs) | British English, Swiss Standard German, Canadian French, East Franconian, Bavarian and Pirate German supplement the [13 built-in languages](official/languages.json) in Studio v0.4.0 |
-| [Themes](official/README.md#themes) | Fjord, Sakura and Dune |
+| [Six language packs](official/README.md#language-packs) | British English, Swiss Standard German, Canadian French, East Franconian, Bavarian and Pirate German supplement the [13 built-in languages](official/languages.json) |
+| [Themes](official/README.md#themes) | Fjord, Sakura and Dune, with additional editor colors for the Studio v0.4.1 preview |
 
-In Studio v0.4.0, open **Marketplace**. For a file from GitHub, choose **Import from file** and check the preview. Open **My templates** to create a separate project from an imported template. You can keep using downloaded items offline.
+Open **Marketplace** in Studio. For a file from GitHub, choose **Import from file** and check the preview. You can keep using installed items offline.
+
+- **Studio v0.4.0** — Open **My templates** and choose **Use template** to create a separate project.
+- **Studio v0.4.1 preview** — Browse new items under **Discover**. Open **Installed** to use or export templates, switch languages or themes, or remove items from this device.
 
 ## Share your work
 
@@ -26,7 +29,7 @@ Koxora reviews each submission. Only Koxora maintains [official](official/README
 
 ## How publication works
 
-The publishing service reads approved content from `main` and builds the website and Studio catalogs together. For Studio v0.4.0 it automatically gives template downloads the suffix `.template.koxora` and theme downloads the suffix `.appearance.json`. Language packs keep `.json`. Official filenames stay the same.
+The publishing service reads approved content from `main` and builds the website and Studio catalogs together. It automatically gives template downloads the suffix `.template.koxora` and theme downloads the suffix `.appearance.json`. Language packs keep `.json`. Official filenames stay the same.
 
 When enabled on the website, the service checks for updates about every 15 minutes. A failed check keeps the previous catalog online. Forks, open pull requests, documentation and scripts are outside the download catalog. Studio downloads only from [koxora.app](https://koxora.app/en/marketplace/).
 

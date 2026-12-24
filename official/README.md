@@ -1,8 +1,8 @@
 # Official Koxora files
 
-Choose from 31 editable project templates, six language packs and three interface themes for Koxora Studio v0.4.0. All files are also available through the [Marketplace](https://koxora.app/en/marketplace/).
+Choose from 31 editable project templates, six language packs and three interface themes. The templates and language packs work in both Studio v0.4.0 and the v0.4.1 preview. For a theme, choose the [download for your version](#themes). You can also browse the [Marketplace](https://koxora.app/en/marketplace/).
 
-**Use a file in Studio.** Download the original file, open **Marketplace → Import from file** and review the prompt. For a project template, open **My templates** to create your own copy. If GitHub shows a file instead of saving it, choose **Download raw file**.
+**Use a file in Studio.** If GitHub displays the file, choose **Download raw file**. Open **Marketplace → Import from file** and review the prompt. To create a separate project, open **My templates** in v0.4.0 or **Installed → Project templates** in the v0.4.1 preview and choose **Use template**.
 
 [Project templates](#project-templates) · [Additional languages](#additional-languages) · [Language packs](#language-packs) · [Themes](#themes) · [Catalog files](#catalog-files)
 
@@ -92,7 +92,7 @@ Ten templates also have editions in Czech (cs), Spanish (es), French (fr), Itali
 
 ## Language packs
 
-Each JSON file targets Studio v0.4.0. East Franconian and Bavarian use informal regional wording. Spelling and vocabulary vary locally. Pirate German is a playful nautical adaptation. The private region code `XP` in `de-XP` distinguishes it from standard German. To install a file, choose **Marketplace → Import from file** and check the preview.
+The `0.4.0` in each filename identifies the original set of messages. Use the same files in the v0.4.1 preview. East Franconian and Bavarian use informal regional wording. Spelling and vocabulary vary locally. Pirate German is a playful nautical adaptation. The private region code `XP` in `de-XP` distinguishes it from standard German. In the v0.4.1 preview, manage packs under **Marketplace → Installed → Languages**.
 
 | Language | Interface messages | Download |
 | --- | ---: | --- |
