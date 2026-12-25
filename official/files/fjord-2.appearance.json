@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Fjord",
+  "accent": "#007e96",
+  "surface": "#56a1c9",
+  "brightness": 57,
+  "contrast": 57,
+  "radius": 5,
+  "light": {
+    "surface": "#f8fcff",
+    "panel": "#e5f1f7",
+    "ink": "#112f46",
+    "muted": "#395d74",
+    "line": "#7494a7",
+    "accent": "#00667e",
+    "primary": "#006589",
+    "canvas": "#eff8fa",
+    "grid": "#6792a5",
+    "editorBackground": "#f4fbff",
+    "editorText": "#153547",
+    "editorKeyword": "#005c83",
+    "editorSymbol": "#02645b",
+    "editorComment": "#426576",
+    "editorCaret": "#003d68"
+  },
+  "dark": {
+    "surface": "#0b1c28",
+    "panel": "#132d3c",
+    "ink": "#eafaff",
+    "muted": "#a8cddf",
+    "line": "#547d91",
+    "accent": "#6adedf",
+    "primary": "#81d0fa",
+    "canvas": "#081720",
+    "grid": "#427f91",
+    "editorBackground": "#091c29",
+    "editorText": "#e3f6ff",
+    "editorKeyword": "#82d6ff",
+    "editorSymbol": "#75e5c7",
+    "editorComment": "#9cbdd0",
+    "editorCaret": "#87f7ef"
+  }
+}

@@ -2635,7 +2635,55 @@
       "file": "fjord-1.appearance.json",
       "bytes": 123,
       "sha256": "4a4fc0e4b4a88bf0d54d7b0cd0acdb16c0f6a966d6463d9659c7dc9538118b6c",
-      "publisher": "koxora"
+      "publisher": "koxora",
+      "enhanced": {
+        "file": "fjord-2.appearance.json",
+        "bytes": 985,
+        "sha256": "99af81120504b0a4ac02246ace4152f8255ec909b56ac907e0076574631941b4",
+        "preview": {
+          "version": 1,
+          "name": "Fjord",
+          "accent": "#007e96",
+          "surface": "#56a1c9",
+          "brightness": 57,
+          "contrast": 57,
+          "radius": 5,
+          "light": {
+            "surface": "#f8fcff",
+            "panel": "#e5f1f7",
+            "ink": "#112f46",
+            "muted": "#395d74",
+            "line": "#7494a7",
+            "accent": "#00667e",
+            "primary": "#006589",
+            "canvas": "#eff8fa",
+            "grid": "#6792a5",
+            "editorBackground": "#f4fbff",
+            "editorText": "#153547",
+            "editorKeyword": "#005c83",
+            "editorSymbol": "#02645b",
+            "editorComment": "#426576",
+            "editorCaret": "#003d68"
+          },
+          "dark": {
+            "surface": "#0b1c28",
+            "panel": "#132d3c",
+            "ink": "#eafaff",
+            "muted": "#a8cddf",
+            "line": "#547d91",
+            "accent": "#6adedf",
+            "primary": "#81d0fa",
+            "canvas": "#081720",
+            "grid": "#427f91",
+            "editorBackground": "#091c29",
+            "editorText": "#e3f6ff",
+            "editorKeyword": "#82d6ff",
+            "editorSymbol": "#75e5c7",
+            "editorComment": "#9cbdd0",
+            "editorCaret": "#87f7ef"
+          }
+        }
+      }
     },
     {
       "id": "sakura",
@@ -2651,7 +2699,55 @@
       "file": "sakura-1.appearance.json",
       "bytes": 124,
       "sha256": "b0faafeaa6cd42dee41382643dcd30a61561fee43b54872341bb4e4763068434",
-      "publisher": "koxora"
+      "publisher": "koxora",
+      "enhanced": {
+        "file": "sakura-2.appearance.json",
+        "bytes": 987,
+        "sha256": "ced43e47ef556c0f138db0e75a28332bf8f70070b1942af510af3894a63e1a27",
+        "preview": {
+          "version": 1,
+          "name": "Sakura",
+          "accent": "#bb427e",
+          "surface": "#f593ad",
+          "brightness": 67,
+          "contrast": 47,
+          "radius": 10,
+          "light": {
+            "surface": "#fffafb",
+            "panel": "#fae9f1",
+            "ink": "#3f1c33",
+            "muted": "#764e68",
+            "line": "#ab7895",
+            "accent": "#a2226b",
+            "primary": "#943163",
+            "canvas": "#fff5f9",
+            "grid": "#be718e",
+            "editorBackground": "#fff8fb",
+            "editorText": "#3d2035",
+            "editorKeyword": "#99225d",
+            "editorSymbol": "#65408d",
+            "editorComment": "#77546e",
+            "editorCaret": "#7c1157"
+          },
+          "dark": {
+            "surface": "#251522",
+            "panel": "#382233",
+            "ink": "#fff3f9",
+            "muted": "#e8bdd2",
+            "line": "#aa6d90",
+            "accent": "#ffabd2",
+            "primary": "#f2a4d5",
+            "canvas": "#1d121e",
+            "grid": "#925276",
+            "editorBackground": "#21121f",
+            "editorText": "#fff2f8",
+            "editorKeyword": "#ffa4c9",
+            "editorSymbol": "#ceb5ff",
+            "editorComment": "#d7afc9",
+            "editorCaret": "#ff8ebc"
+          }
+        }
+      }
     },
     {
       "id": "dune",
@@ -2667,6 +2763,90 @@
       "file": "dune-1.appearance.json",
       "bytes": 122,
       "sha256": "f88b201e5c82c8fd725ad8c7eb8b1860066b97d241a566ea91ba860eca9af6f9",
+      "publisher": "koxora",
+      "enhanced": {
+        "file": "dune-2.appearance.json",
+        "bytes": 984,
+        "sha256": "45a5b9d040416d41d17c7230f35b5338411a273854c77204295f5a36760f9001",
+        "preview": {
+          "version": 1,
+          "name": "Dune",
+          "accent": "#ad5d1f",
+          "surface": "#e9bb78",
+          "brightness": 59,
+          "contrast": 52,
+          "radius": 2,
+          "light": {
+            "surface": "#fffcf5",
+            "panel": "#f5ecd9",
+            "ink": "#38281c",
+            "muted": "#6d5339",
+            "line": "#aa8559",
+            "accent": "#894216",
+            "primary": "#7f4011",
+            "canvas": "#fcf4e3",
+            "grid": "#9e815c",
+            "editorBackground": "#fffbef",
+            "editorText": "#3f2a1c",
+            "editorKeyword": "#8b410c",
+            "editorSymbol": "#5f5310",
+            "editorComment": "#745c41",
+            "editorCaret": "#823406"
+          },
+          "dark": {
+            "surface": "#241d18",
+            "panel": "#352820",
+            "ink": "#fff4df",
+            "muted": "#dec6ab",
+            "line": "#9e7d59",
+            "accent": "#f7bf77",
+            "primary": "#ffb16d",
+            "canvas": "#1d1915",
+            "grid": "#8f704f",
+            "editorBackground": "#231b15",
+            "editorText": "#fff2d6",
+            "editorKeyword": "#ffb764",
+            "editorSymbol": "#d5d98d",
+            "editorComment": "#d4b897",
+            "editorCaret": "#ffd791"
+          }
+        }
+      }
+    },
+    {
+      "id": "vmf-de",
+      "kind": "language",
+      "locale": "vmf-DE",
+      "label": "Fränkisch (Ostfränkisch)",
+      "count": 1375,
+      "preview": "A neis Projekt",
+      "file": "studio-0.4.0-vmf-DE-2.json",
+      "bytes": 84447,
+      "sha256": "d8cba630ae040536c979c36dbbc6fdb7887aa26b0c519293968ac166a4c8f20c",
+      "publisher": "koxora"
+    },
+    {
+      "id": "bar-de",
+      "kind": "language",
+      "locale": "bar-DE",
+      "label": "Bairisch",
+      "count": 1375,
+      "preview": "A neichs Projekt",
+      "file": "studio-0.4.0-bar-DE-2.json",
+      "bytes": 84484,
+      "sha256": "6aa2cee303c8717423f98b32dc18ae304fb4931d0d4b5c668e92470a5d057697",
+      "publisher": "koxora"
+    },
+    {
+      "id": "de-xp",
+      "kind": "language",
+      "locale": "de-XP",
+      "label": "Deutsch (Piratisch)",
+      "count": 1375,
+      "preview": "Neues Projekt, ahoi!",
+      "file": "studio-0.4.0-de-XP-2.json",
+      "bytes": 84793,
+      "sha256": "f2e72858babf339e7c2ede8767e77efd378014cf777c88e24f6508390f06632d",
       "publisher": "koxora"
     }
   ]

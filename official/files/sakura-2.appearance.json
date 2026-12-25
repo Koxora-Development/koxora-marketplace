@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Sakura",
+  "accent": "#bb427e",
+  "surface": "#f593ad",
+  "brightness": 67,
+  "contrast": 47,
+  "radius": 10,
+  "light": {
+    "surface": "#fffafb",
+    "panel": "#fae9f1",
+    "ink": "#3f1c33",
+    "muted": "#764e68",
+    "line": "#ab7895",
+    "accent": "#a2226b",
+    "primary": "#943163",
+    "canvas": "#fff5f9",
+    "grid": "#be718e",
+    "editorBackground": "#fff8fb",
+    "editorText": "#3d2035",
+    "editorKeyword": "#99225d",
+    "editorSymbol": "#65408d",
+    "editorComment": "#77546e",
+    "editorCaret": "#7c1157"
+  },
+  "dark": {
+    "surface": "#251522",
+    "panel": "#382233",
+    "ink": "#fff3f9",
+    "muted": "#e8bdd2",
+    "line": "#aa6d90",
+    "accent": "#ffabd2",
+    "primary": "#f2a4d5",
+    "canvas": "#1d121e",
+    "grid": "#925276",
+    "editorBackground": "#21121f",
+    "editorText": "#fff2f8",
+    "editorKeyword": "#ffa4c9",
+    "editorSymbol": "#ceb5ff",
+    "editorComment": "#d7afc9",
+    "editorCaret": "#ff8ebc"
+  }
+}

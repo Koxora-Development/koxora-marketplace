@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { linkSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { linkSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -137,7 +137,10 @@ test('rejects invalid metadata, paths, palette fields and extra files', (t) => {
 });
 
 test('rejects malformed or built-in language packs', (t) => {
-  const { check, add } = fixture(t);
+  const { check, add, root } = fixture(t);
+  const tags = ['en-GB', 'de-CH', 'fr-CA', 'vmf-DE', 'bar-DE', 'de-XP'];
+  writeFileSync(join(root, 'official', 'catalog.json'),
+    JSON.stringify({ items: tags.map((locale) => ({ kind: 'language', locale })) }));
   const { metadata, payload } = add('austrian', 'language', 'de-AT', '.json', pack);
   payload({ ...pack, messages: { 'nav.preferences': 'Einstellungen' } });
   assert.throws(check, /project.create/);
@@ -156,13 +159,38 @@ test('rejects malformed or built-in language packs', (t) => {
   metadata({ locale: 'pt-BR' });
   payload({ ...pack, locale: 'pt-BR' });
   assert.throws(check, /already includes/);
-  metadata({ locale: 'en-GB' });
-  payload({ ...pack, locale: 'en-GB' });
-  assert.throws(check, /already uses/);
+  for (const locale of tags) {
+    metadata({ locale });
+    payload({ ...pack, locale });
+    assert.throws(check, /already uses/);
+  }
   metadata();
   payload(pack);
   add('duplicate', 'language', 'de-AT', '.json', pack);
   assert.throws(check, /already uses/);
+});
+
+test('the official dialects keep their own names, previews and download identities', () => {
+  const root = new URL('../official/', import.meta.url);
+  const feed = JSON.parse(readFileSync(new URL('catalog.json', root), 'utf8'));
+  const packs = feed.items.filter((item) => item.kind === 'language');
+  for (const [locale, label] of [
+    ['vmf-DE', 'Fränkisch (Ostfränkisch)'], ['bar-DE', 'Bairisch'], ['de-XP', 'Deutsch (Piratisch)'],
+  ]) {
+    const item = packs.find((entry) => entry.locale === locale);
+    assert.equal(item?.label, label);
+    assert.equal(item.id, locale.toLowerCase());
+    assert.equal(item.file, 'studio-0.4.0-' + locale + '-2.json');
+    const pack = JSON.parse(readFileSync(new URL('files/' + item.file, root), 'utf8'));
+    assert.equal(pack.label, label);
+    assert.equal(pack.messages['project.create'], item.preview);
+    assert.equal(item.count, 1375);
+  }
+  for (const locale of ['en-GB', 'de-CH', 'fr-CA']) {
+    const item = packs.find((entry) => entry.locale === locale);
+    assert.equal(item?.id, locale.toLowerCase());
+    assert(!Object.hasOwn(item, 'label'));
+  }
 });
 
 test('does not follow linked files or directories', (t) => {
@@ -199,4 +227,84 @@ test('allows unlinked guides only at the items and category levels and excludes 
   const other = fixture(t);
   mkdirSync(join(other.root, 'items', 'README.md'), { recursive: true });
   assert.throws(other.check, /regular/);
+});
+
+test('rejects duplicate keys and non-integer tokens before sync, including nested and escaped names', (t) => {
+  const { add, check } = fixture(t);
+  const valid = { ...palette, name: 'Frost "2.0" {1E2}', radius: 2,
+    light: { ink: '#123456' }, dark: { ink: '#abcdef' } };
+  const entry = add('frost', 'appearance', 'und', '.json', valid);
+  entry.metadata({ studioVersion: '0.4.1' });
+  assert.equal(check(), 1);
+  const raw = JSON.stringify(valid);
+  for (const token of ['2.0', '2e0', '2E+0', '2.0000000000000001']) {
+    entry.payload(Buffer.from(raw.replace('"radius":2', '"radius":' + token)));
+    assert.throws(check, /JSON integers/);
+  }
+  for (const duplicate of [
+    raw.replace('"radius":2', '"radius":0, "radius":2'),
+    raw.replace('"ink":', '"ink":"#ffffff", "\\u0069nk" :'),
+  ]) {
+    entry.payload(Buffer.from(duplicate));
+    assert.throws(check, /duplicate JSON key/);
+  }
+  entry.payload(Buffer.from(raw));
+  assert.equal(check(), 1);
+});
+
+test('accepts versioned overrides for themes only and rejects unsupported CSS or out-of-range values', (t) => {
+  const { add, check } = fixture(t);
+  const extended = { ...palette, dark: { canvas: '#141823', accent: '#a080ff' },
+    light: { panel: '#eeeef2', grid: '#7766aa' }, radius: 0 };
+  const entry = add('frost', 'appearance', 'und', '.json', extended);
+  assert.throws(check, /0.4.1/);
+  entry.metadata({ studioVersion: '0.4.1' });
+  assert.equal(check(), 1);
+  for (const invalid of [{ radius: 13 }, { radius: -1 }, { radius: true }, { radius: 2.5 },
+    { light: null }, { dark: [] }, { dark: {} }, { light: { font: '#55aa99' } },
+    { light: { accent: 'url(https://example.org)' } }, { dark: { ink: '#123' } }]) {
+    entry.payload({ ...extended, ...invalid });
+    assert.throws(check);
+  }
+  entry.payload({ ...extended, radius: 12 });
+  assert.equal(check(), 1);
+  add('austrian', 'language', 'de-AT', '.json', pack).metadata({ studioVersion: '0.4.1' });
+  assert.throws(check, /studioVersion/);
+});
+
+test('editor colors are optional, mode-specific and limited to six-digit hex values', (t) => {
+  const { add, check } = fixture(t);
+  const entry = add('frost', 'appearance', 'und', '.json', { ...palette, dark: { editorCaret: '#bCE1ff' } });
+  assert.throws(check, /0.4.1/);
+  entry.metadata({ studioVersion: '0.4.1' });
+  assert.equal(check(), 1);
+  for (const invalid of [{ editorText: '#123456' }, { light: { editorCursor: '#123456' } },
+    { dark: { editorComment: '#123' } }, { dark: { editorBackground: 'url(test)' } },
+    { light: { editorSymbol: '#ffeeddcc' } }, { dark: { editorKeyword: null } }]) {
+    entry.payload({ ...palette, ...invalid });
+    assert.throws(check);
+  }
+});
+
+test('official extended themes keep editor text, syntax and the caret legible in both modes', () => {
+  function luminance(hex) {
+    const [r, g, b] = hex.slice(1).match(/../g).map((pair) => {
+      const channel = Number.parseInt(pair, 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  for (const theme of ['fjord', 'sakura', 'dune']) {
+    const url = new URL('../official/files/' + theme + '-2.appearance.json', import.meta.url);
+    const appearance = JSON.parse(readFileSync(url, 'utf8'));
+    for (const mode of ['light', 'dark']) {
+      const colors = appearance[mode];
+      const background = luminance(colors.editorBackground);
+      for (const key of ['editorText', 'editorKeyword', 'editorSymbol', 'editorComment', 'editorCaret']) {
+        const foreground = luminance(colors[key]);
+        const ratio = (Math.max(background, foreground) + 0.05) / (Math.min(background, foreground) + 0.05);
+        assert(ratio >= 4.5, theme + ' ' + mode + ' ' + key + ' contrast is ' + ratio);
+      }
+    }
+  }
 });

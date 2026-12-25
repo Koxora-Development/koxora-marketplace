@@ -6,15 +6,21 @@ Use a public GitHub pull request for a project template, language pack or theme.
 
 ## 1. Prepare and test your work
 
-Choose a folder name (slug) for your item. Give the file the same name and use the extension below. Test the file in a separate Studio v0.4.0 profile under **Marketplace → Import from file**. Check it again offline.
+Choose a folder name (slug) for your item. Give the file the same name and use the extension below. Test the file in a separate Studio profile under **Marketplace → Import from file**. Check it again offline.
+
+Use `"studioVersion": "0.4.0"` in `item.json` for templates, language packs and basic themes. Test them in v0.4.0 even if you also use the v0.4.1 preview. Only [extended themes](#extended-themes-for-studio-041) use `"studioVersion": "0.4.1"`. List the versions you tested in your pull request.
+
+To share a project, choose **File → Save as template…**. Open **Marketplace → My templates** in v0.4.0 or **Marketplace → Installed → Project templates** in the v0.4.1 preview. On the template card, choose **Export template**.
 
 | Kind | File in your fork | Limits and checks |
 | --- | --- | --- |
-| `project` | `<slug>.koxora` | Up to 4 MiB. Choose **File → Save as template**, then **Marketplace → My templates → Export template**. Rename the exported copy, import it and create a fresh project. Check every page. Include a matching `preview.png`, up to 256 KiB and 1600 × 800 pixels. |
+| `project` | `<slug>.koxora` | Up to 4 MiB. Rename the exported copy, import it and create a fresh project with **Use template**. Check every page. Include a matching `preview.png`, up to 256 KiB and 1600 × 800 pixels. |
 | `language` | `<slug>.json` | Up to 192 KiB. Use the [regional pack structure](official/files/studio-0.4.0-en-GB-2.json). Choose an unused canonical language tag. Match the metadata locale and include `project.create` for the preview. Preserve keys and placeholders such as `{number}`. Test menus and long labels. |
 | `appearance` | `<slug>.json` | Up to 2 KiB. Set the metadata locale to `und`. Test text and grid contrast in light and dark modes. Document colors should remain unchanged. |
 
-Set `file` in `item.json` to the exact filename in your folder. The Marketplace automatically uses `.template.koxora` for template downloads and `.appearance.json` for theme downloads in Studio v0.4.0.
+Set `file` in `item.json` to the exact filename in your folder. The Marketplace automatically uses `.template.koxora` for template downloads and `.appearance.json` for theme downloads in both versions.
+
+For language packs, check [official tags](official/languages.json) and existing [community submissions](items/languages/) first. Use a short name in the language of the pack for `label`. The catalog checks language tags for duplicates across official and community packs. Regional wording may vary. Explain your choices in the pull request.
 
 ## 2. Add a folder in your fork
 
@@ -59,6 +65,26 @@ The **harbor.json** file uses six fields. The name has up to 40 characters. Use 
   "contrast": 65
 }
 ```
+
+### Extended themes for Studio 0.4.1
+
+Set `studioVersion` to `"0.4.1"` in the theme’s **item.json**. Keep the six fields in the Harbor example and add any of the following optional fields to **harbor.json**. See [Fjord](official/files/fjord-2.appearance.json) for a complete example.
+
+- `light` and `dark` each take a nonempty object of six-digit hex colors. Use any subset of the fields below. Studio derives omitted colors from the base palette and adjusts contrast for readability.
+- `radius` is an integer from 0 to 12 in unscaled pixels. It affects both modes.
+- Use one source file up to 2 KiB. The catalog builder produces a compatible six-field download for Studio 0.4.0. Never add CSS, URLs, extra files or a second item for the same theme.
+
+| Fields in `light` or `dark` | What they control |
+| --- | --- |
+| `surface`, `panel` | Background and panels |
+| `ink`, `muted` | Main and secondary text |
+| `line`, `accent`, `primary` | Borders, highlights and buttons |
+| `canvas`, `grid` | Workspace and grid |
+| `editorBackground`, `editorText` | Code editor background and plain text |
+| `editorKeyword`, `editorSymbol`, `editorComment` | Keywords, symbols and comments |
+| `editorCaret` | Text cursor in the code editor |
+
+For example, add `"dark": { "editorCaret": "#87f7ef" }` to Harbor to change just the cursor in dark mode. Check both modes, the workspace grid, selected text and buttons. Read a few lines of code and check the cursor on the active line. Verify the base appearance in 0.4.0 too.
 
 In **LICENSE**, include the applicable terms and required notices (UTF-8, up to 128 KiB). Choose a license that permits distribution through Koxora and covers the files you contribute. Keep attribution and license notices for material you adapt. The example license is illustrative. You retain your rights under the license you choose.
 

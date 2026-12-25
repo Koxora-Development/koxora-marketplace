@@ -12,7 +12,7 @@ const formats = {
 };
 const builtIn = new Set('cs de en es fr it nl pl pt-BR ro sv tr uk'.split(' '));
 const fields = ['title', 'description', 'author', 'license', 'credits', 'studioVersion', 'kind', 'locale', 'file'];
-const utf8 = new TextDecoder('utf-8', { fatal: true });
+const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 function requireValid(condition, message) {
   if (!condition) throw new Error(message);
@@ -26,12 +26,41 @@ function readFile(directory, name, limit) {
   return readFileSync(path);
 }
 
-function readJSON(data, name) {
+export function readJSON(data, name = 'Marketplace file') {
+  let source, value;
   try {
-    return JSON.parse(utf8.decode(data));
+    source = utf8.decode(data);
+    value = JSON.parse(source);
   } catch {
     throw new Error(name + ' must contain valid UTF-8 JSON.');
   }
+  // The sync builder rejects duplicate keys and distinguishes JSON integers
+  // from floats. JSON.parse alone discards both distinctions. Scan only
+  // after checking the grammar, skipping quoted text and escaped quotes.
+  const objects = [];
+  for (let at = 0; at < source.length; at++) {
+    const token = source[at];
+    if (token === '{') objects.push(new Set());
+    else if (token === '}') objects.pop();
+    else if (token === '"') {
+      const start = at++;
+      while (source[at] !== '"') {
+        if (source[at] === '\\') at++;
+        at++;
+      }
+      let next = at + 1;
+      while (next < source.length && /\s/.test(source[next])) next++;
+      if (source[next] === ':') {
+        const key = JSON.parse(source.slice(start, at + 1));
+        const keys = objects.at(-1);
+        requireValid(!keys.has(key), name + ' contains a duplicate JSON key.');
+        keys.add(key);
+      }
+    } else if (/[.eE]/.test(token) && /[0-9]/.test(source[at - 1])) {
+      throw new Error(name + ' must use JSON integers without fractions or exponents.');
+    }
+  }
+  return value;
 }
 
 function record(value) {
@@ -59,11 +88,27 @@ function validLocale(locale) {
   }
 }
 
-function checkAppearance(data) {
+export function checkAppearance(data, advanced = false) {
+  const tokens = [
+    'surface', 'panel', 'ink', 'muted', 'line', 'accent', 'primary', 'canvas', 'grid',
+    'editorBackground', 'editorText', 'editorKeyword', 'editorSymbol', 'editorComment', 'editorCaret',
+  ];
+  const options = ['light', 'dark', 'radius'].filter((key) => record(data) && Object.hasOwn(data, key));
+  requireValid(!options.length || advanced, 'Use studioVersion 0.4.1 for extended theme fields.');
   const color = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
   const percent = (value) => Number.isInteger(value) && value >= 0 && value <= 100;
-  requireValid(exactFields(data, ['version', 'name', 'accent', 'surface', 'brightness', 'contrast']) &&
+  requireValid(exactFields(data, ['version', 'name', 'accent', 'surface', 'brightness', 'contrast', ...options]) &&
     data.version === 1 && plain(data.name, 40), 'Expected a version 1 palette with a name of 1–40 characters.');
+  if (options.includes('radius')) {
+    requireValid(Number.isInteger(data.radius) && data.radius >= 0 && data.radius <= 12, 'Expected a radius from 0 to 12.');
+  }
+  for (const mode of ['light', 'dark']) {
+    if (!options.includes(mode)) continue;
+    const overrides = data[mode];
+    requireValid(record(overrides) && Object.keys(overrides).length > 0 &&
+      Object.entries(overrides).every(([key, value]) => tokens.includes(key) && color(value)),
+      'Use supported color names and #RRGGBB in ' + mode + '.');
+  }
   requireValid(color(data.accent) && color(data.surface), 'Use #RRGGBB for accent and surface.');
   requireValid(percent(data.brightness) && percent(data.contrast), 'Brightness and contrast must be integers from 0 to 100.');
 }
@@ -94,7 +139,8 @@ function tokens(text) {
   return (text.match(/\{\w+\}/g) ?? []).sort().join(' ');
 }
 
-function checkLanguage(data, locale, catalogLocales) {
+export function checkLanguage(data, locale, catalogLocales) {
+  requireValid(validLocale(locale), 'Expected a canonical language tag.');
   requireValid(!builtIn.has(locale), 'Studio already includes this locale.');
   requireValid(exactFields(data, ['version', 'namespace', 'locale', 'label', 'direction', 'messages']) &&
     data.version === 1 && data.namespace === 'studio' && data.locale === locale &&
@@ -132,7 +178,8 @@ function checkItem(directory, slug, expectedKind, catalogLocales) {
     requireValid(plain(item[key], max), 'Invalid plain text in item.json field ' + key + '.');
   }
   requireValid(item.author.trim().normalize('NFKC').toLowerCase() !== 'koxora', 'Koxora is reserved.');
-  requireValid(item.studioVersion === '0.4.0', 'Expected studioVersion 0.4.0.');
+  requireValid(item.studioVersion === '0.4.0' || (expectedKind === 'appearance' && item.studioVersion === '0.4.1'),
+    'Expected studioVersion 0.4.0 or 0.4.1 for an extended theme.');
   requireValid(item.kind === expectedKind, 'Expected item kind ' + expectedKind + ' in this category.');
   requireValid(item.kind === 'appearance' ? item.locale === 'und' : validLocale(item.locale),
     'Use und for appearances and a canonical Studio locale for projects and languages.');
@@ -151,7 +198,7 @@ function checkItem(directory, slug, expectedKind, catalogLocales) {
     // Reviewers must import the template in Studio. Do not unpack submissions.
     requireValid(data.subarray(0, 4).equals(Buffer.from('504b0304', 'hex')), 'Missing ZIP signature.');
   } else if (item.kind === 'appearance') {
-    checkAppearance(readJSON(data, name));
+    checkAppearance(readJSON(data, name), item.studioVersion === '0.4.1');
   } else {
     checkLanguage(readJSON(data, name), item.locale, catalogLocales);
   }
@@ -189,7 +236,7 @@ export function checkItems(root) {
   requireValid(Array.isArray(catalog?.items), 'Expected an items array in official/catalog.json.');
   requireValid(catalog.items.length + items.length <= 192,
     'Studio supports at most 192 official and community items combined.');
-  const catalogLocales = new Set(['de-CH', 'en-GB', 'fr-CA']);
+  const catalogLocales = new Set(catalog.items.filter((item) => item?.kind === 'language').map((item) => item.locale));
   for (const { category, slug } of items) {
     try {
       checkItem(join(directory, category, slug), slug, categories[category], catalogLocales);
