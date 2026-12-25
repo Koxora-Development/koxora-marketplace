@@ -8,16 +8,16 @@ Für einen Beitrag brauchen Sie nur ein GitHub-Konto. Die Einreichung läuft aus
 
 Die [sechs offiziellen Sprachpakete](../official/README.md#language-packs) ergänzen die 13 eingebauten Sprachen. Fränkisch (Ostfränkisch) (`vmf-DE`) und Bairisch (`bar-DE`) verwenden regionale Umgangssprache. Die Schreibweise kann je nach Ort abweichen. Deutsch (Piratisch) (`de-XP`) ist eine spielerische Variante mit Seemannssprache. Die private Regionskennung `XP` hält sie vom eingebauten Deutsch getrennt.
 
-Die Sprachdateien mit `0.4.0` im Namen funktionieren auch in der Vorschau von v0.4.1. Eine heruntergeladene Datei können Sie in beiden Versionen offline über „Marketplace → Aus Datei laden“ installieren. Prüfen Sie die Vorschau und bestätigen Sie die Auswahl.
+Die Sprachdateien mit `0.4.0` im Namen funktionieren auch in v0.4.1. Eine heruntergeladene Datei können Sie in beiden Versionen offline über „Marketplace → Aus Datei laden“ installieren. Prüfen Sie die Vorschau und bestätigen Sie die Auswahl.
 
 - **Studio v0.4.0** – Im Marketplace finden Sie unter „Sprachen“ die verfügbaren Pakete. Unter „Einstellungen → Allgemein“ wechseln Sie die aktive Sprache.
-- **Vorschau von Studio v0.4.1** – Öffnen Sie „Marketplace → Entdecken → Sprachen“ für neue Pakete. Mit „Sprache importieren und verwenden …“ laden Sie dort eine lokale Datei. Unter „Installiert → Sprachen“ können Sie ein Paket aktivieren oder über das Papierkorbsymbol entfernen.
+- **Studio v0.4.1** – Öffnen Sie „Marketplace → Entdecken → Sprachen“ für neue Pakete. Mit „Sprache importieren und verwenden …“ laden Sie dort eine lokale Datei. Unter „Installiert → Sprachen“ können Sie ein Paket aktivieren oder über das Papierkorbsymbol entfernen.
 
 ## 1. Inhalt vorbereiten
 
-- **Projektvorlage** – Wählen Sie „Datei → Als Vorlage speichern…“. Öffnen Sie in v0.4.0 „Marketplace → Meine Vorlagen“ oder in der Vorschau von v0.4.1 „Marketplace → Installiert → Projektvorlagen“. Wählen Sie auf der Karte „Vorlage exportieren“. Die Datei darf bis zu 4 MiB groß sein. Speichern Sie eine passende Vorschau als `preview.png` mit höchstens 1600 × 800 Pixeln und 256 KiB.
+- **Projektvorlage** – Wählen Sie „Datei → Als Vorlage speichern…“. Öffnen Sie in v0.4.0 „Marketplace → Meine Vorlagen“ oder in v0.4.1 „Marketplace → Installiert → Projektvorlagen“. Wählen Sie auf der Karte „Vorlage exportieren“. Die Datei darf bis zu 4 MiB groß sein. Speichern Sie eine passende Vorschau als `preview.png` mit höchstens 1600 × 800 Pixeln und 256 KiB.
 - **Sprachpaket** – Orientieren Sie sich am [Beispiel für Schweizer Hochdeutsch](../official/files/studio-0.4.0-de-CH-2.json). Wählen Sie eine freie Sprachkennung und behalten Sie die Platzhalter bei. Der Text zu `project.create` dient als Vorschau. Die JSON-Datei darf bis zu 192 KiB groß sein.
-- **Design** – Verwenden Sie das [Beispiel für ein Design](../CONTRIBUTING.md#2-add-a-folder-in-your-fork) mit sechs Feldern. Für die Vorschau von v0.4.1 können Sie [weitere Farben und einen Eckenradius](#erweiterte-designs-für-studio-041) ergänzen. Die JSON-Datei darf bis zu 2 KiB groß sein.
+- **Design** – Verwenden Sie das [Beispiel für ein Design](../CONTRIBUTING.md#2-add-a-folder-in-your-fork) mit sechs Feldern. Für v0.4.1 können Sie [weitere Farben und einen Eckenradius](#erweiterte-designs-für-studio-041) ergänzen. Die JSON-Datei darf bis zu 2 KiB groß sein.
 
 Testen Sie die Datei in einem separaten Profil unter „Marketplace → Aus Datei laden“ und danach offline. Erstellen Sie bei Vorlagen ein Projekt aus der importierten Kopie. Verwenden Sie Beispieldaten. Prüfen Sie auch ausgeblendete Ebenen, Links, Bilder, Anhänge, Datenquellen und die Vorschau. Dateien und Änderungsverlauf sind öffentlich.
 
@@ -37,7 +37,7 @@ Für Downloads in beiden Versionen vergibt der Marketplace automatisch die Endun
 
 Folgen Sie dem [Beispiel für `item.json`](../CONTRIBUTING.md#2-add-a-folder-in-your-fork). Geben Sie Ihren öffentlichen Namen, Titel, Beschreibung, Lizenz und Quellen an. Für `locale` verwenden Sie die Sprachkennung, bei Designs `und`.
 
-Tragen Sie für Projektvorlagen, Sprachpakete und einfache Designs `"studioVersion": "0.4.0"` ein. Testen Sie diese Dateien auch in v0.4.0, wenn Sie die Vorschau von v0.4.1 verwenden. Nur erweiterte Designs erhalten `"studioVersion": "0.4.1"`. Nennen Sie im Pull Request alle getesteten Versionen.
+Tragen Sie für Projektvorlagen, Sprachpakete und einfache Designs `"studioVersion": "0.4.0"` ein. Testen Sie diese Dateien auch in v0.4.0, wenn Sie v0.4.1 verwenden. Nur erweiterte Designs erhalten `"studioVersion": "0.4.1"`. Nennen Sie im Pull Request alle getesteten Versionen.
 
 Legen Sie die Lizenzbedingungen und Urheberhinweise als `LICENSE` im selben Ordner ab. Sie müssen alle Bestandteile weitergeben dürfen. Projektvorlagen benötigen zusätzlich `preview.png`.
 
@@ -50,6 +50,8 @@ node scripts/check.mjs
 ```
 
 Öffnen Sie auf GitHub einen Pull Request an **Koxora-Development/koxora-marketplace → main**. Füllen Sie die Vorlage auf Englisch aus und beschreiben Sie Ihren Test. Ergänzen Sie Änderungen im selben Branch. Das Koxora-Team prüft Funktion, Sicherheit, Herkunft und Nutzungsrechte. Nach dem Merge und einem erfolgreichen Abgleich erscheint Ihr Beitrag im Marketplace. Für ein späteres Update behalten Sie den Ordnernamen bei.
+
+Der Katalog für Studio 0.4 ist auf 192 Einträge und 96 KiB begrenzt. Jede Sprachvariante zählt als eigener Eintrag. Das Team prüft vor dem Merge beide Grenzen. Die [Planung für größere Kataloge](https://github.com/Koxora-Development/koxora-marketplace/issues/2) beschreibt die nächsten Schritte.
 
 Probleme mit einem veröffentlichten Inhalt können Sie als [Issue](https://github.com/Koxora-Development/koxora-marketplace/issues) melden. Nutzen Sie bei Sicherheitsproblemen den [vertraulichen Meldeweg](https://github.com/Koxora-Development/koxora/blob/main/SECURITY.md).
 

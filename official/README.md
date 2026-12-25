@@ -1,8 +1,8 @@
 # Official Koxora files
 
-Choose from 31 editable project templates, six language packs and three interface themes. The templates and language packs work in both Studio v0.4.0 and the v0.4.1 preview. For a theme, choose the [download for your version](#themes). You can also browse the [Marketplace](https://koxora.app/en/marketplace/).
+Choose from 31 editable project templates, six language packs and three interface themes. The templates and language packs work in both Studio v0.4.0 and v0.4.1. For a theme, choose the [download for your version](#themes). You can also browse the [Marketplace](https://koxora.app/en/marketplace/).
 
-**Use a file in Studio.** If GitHub displays the file, choose **Download raw file**. Open **Marketplace → Import from file** and review the prompt. To create a separate project, open **My templates** in v0.4.0 or **Installed → Project templates** in the v0.4.1 preview and choose **Use template**.
+**Use a file in Studio.** If GitHub displays the file, choose **Download raw file**. Open **Marketplace → Import from file** and review the prompt. To create a separate project, open **My templates** in v0.4.0 or **Installed → Project templates** in v0.4.1 and choose **Use template**.
 
 [Project templates](#project-templates) · [Additional languages](#additional-languages) · [Language packs](#language-packs) · [Themes](#themes) · [Catalog files](#catalog-files)
 
@@ -92,7 +92,7 @@ Ten templates also have editions in Czech (cs), Spanish (es), French (fr), Itali
 
 ## Language packs
 
-The `0.4.0` in each filename identifies the original set of messages. Use the same files in the v0.4.1 preview. East Franconian and Bavarian use informal regional wording. Spelling and vocabulary vary locally. Pirate German is a playful nautical adaptation. The private region code `XP` in `de-XP` distinguishes it from standard German. In the v0.4.1 preview, manage packs under **Marketplace → Installed → Languages**.
+The `0.4.0` in each filename identifies the original set of messages. These files also work in v0.4.1. East Franconian and Bavarian use informal regional wording. Spelling and vocabulary vary locally. Pirate German is a playful nautical adaptation. The private region code `XP` in `de-XP` distinguishes it from standard German. In v0.4.1, manage packs under **Marketplace → Installed → Languages**.
 
 | Language | Interface messages | Download |
 | --- | ---: | --- |
@@ -105,9 +105,9 @@ The `0.4.0` in each filename identifies the original set of messages. Use the sa
 
 ## Themes
 
-Apply a palette to Studio and its canvas grid. The Studio 0.4.1 previews also set colors for the code editor, syntax highlighting and text cursor in light and dark modes. The colors in your documents and exports stay the same.
+Apply a palette to Studio and its canvas grid. In Studio v0.4.1, the themes also set colors for the code editor, syntax highlighting and text cursor in light and dark modes. The colors in your documents and exports stay the same.
 
-| Theme | Accent | Surface | Studio 0.4.0 | Studio 0.4.1 preview |
+| Theme | Accent | Surface | Studio 0.4.0 | Studio 0.4.1 |
 | --- | --- | --- | --- | --- |
 | Fjord | `#007e96` | `#56a1c9` | [JSON](files/fjord-1.appearance.json?raw=true) | [JSON](files/fjord-2.appearance.json?raw=true) |
 | Sakura | `#bb427e` | `#f593ad` | [JSON](files/sakura-1.appearance.json?raw=true) | [JSON](files/sakura-2.appearance.json?raw=true) |
