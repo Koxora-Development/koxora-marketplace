@@ -8,9 +8,9 @@ Use a public GitHub pull request for a project template, language pack or theme.
 
 Choose a folder name (slug) for your item. Give the file the same name and use the extension below. Test the file in a separate Studio profile under **Marketplace → Import from file**. Check it again offline.
 
-Use `"studioVersion": "0.4.0"` in `item.json` for templates, language packs and basic themes. Test them in v0.4.0 even if you also use the v0.4.1 preview. Only [extended themes](#extended-themes-for-studio-041) use `"studioVersion": "0.4.1"`. List the versions you tested in your pull request.
+Use `"studioVersion": "0.4.0"` in `item.json` for templates, language packs and basic themes. Test them in v0.4.0 even if you also use v0.4.1. Only [extended themes](#extended-themes-for-studio-041) use `"studioVersion": "0.4.1"`. List the versions you tested in your pull request.
 
-To share a project, choose **File → Save as template…**. Open **Marketplace → My templates** in v0.4.0 or **Marketplace → Installed → Project templates** in the v0.4.1 preview. On the template card, choose **Export template**.
+To share a project, choose **File → Save as template…**. Open **Marketplace → My templates** in v0.4.0 or **Marketplace → Installed → Project templates** in v0.4.1. On the template card, choose **Export template**.
 
 | Kind | File in your fork | Limits and checks |
 | --- | --- | --- |
@@ -100,4 +100,4 @@ node --test scripts/check.test.mjs
 
 You can also use GitHub's browser editor to add files and open the pull request. Describe the manual test in English. A structural check can identify missing files or invalid metadata. The pull request workflow runs these checks without publishing files. It cannot verify the rights to an image or how an imported project behaves.
 
-Open a pull request against **Koxora-Development/koxora-marketplace → main**. Maintainers review safety, rights, attribution, compatibility and the preview. Push corrections to the same branch. Approved items enter the next successful catalog sync. The Studio 0.4 feed can hold 192 localized entries and 96 KiB of catalog data. Maintainers check capacity before merging. Changes to Studio, executable plugins and private security reports follow separate processes.
+Open a pull request against **Koxora-Development/koxora-marketplace → main**. Maintainers review safety, rights, attribution, compatibility and the preview. Push corrections to the same branch. Approved items enter the next successful catalog sync. The Studio 0.4 feed allows up to 192 entries and 96 KiB of catalog data. Each localized variant counts as one entry. Maintainers check both limits before merging. See [catalog compatibility](https://github.com/Koxora-Development/koxora-marketplace/issues/2). Changes to Studio, executable plugins and private security reports follow separate processes.

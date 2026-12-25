@@ -12,12 +12,12 @@ This is the public source for Koxora Studio Marketplace content. Download a temp
 | --- | --- |
 | [31 editable project templates](official/README.md#project-templates) | UML, Gantt, five database models, network diagrams, mind maps and more |
 | [Six language packs](official/README.md#language-packs) | British English, Swiss Standard German, Canadian French, East Franconian, Bavarian and Pirate German supplement the [13 built-in languages](official/languages.json) |
-| [Themes](official/README.md#themes) | Fjord, Sakura and Dune, with additional editor colors for the Studio v0.4.1 preview |
+| [Themes](official/README.md#themes) | Fjord, Sakura and Dune, with additional editor colors in [Studio v0.4.1](https://github.com/Koxora-Development/koxora/releases/tag/v0.4.1) |
 
 Open **Marketplace** in Studio. For a file from GitHub, choose **Import from file** and check the preview. You can keep using installed items offline.
 
 - **Studio v0.4.0** — Open **My templates** and choose **Use template** to create a separate project.
-- **Studio v0.4.1 preview** — Browse new items under **Discover**. Open **Installed** to use or export templates, switch languages or themes, or remove items from this device.
+- **Studio v0.4.1** — Browse new items under **Discover**. Open **Installed** to use or export templates, switch languages or themes, or remove items from this device.
 
 ## Share your work
 
@@ -31,6 +31,6 @@ Koxora reviews each submission. Only Koxora maintains [official](official/README
 
 The publishing service reads approved content from `main` and builds the website and Studio catalogs together. It automatically gives template downloads the suffix `.template.koxora` and theme downloads the suffix `.appearance.json`. Language packs keep `.json`. Official filenames stay the same.
 
-When enabled on the website, the service checks for updates about every 15 minutes. A failed check keeps the previous catalog online. Forks, open pull requests, documentation and scripts are outside the download catalog. Studio downloads only from [koxora.app](https://koxora.app/en/marketplace/).
+The publishing service checks for updates about every 15 minutes. A failed check keeps the previous catalog online. Forks, open pull requests, documentation and scripts are outside the download catalog. Studio downloads only from [koxora.app](https://koxora.app/en/marketplace/).
 
 Report problems with an item in [Marketplace issues](https://github.com/Koxora-Development/koxora-marketplace/issues). Include the item name, Studio version and what happened. For security reports follow the [private reporting instructions](https://github.com/Koxora-Development/koxora/blob/main/SECURITY.md).
