@@ -72,7 +72,7 @@ function exactFields(data, names) {
     names.every((key) => Object.hasOwn(data, key));
 }
 
-function plain(value, max, multiline = false) {
+export function plain(value, max, multiline = false) {
   return typeof value === 'string' && value.length <= max && !!value.trim() &&
     !/[\p{Cc}\p{Cs}\p{Bidi_Control}]/u.test(multiline ? value.replaceAll('\n', '') : value) &&
     (multiline || !/[\u2028\u2029]/.test(value)) &&
@@ -113,8 +113,8 @@ export function checkAppearance(data, advanced = false) {
   requireValid(percent(data.brightness) && percent(data.contrast), 'Brightness and contrast must be integers from 0 to 100.');
 }
 
-function checkPreview(directory) {
-  const png = readFile(directory, 'preview.png', 256 * 1024);
+export function checkPreview(directory, name = "preview.png") {
+  const png = readFile(directory, name, 256 * 1024);
   // Check the PNG signature, IHDR and IEND without decoding untrusted images.
   const header = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
   const end = Buffer.from('0000000049454e44ae426082', 'hex');
@@ -171,15 +171,22 @@ function checkItem(directory, slug, expectedKind, catalogLocales) {
   const names = readdirSync(directory);
   requireValid(names.includes('item.json') && names.includes('LICENSE'), 'Expected item.json and LICENSE.');
   const item = readJSON(readFile(directory, 'item.json', 16 * 1024), 'item.json');
-  requireValid(exactFields(item, fields), 'Missing or unexpected item.json fields.');
+  const versioned = record(item) && Object.hasOwn(item, 'revision');
+  requireValid(exactFields(item, versioned ? [...fields, 'revision', 'changes'] : fields), 'Missing or unexpected item.json fields.');
+  if (versioned) {
+    requireValid(Number.isSafeInteger(item.revision) && item.revision >= 1 && item.revision <= 999999,
+      'Expected an integer revision from 1 to 999999.');
+    requireValid(plain(item.changes, 240) && plain(item.license, 100) &&
+      (item.credits === '' || plain(item.credits, 240)), 'Invalid release notes, license or credits.');
+  }
   for (const key of fields) {
     if (key === 'credits' && item[key] === '') continue;
     const max = key === 'author' ? 60 : key === 'title' ? 100 : Infinity;
     requireValid(plain(item[key], max), 'Invalid plain text in item.json field ' + key + '.');
   }
   requireValid(item.author.trim().normalize('NFKC').toLowerCase() !== 'koxora', 'Koxora is reserved.');
-  requireValid(item.studioVersion === '0.4.0' || (expectedKind === 'appearance' && item.studioVersion === '0.4.1'),
-    'Expected studioVersion 0.4.0 or 0.4.1 for an extended theme.');
+  requireValid(item.studioVersion === '0.4.0' || (versioned && item.studioVersion === '0.5.0') || (expectedKind === 'appearance' && item.studioVersion === '0.4.1'),
+    'Expected studioVersion 0.4.0, 0.4.1 for an extended theme or 0.5.0 for a versioned item.');
   requireValid(item.kind === expectedKind, 'Expected item kind ' + expectedKind + ' in this category.');
   requireValid(item.kind === 'appearance' ? item.locale === 'und' : validLocale(item.locale),
     'Use und for appearances and a canonical Studio locale for projects and languages.');
@@ -198,10 +205,11 @@ function checkItem(directory, slug, expectedKind, catalogLocales) {
     // Reviewers must import the template in Studio. Do not unpack submissions.
     requireValid(data.subarray(0, 4).equals(Buffer.from('504b0304', 'hex')), 'Missing ZIP signature.');
   } else if (item.kind === 'appearance') {
-    checkAppearance(readJSON(data, name), item.studioVersion === '0.4.1');
+    checkAppearance(readJSON(data, name), item.studioVersion !== '0.4.0');
   } else {
     checkLanguage(readJSON(data, name), item.locale, catalogLocales);
   }
+  return versioned;
 }
 
 function folders(directory, validName) {
@@ -217,7 +225,7 @@ function folders(directory, validName) {
   });
 }
 
-export function checkItems(root) {
+export function checkItems(root, additions = []) {
   const directory = join(root, 'items');
   const stat = lstatSync(directory, { throwIfNoEntry: false });
   requireValid(!stat || stat.isDirectory(), 'items must be a directory without links.');
@@ -234,16 +242,18 @@ export function checkItems(root) {
   requireValid(lstatSync(official).isDirectory(), 'Expected an official directory without links.');
   const catalog = readJSON(readFile(official, 'catalog.json', 96 * 1024), 'catalog.json');
   requireValid(Array.isArray(catalog?.items), 'Expected an items array in official/catalog.json.');
-  requireValid(catalog.items.length + items.length <= 192,
-    'Studio supports at most 192 official and community items combined.');
-  const catalogLocales = new Set(catalog.items.filter((item) => item?.kind === 'language').map((item) => item.locale));
+  requireValid(items.length <= 79, 'At most 79 community publishers are supported.');
+  let legacy = catalog.items.length;
+  requireValid(legacy + additions.length + items.length <= 384, 'The versioned catalog supports at most 384 items.');
+  const catalogLocales = new Set([...catalog.items, ...additions].filter((item) => item?.kind === 'language').map((item) => item.locale));
   for (const { category, slug } of items) {
     try {
-      checkItem(join(directory, category, slug), slug, categories[category], catalogLocales);
+      if (!checkItem(join(directory, category, slug), slug, categories[category], catalogLocales)) legacy++;
     } catch (error) {
       throw new Error(category + '/' + slug + ': ' + (error.code ? 'Cannot read files as UTF-8 or binary data.' : error.message));
     }
   }
+  requireValid(legacy <= 192, 'The legacy catalog supports at most 192 items.');
   return items.length;
 }
 

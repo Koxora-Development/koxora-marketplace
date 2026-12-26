@@ -101,3 +101,15 @@ node --test scripts/check.test.mjs
 You can also use GitHub's browser editor to add files and open the pull request. Describe the manual test in English. A structural check can identify missing files or invalid metadata. The pull request workflow runs these checks without publishing files. It cannot verify the rights to an image or how an imported project behaves.
 
 Open a pull request against **Koxora-Development/koxora-marketplace → main**. Maintainers review safety, rights, attribution, compatibility and the preview. Push corrections to the same branch. Approved items enter the next successful catalog sync. The Studio 0.4 feed can hold 192 localized entries and 96 KiB of catalog data. Maintainers check capacity before merging. Changes to Studio, executable plugins and private security reports follow separate processes.
+
+## Revision previews for Studio 0.5
+
+Studio 0.4.1 is the current release. The following format is under review. Wait for publisher and reader acceptance before merging versioned items to the synchronized directories.
+
+Start with the existing GitHub pull request flow. Keep the category, publisher, slug and locale stable. A project and a theme may share a slug. Use `und` for a theme. Do not assign a publisher or trust badge yourself. Reviewers verify the contributor, byline, rights, license and provenance on GitHub.
+
+For a new versioned submission add both `"revision": 1` and `"changes": "Added two editable lab switches."` to the existing item.json fields. Increase the integer up to 999999 for each replacement, including preview and attribution changes. Explain visible changes in up to 240 plain characters. Set `studioVersion` to the minimum version actually tested. Use 0.4.0 for compatible files, 0.4.1 for extended themes or 0.5.0 for files requiring the new reader. Keep `license` within 100 characters and `credits` within 240. Include the complete LICENSE and any notices. Keep links in the pull request. Revision, minimum Studio version and the SHA-256 of each file serve different purposes.
+
+The 0.4 catalog stays within 192 entries and 96 KiB. New versioned submissions enter only the separate 0.5 feed and the gallery. The proposed limit is 384 entries and 512 KiB per feed, with at most 79 community publishers. The publisher checks final encoded sizes, revision history and download hashes. An unchanged GitHub submission remains compatible with the legacy flow. A new revision needs a new immutable asset URL. Users must explicitly install it.
+
+Run the three local checks above. See [the review collection](staging/README.md) for private-data checks, language coverage and the local rehearsal. Leave official files to maintainers. Changes merged to main can be synchronized automatically.

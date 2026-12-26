@@ -308,3 +308,76 @@ test('official extended themes keep editor text, syntax and the caret legible in
     }
   }
 });
+
+test('keeps 181/192 legacy entries while extra releases reach 193 and 194', (t) => {
+  const { check, add } = fixture(t, 181);
+  const changes = 'Improved readability on dim displays';
+  for (let n = 1; n <= 13; n++) {
+    const theme = add('frost-' + n, 'appearance', 'und', '.json', palette);
+    if (n > 11) theme.metadata({ revision: 1, changes });
+    assert.equal(check(), n);
+  }
+  const next = add('next', 'appearance', 'und', '.json', { ...palette, radius: 5 });
+  next.metadata({ revision: 999999, studioVersion: '0.5.0', changes });
+  assert.equal(check(), 14);
+  for (const patch of [
+    { revision: 0 }, { revision: 1.5 }, { revision: 1000000 }, { revision: '1' },
+    { revision: undefined }, { changes: undefined }, { changes: 'a'.repeat(241) },
+    { changes: 'https://example.org' }, { changes: 'a\u202eb' },
+    { license: 'a'.repeat(101) }, { credits: 'c'.repeat(241) }, { publisher: 'koxora' },
+    { studioVersion: '0.6.0' },
+  ]) {
+    next.metadata({ revision: 1, studioVersion: '0.5.0', changes, ...patch });
+    assert.throws(check);
+  }
+});
+
+test('bounds community publishers independently of the legacy row count', (t) => {
+  const { check, add } = fixture(t, 192);
+  const addOne = n => add('item-' + n, 'appearance', 'und', '.json', palette)
+    .metadata({ revision: 1, changes: 'Original palette' });
+  for (let n = 1; n <= 79; n++) addOne(n);
+  assert.equal(check(), 79);
+  addOne(80);
+  assert.throws(check, /79/);
+});
+
+test('validates staged identities and assets outside the synchronized trees', async (t) => {
+  const { verify } = await import('./check-extension.mjs');
+  verify(); // Include real submissions as well as the isolated negative fixtures below.
+  const { cpSync } = await import('node:fs');
+  const root = mkdtempSync(join(tmpdir(), 'koxora-extension-'));
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  for (const dir of ['official', 'staging']) cpSync(new URL('../' + dir, import.meta.url), join(root, dir), { recursive: true });
+  const rows = verify(root);
+  assert.equal(rows.filter(row => row.kind === 'project' && row.id === 'media-lab').length, 13);
+  assert(rows.some(row => row.kind === 'appearance' && row.id === 'media-lab'));
+  const path = join(root, 'staging/official');
+  const set = items => writeFileSync(join(path, 'extension.json'), JSON.stringify({ schema: 2, items }));
+  for (const patch of [{ publisher: 'fake' }, { release: { ...rows[0].release, revision: 0 } },
+    { file: '../a.template.koxora' }, { sha256: '0'.repeat(64) }]) {
+    set([{ ...rows[0], ...patch }, ...rows.slice(1)]);
+    assert.throws(() => verify(root));
+  }
+  set([...rows, rows[0]]);
+  assert.throws(() => verify(root), /Duplicate/);
+  set(rows.map(row => row.kind === 'language' ? { ...row, file: 'studio-0.5.json' } : row));
+  assert.throws(() => verify(root));
+  set(rows);
+  const extra = join(path, 'extra.json');
+  writeFileSync(extra, '{}');
+  assert.throws(() => verify(root));
+  renameSync(extra, join(root, 'extra.json'));
+  const packRow = rows.find(row => row.kind === 'language');
+  const folder = join(root, 'items/languages/other');
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(join(folder, 'other.json'), readFileSync(join(path, 'files', packRow.file)));
+  writeFileSync(join(folder, 'LICENSE'), 'Example');
+  writeFileSync(join(folder, 'item.json'), JSON.stringify({ title: 'Regional', description: 'Sample',
+    license: 'MIT', author: 'Example', credits: '', studioVersion: '0.4.0',
+    file: 'other.json', kind: 'language', locale: packRow.locale }));
+  assert.throws(() => verify(root), /already uses/);
+  renameSync(folder, join(root, 'other'));
+  writeFileSync(join(path, 'files', rows[0].preview.file), 'changed');
+  assert.throws(() => verify(root));
+});
