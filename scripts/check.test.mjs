@@ -360,7 +360,23 @@ test('validates staged identities and assets outside the synchronized trees', as
   }
   set([...rows, rows[0]]);
   assert.throws(() => verify(root), /Duplicate/);
+  set(rows.map(row => row.kind === 'language' ? { ...row, file: 'studio-0.5.json' } : row));
+  assert.throws(() => verify(root));
   set(rows);
+  const extra = join(path, 'extra.json');
+  writeFileSync(extra, '{}');
+  assert.throws(() => verify(root));
+  renameSync(extra, join(root, 'extra.json'));
+  const packRow = rows.find(row => row.kind === 'language');
+  const folder = join(root, 'items/languages/other');
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(join(folder, 'other.json'), readFileSync(join(path, 'files', packRow.file)));
+  writeFileSync(join(folder, 'LICENSE'), 'Example');
+  writeFileSync(join(folder, 'item.json'), JSON.stringify({ title: 'Regional', description: 'Sample',
+    license: 'MIT', author: 'Example', credits: '', studioVersion: '0.4.0',
+    file: 'other.json', kind: 'language', locale: packRow.locale }));
+  assert.throws(() => verify(root), /already uses/);
+  renameSync(folder, join(root, 'other'));
   writeFileSync(join(path, 'files', rows[0].preview.file), 'changed');
   assert.throws(() => verify(root));
 });

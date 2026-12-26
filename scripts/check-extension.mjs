@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkAppearance, checkLanguage, checkPreview, plain, readJSON } from './check.mjs';
+import { checkItems, checkAppearance, checkLanguage, checkPreview, plain, readJSON } from './check.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 function read(path, limit) {
@@ -21,8 +21,10 @@ export function verify(base = root) {
   const path = join(base, 'staging', 'official');
   const files = join(path, 'files');
   for (const dir of [join(base, 'staging'), path, files]) assert(lstatSync(dir).isDirectory());
+  assert.deepEqual(readdirSync(path).sort(), ['extension.json', 'files']);
   const current = readJSON(read(join(base, 'official/catalog.json'), 96 * 1024));
   const names = new Set(readdirSync(join(base, 'official/files')));
+  for (const feed of ['studio-0.4.json', 'studio-0.5.json', 'gallery.json']) names.add(feed);
   const seen = new Set(current.items.map(key));
   const tags = new Set(current.items.filter(row => row.kind === 'language').map(row => row.locale));
   const extension = readJSON(read(join(path, 'extension.json'), 512 * 1024));
@@ -79,10 +81,12 @@ export function verify(base = root) {
       assert.equal(pack.label, row.label);
       assert.equal(row.count, baseKeys.length);
       assert.equal(row.preview, pack.messages['project.create']);
+      assert.deepEqual(Object.keys(pack), ['version', 'namespace', 'locale', 'label', 'direction', 'messages']);
       assert.equal(raw.toString(), JSON.stringify(pack, null, 2) + '\n');
     }
   }
   assert.deepEqual(added, new Set(readdirSync(files)));
+  checkItems(base, extension.items);
   return extension.items;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

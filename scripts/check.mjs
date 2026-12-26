@@ -225,7 +225,7 @@ function folders(directory, validName) {
   });
 }
 
-export function checkItems(root) {
+export function checkItems(root, additions = []) {
   const directory = join(root, 'items');
   const stat = lstatSync(directory, { throwIfNoEntry: false });
   requireValid(!stat || stat.isDirectory(), 'items must be a directory without links.');
@@ -244,7 +244,8 @@ export function checkItems(root) {
   requireValid(Array.isArray(catalog?.items), 'Expected an items array in official/catalog.json.');
   requireValid(items.length <= 79, 'At most 79 community publishers are supported.');
   let legacy = catalog.items.length;
-  const catalogLocales = new Set(catalog.items.filter((item) => item?.kind === 'language').map((item) => item.locale));
+  requireValid(legacy + additions.length + items.length <= 384, 'The versioned catalog supports at most 384 items.');
+  const catalogLocales = new Set([...catalog.items, ...additions].filter((item) => item?.kind === 'language').map((item) => item.locale));
   for (const { category, slug } of items) {
     try {
       if (!checkItem(join(directory, category, slug), slug, categories[category], catalogLocales)) legacy++;
