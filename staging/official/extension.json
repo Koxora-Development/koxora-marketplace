@@ -1,0 +1,375 @@
+{
+  "schema": 2,
+  "items": [
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "en",
+      "title": "Campus media lab",
+      "preview": {
+        "file": "media-lab-1-en.png",
+        "bytes": 68066,
+        "sha256": "30b9e2e2904b63b8bc5d6b316ae58520a0bb739a39a052e447a1fcb292a00c97"
+      },
+      "file": "media-lab-1-en.template.koxora",
+      "bytes": 14756,
+      "sha256": "da8135ac79e58558859d96144eec46539fa26d791cf2ccef3b705f24510a3980"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "de",
+      "title": "Medienlabor auf dem Campus",
+      "preview": {
+        "file": "media-lab-1-de.png",
+        "bytes": 68263,
+        "sha256": "1b17247ffe1d02d5e05a766caed05173c98b1cbab4771b8c958d92ecd4e60a8f"
+      },
+      "file": "media-lab-1-de.template.koxora",
+      "bytes": 14801,
+      "sha256": "fecfd1fc9dedfcec50ec78cffaa823f57cae0605ded999416a06955831c78cca"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "fr",
+      "title": "Laboratoire multimédia du campus",
+      "preview": {
+        "file": "media-lab-1-fr.png",
+        "bytes": 68429,
+        "sha256": "c22213b26f9d74a3f2fe5e48b68cc215195bd9fc5079bc1faf176e4cfec9b430"
+      },
+      "file": "media-lab-1-fr.template.koxora",
+      "bytes": 14839,
+      "sha256": "790da1c9a844911d8391be66b571d0d571a5a06162f4d062cbc774c8db834644"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "es",
+      "title": "Laboratorio multimedia del campus",
+      "preview": {
+        "file": "media-lab-1-es.png",
+        "bytes": 69727,
+        "sha256": "5ef9905542db754f04b5becbf5503303b2b0c516cf11650bebf5dc89ea1e2738"
+      },
+      "file": "media-lab-1-es.template.koxora",
+      "bytes": 14849,
+      "sha256": "cd7c20fdc1bcce1178c5b25d936a49dae6f64999c403b9e3030729ebde102830"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "it",
+      "title": "Laboratorio multimediale del campus",
+      "preview": {
+        "file": "media-lab-1-it.png",
+        "bytes": 69392,
+        "sha256": "d059cc429f8506b2847b71db0a897483f97d08838f20fe360f432ea483bcdfd8"
+      },
+      "file": "media-lab-1-it.template.koxora",
+      "bytes": 14844,
+      "sha256": "5b0737ce544f4b467a64a34178be6a005d70039d0d357fdbd387991cb5332d9f"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "pt-BR",
+      "title": "Laboratório de mídia do campus",
+      "preview": {
+        "file": "media-lab-1-pt-BR.png",
+        "bytes": 69368,
+        "sha256": "92e412c76e7a2db00183fa4efeafeb346bc0b7c3915cfc64cf8ee898002c3d47"
+      },
+      "file": "media-lab-1-pt-BR.template.koxora",
+      "bytes": 14838,
+      "sha256": "cc24556f022bb678bc8a65c16a34597e94944cf9557f0b00c23208021de8c4cf"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "nl",
+      "title": "Medialab op de campus",
+      "preview": {
+        "file": "media-lab-1-nl.png",
+        "bytes": 68177,
+        "sha256": "cc9b4d48171ae69d256abc34996a4db459a322a5ae47c1673531d0667a0d5fa2"
+      },
+      "file": "media-lab-1-nl.template.koxora",
+      "bytes": 14773,
+      "sha256": "d7ea78c56190d51186f40491d7bd92a7dc2ff830c59ecd9b70509d8176a2830a"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "pl",
+      "title": "Pracownia multimedialna na kampusie",
+      "preview": {
+        "file": "media-lab-1-pl.png",
+        "bytes": 68476,
+        "sha256": "3700174259438166b9a022e5759313400e5e7e129bc29b0c17e308880e5b886c"
+      },
+      "file": "media-lab-1-pl.template.koxora",
+      "bytes": 14834,
+      "sha256": "9592917a545820b1766a6343aff9fdcac48807604e2634ecbe5c31eaf1cacd83"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "cs",
+      "title": "Mediální laboratoř v kampusu",
+      "preview": {
+        "file": "media-lab-1-cs.png",
+        "bytes": 67520,
+        "sha256": "587f83a0388080d3be82a219c51c111fe0dc6095bc42eadfeaca8bc17cb69a94"
+      },
+      "file": "media-lab-1-cs.template.koxora",
+      "bytes": 14827,
+      "sha256": "24a90365d502c6cb87454b89abd57eed377bf00be7acec8cd829651f0dfa6147"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "sv",
+      "title": "Medielabb på campus",
+      "preview": {
+        "file": "media-lab-1-sv.png",
+        "bytes": 68245,
+        "sha256": "decf0d055e09a38dedd09bf2efb193090c24d4b36744812a3a6a3cde47260442"
+      },
+      "file": "media-lab-1-sv.template.koxora",
+      "bytes": 14768,
+      "sha256": "4f31aaad874b2b41ec2c7245d321e28080f593a124138821deec01fb0c810616"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "ro",
+      "title": "Laborator media în campus",
+      "preview": {
+        "file": "media-lab-1-ro.png",
+        "bytes": 68371,
+        "sha256": "b8d62e98cab336efb15b431f5f157eed8332f3f868c027c5cebe5c430c9fad57"
+      },
+      "file": "media-lab-1-ro.template.koxora",
+      "bytes": 14809,
+      "sha256": "15258f033692e7c8e54eb965b1c31a9a8046ae77ad3bd84125ece542f89d0496"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "tr",
+      "title": "Kampüs medya laboratuvarı",
+      "preview": {
+        "file": "media-lab-1-tr.png",
+        "bytes": 68516,
+        "sha256": "aa9f7a35ff96f3b7a3f78a63cbfc2aecf0fb2e0b6c32235ff5bfe7a6cfbf7f35"
+      },
+      "file": "media-lab-1-tr.template.koxora",
+      "bytes": 14816,
+      "sha256": "72a02c5d6073b11b4e7565c6c33fc43b9d60db32826742d9d79a55490947b972"
+    },
+    {
+      "kind": "project",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Seven editable devices and two 10 GbE paths for a campus media lab.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "locale": "uk",
+      "title": "Медіалабораторія кампусу",
+      "preview": {
+        "file": "media-lab-1-uk.png",
+        "bytes": 68247,
+        "sha256": "fab16aa9f53028c9b02e5f7c72360230b61c2e1b5dcb2950005bfd3c03035745"
+      },
+      "file": "media-lab-1-uk.template.koxora",
+      "bytes": 14927,
+      "sha256": "548e5efe65f064551fbb6285695c63832b6235b457a4a903342520370b660f4b"
+    },
+    {
+      "kind": "appearance",
+      "id": "media-lab",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "First release of the Media Lab palette for light and dark mode.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "preview": {
+        "version": 1,
+        "name": "Media Lab",
+        "accent": "#b83a54",
+        "surface": "#4e609e",
+        "brightness": 54,
+        "contrast": 61
+      },
+      "file": "media-lab-1.appearance.json",
+      "bytes": 127,
+      "sha256": "97ec201e4a7631581f5ccdcfb6611bf8a4cad72418d3de3d9d0f9eae3650f1f7"
+    },
+    {
+      "kind": "appearance",
+      "id": "pine-grove",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "First release of the Pine Grove palette for light and dark mode.",
+        "license": "NOASSERTION",
+        "credits": "Koxora"
+      },
+      "preview": {
+        "version": 1,
+        "name": "Pine Grove",
+        "accent": "#007854",
+        "surface": "#438290",
+        "brightness": 56,
+        "contrast": 67
+      },
+      "file": "pine-grove-1.appearance.json",
+      "bytes": 128,
+      "sha256": "4146f33131bc2e46f251d0160d0cbde2b97bfbcdb765d76acc1953c72536105c"
+    },
+    {
+      "kind": "language",
+      "id": "en-ca",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Regional wording for the complete 1,375-message Studio 0.4 translation pack.",
+        "license": "MPL-2.0",
+        "credits": "Koxora contributors, based on the English (United Kingdom) dictionary"
+      },
+      "locale": "en-CA",
+      "label": "English (Canada)",
+      "count": 1375,
+      "preview": "New project",
+      "file": "studio-en-CA-1.json",
+      "bytes": 78237,
+      "sha256": "7d222db26e7b8ad6126d715462f04a7b1149628a2613f0efcfdb7203f1f8c427"
+    },
+    {
+      "kind": "language",
+      "id": "en-au",
+      "publisher": "koxora",
+      "release": {
+        "revision": 1,
+        "minimumStudio": "0.4.1",
+        "changes": "Regional wording for the complete 1,375-message Studio 0.4 translation pack.",
+        "license": "MPL-2.0",
+        "credits": "Koxora contributors, based on the English (United Kingdom) dictionary"
+      },
+      "locale": "en-AU",
+      "label": "English (Australia)",
+      "count": 1375,
+      "preview": "New project",
+      "file": "studio-en-AU-1.json",
+      "bytes": 78238,
+      "sha256": "cacd4f70982a27f8ae148dc210e83f67072249286c2d09b21e69bc9e867a3ee2"
+    }
+  ]
+}

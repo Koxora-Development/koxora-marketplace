@@ -70,3 +70,15 @@ Setzen Sie für ein erweitertes Design in `item.json` den Wert `"studioVersion":
 Mit `"dark": { "editorCaret": "#87f7ef" }` ändern Sie zum Beispiel nur die Cursorfarbe im dunklen Modus. Prüfen Sie in beiden Modi, ob Sie den Code gut lesen und den Cursor in der aktiven Zeile erkennen können.
 
 Der optionale Eckenradius `radius` ist eine ganze Zahl von 0 bis 12 und gilt für beide Modi. Studio ergänzt fehlende Farben und korrigiert bei Bedarf den Kontrast. Die einzelne JSON-Datei darf höchstens 2 KiB groß sein. Der Marketplace erzeugt daraus auch eine kompatible Datei für v0.4.0. Prüfen Sie die Grundfarben in v0.4.0 vor dem Pull Request.
+
+## Versionsvorschau für Studio 0.5
+
+Die aktuelle Ausgabe ist v0.4.1. Das neue Format wird geprüft. Erst nach Abnahme des Publishers und der Studio-Unterstützung dürfen versionierte Beiträge in die synchronisierten Verzeichnisse übernommen werden.
+
+Reichen Sie Änderungen weiter per Pull Request auf GitHub ein. Behalten Sie Kategorie, Herausgeber, Kurzname und Sprachkennung bei. Vorlage und Design dürfen denselben Kurznamen tragen. Verwenden Sie für Designs `und`. Die Herausgeberkennung und das Prüfsiegel vergibt der Katalogdienst. Die Prüfer kontrollieren Urheber, Rechte, Herkunft und Lizenz auf GitHub.
+
+Ergänzen Sie im bisherigen `item.json` die beiden Felder `"revision": 1` und `"changes": "Zwei bearbeitbare Labor-Switches ergänzt."`. Erhöhen Sie die ganze Zahl bei jeder Änderung bis höchstens 999999. Das gilt auch für Vorschaubilder und Urheberangaben. Beschreiben Sie die Änderungen in höchstens 240 Zeichen als Klartext. Tragen Sie in `studioVersion` die kleinste getestete Version ein. Für kompatible Dateien gilt 0.4.0, für erweiterte Designs 0.4.1 und für Dateien mit neuen Voraussetzungen 0.5.0. Für `license` stehen 100 Zeichen zur Verfügung, für `credits` 240. Legen Sie die vollständige LICENSE und alle Hinweise bei. Links gehören in den Pull Request.
+
+Der bisherige Katalog behält seine Grenzen von 192 Einträgen und 96 KiB. Neue versionierte Beiträge erscheinen nur im eigenen 0.5-Katalog und in der Galerie. Beide sind auf je 384 Einträge und 512 KiB begrenzt. Es gibt Platz für 79 Community-Herausgeber. Der Dienst prüft Dateigrößen, Versionsfolge und SHA-256-Prüfsummen. Eine neue Datei erhält eine eigene Adresse. Aktualisierungen erfordern eine Bestätigung in Studio.
+
+Prüfen Sie die Dateien mit den drei lokalen Befehlen aus der [Anleitung](../CONTRIBUTING.md). Die [Prüfsammlung](../staging/README.md) ist von der automatischen Synchronisierung ausgenommen. Offizielle Inhalte pflegt das Projektteam. Änderungen auf dem Hauptbranch können automatisch veröffentlicht werden.

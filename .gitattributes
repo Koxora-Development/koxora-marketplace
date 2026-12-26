@@ -2,3 +2,4 @@
 *.png binary
 *.koxora binary
 official/files/** -text
+staging/official/files/** -text
