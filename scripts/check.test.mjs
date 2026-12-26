@@ -344,6 +344,7 @@ test('bounds community publishers independently of the legacy row count', (t) =>
 
 test('validates staged identities and assets outside the synchronized trees', async (t) => {
   const { verify } = await import('./check-extension.mjs');
+  verify(); // Include real submissions as well as the isolated negative fixtures below.
   const { cpSync } = await import('node:fs');
   const root = mkdtempSync(join(tmpdir(), 'koxora-extension-'));
   t.after(() => rmSync(root, { force: true, recursive: true }));
